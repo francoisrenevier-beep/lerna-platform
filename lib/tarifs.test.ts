@@ -41,13 +41,15 @@ const PIVOTS = [
   { etp: 1, licence: 1500 },
   { etp: 10, licence: 1500 },
   { etp: 11, licence: 1600 },
-  { etp: 25, licence: 2000 },
-  { etp: 50, licence: 2600 },
-  { etp: 100, licence: 4000 },
-  { etp: 150, licence: 5300 },
-  { etp: 200, licence: 6700 },
-  { etp: 300, licence: 9400 },
-  { etp: 400, licence: 12100 },
+  { etp: 20, licence: 1700 },
+  { etp: 25, licence: 1800 },
+  { etp: 37, licence: 2100 },
+  { etp: 50, licence: 2300 },
+  { etp: 100, licence: 3300 },
+  { etp: 150, licence: 4300 },
+  { etp: 200, licence: 5300 },
+  { etp: 300, licence: 7300 },
+  { etp: 400, licence: 9300 },
 ] as const
 
 describe("pivots du barème", () => {
@@ -68,15 +70,15 @@ describe("pivots du barème", () => {
 // Le tableau publié sur /tarifs. Ces valeurs sont la référence commerciale :
 // si un changement de barème les fait bouger, c'est ici que ça doit casser.
 const TABLEAU_REFERENCE = [
-  { etp: 20, catalogue: 1800, coutParEtp: "90" },
-  { etp: 30, catalogue: 2100, coutParEtp: "70" },
-  { etp: 50, catalogue: 2600, coutParEtp: "52" },
-  { etp: 75, catalogue: 3300, coutParEtp: "44" },
-  { etp: 100, catalogue: 4000, coutParEtp: "40" },
-  { etp: 150, catalogue: 5300, coutParEtp: "35" },
-  { etp: 200, catalogue: 6700, coutParEtp: "33.50" },
-  { etp: 300, catalogue: 9400, coutParEtp: "31" },
-  { etp: 400, catalogue: 12100, coutParEtp: "30.25" },
+  { etp: 20, catalogue: 1700, coutParEtp: "85" },
+  { etp: 30, catalogue: 1900, coutParEtp: "63" },
+  { etp: 50, catalogue: 2300, coutParEtp: "46" },
+  { etp: 75, catalogue: 2800, coutParEtp: "37" },
+  { etp: 100, catalogue: 3300, coutParEtp: "33" },
+  { etp: 150, catalogue: 4300, coutParEtp: "29" },
+  { etp: 200, catalogue: 5300, coutParEtp: "26.50" },
+  { etp: 300, catalogue: 7300, coutParEtp: "24" },
+  { etp: 400, catalogue: 9300, coutParEtp: "23.25" },
 ] as const
 
 describe("tableau de référence", () => {
@@ -105,7 +107,7 @@ describe("prixCatalogue", () => {
     expect(prixCatalogue(10)).toBe(1500)
   })
 
-  // Borne 10/11 : le premier ETP supplémentaire coûte 27 CHF, arrondis à la
+  // Borne 10/11 : le premier ETP supplémentaire coûte 20 CHF, arrondis à la
   // centaine supérieure. Un barème par tranches ferait ici un saut brutal.
   it("franchit la borne 10/11 sans effet de seuil", () => {
     expect(prixCatalogue(11)).toBe(1600)
@@ -124,7 +126,7 @@ describe("prixCatalogue", () => {
 // Les propriétés strictes se testent sur le prix exact (avant arrondi) : sur
 // les valeurs arrondies à la centaine, la monotonie stricte point par point est
 // mathématiquement impossible — le prix stagne entre deux paliers (1'600 CHF de
-// 11 à 13 ETP), et le coût par ETP arrondi remonte de quelques centimes au
+// 11 à 15 ETP), et le coût par ETP arrondi remonte de quelques centimes au
 // passage d'un palier. L'arrondi borne ces effets à moins de 100 CHF, ce que
 // vérifient les tests sur les valeurs arrondies.
 describe("monotonie sur l'intervalle 1–400", () => {
@@ -180,7 +182,7 @@ describe("coûts unitaires", () => {
     const tarif = calculerTarif(100)
     if (tarif.surDevis) throw new Error("100 ETP devrait être chiffré")
 
-    expect(tarif.coutParEtp).toBe(40)
+    expect(tarif.coutParEtp).toBe(33)
   })
 
   // Le coût par collaborateur estimé n'est pas un montant facturé : il rapporte
@@ -189,8 +191,8 @@ describe("coûts unitaires", () => {
     const tarif = calculerTarif(100)
     if (tarif.surDevis) throw new Error("100 ETP devrait être chiffré")
 
-    expect(tarif.coutParCollaborateurEstime).toBeCloseTo(4000 / 140)
-    expect(formaterCHF(tarif.coutParCollaborateurEstime)).toBe("29")
+    expect(tarif.coutParCollaborateurEstime).toBeCloseTo(3300 / 140)
+    expect(formaterCHF(tarif.coutParCollaborateurEstime)).toBe("24")
   })
 
   it("reste inférieur au coût par ETP, le ratio étant supérieur à 1", () => {
@@ -211,17 +213,17 @@ describe("coûts unitaires", () => {
 // informatif : il ne doit jamais changer le montant de la licence, et doit
 // rester muet dès que la saisie ne permet pas un affichage honnête.
 describe("coutParCollaborateur", () => {
-  const licence = 4000 // 100 ETP
+  const licence = 3300 // 100 ETP
 
   it("divise la licence par l'effectif déclaré", () => {
     const cout = coutParCollaborateur(licence, 150, 100)
     expect(cout).not.toBeNull()
-    expect(cout?.an).toBeCloseTo(4000 / 150)
-    expect(cout?.mois).toBeCloseTo(4000 / 150 / 12)
+    expect(cout?.an).toBeCloseTo(3300 / 150)
+    expect(cout?.mois).toBeCloseTo(3300 / 150 / 12)
   })
 
   it("accepte un effectif égal au nombre d'ETP", () => {
-    expect(coutParCollaborateur(licence, 100, 100)?.an).toBe(40)
+    expect(coutParCollaborateur(licence, 100, 100)?.an).toBe(33)
   })
 
   // Moins de collaborateurs que d'ETP : le chiffre serait calculable mais
@@ -257,16 +259,16 @@ describe("coutParCollaborateur", () => {
 describe("formatage", () => {
   it("sépare les milliers par une apostrophe suisse", () => {
     expect(formaterCHF(1500)).toBe("1’500")
-    expect(formaterCHF(12100)).toBe("12’100")
+    expect(formaterCHF(9300)).toBe("9’300")
     expect(formaterCHF(900)).toBe("900")
   })
 
   it("affiche le coût par ETP au centime seulement s'il tombe juste", () => {
     expect(formaterCoutParEtp(200)).toBe("200")
-    expect(formaterCoutParEtp(90)).toBe("90")
-    expect(formaterCoutParEtp(33.5)).toBe("33.50")
-    expect(formaterCoutParEtp(30.25)).toBe("30.25")
-    expect(formaterCoutParEtp(5300 / 150)).toBe("35")
+    expect(formaterCoutParEtp(85)).toBe("85")
+    expect(formaterCoutParEtp(26.5)).toBe("26.50")
+    expect(formaterCoutParEtp(23.25)).toBe("23.25")
+    expect(formaterCoutParEtp(4300 / 150)).toBe("29")
   })
 })
 

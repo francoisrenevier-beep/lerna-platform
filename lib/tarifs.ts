@@ -16,7 +16,7 @@ export const SOCLE_CHF = 1500
 export const SEUIL_SOCLE_ETP = 10
 
 /** Montant par ETP au-delà de `SEUIL_SOCLE_ETP`, en francs. */
-export const TAUX_PAR_ETP = 27
+export const TAUX_PAR_ETP = 20
 
 /** Au-delà de cet effectif, aucun montant n'est affiché : proposition sur mesure. */
 export const PLAFOND_DEVIS_ETP = 400
