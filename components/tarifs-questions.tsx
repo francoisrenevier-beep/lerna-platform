@@ -1,8 +1,4 @@
-import {
-  conditionsLicence,
-  formationSignature,
-  moduleSurMesure,
-} from "@/content/site"
+import { conditionsLicence, formationSignature } from "@/content/site"
 import { FaqJsonLd } from "@/components/faq-jsonld"
 import {
   Accordion,
@@ -53,11 +49,6 @@ const questions = [
     id: "delai-signature",
     question: "Quand pouvons-nous demander notre formation signature ?",
     reponse: formationSignature.reponseDelai,
-  },
-  {
-    id: "module-sur-mesure",
-    question: "Et si le sujet n'existe pas au catalogue ?",
-    reponse: `${moduleSurMesure.definition} C'est une prestation distincte de la formation signature, facturée à part : un forfait selon l'ampleur, arrêté sur devis, dans une fourchette indicative de ${moduleSurMesure.fourchette}. Il est compris sans supplément ${moduleSurMesure.inclusionSansSupplement}.`,
   },
   {
     id: "fin-de-licence",

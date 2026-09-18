@@ -1,7 +1,6 @@
-import { Clock, PenLine } from "lucide-react"
-import Link from "next/link"
+import { Clock } from "lucide-react"
 
-import { formationSignature, moduleSurMesure } from "@/content/site"
+import { formationSignature } from "@/content/site"
 
 /**
  * Section « Votre formation signature » de la page /tarifs.
@@ -9,19 +8,11 @@ import { formationSignature, moduleSurMesure } from "@/content/site"
  * Pleine largeur sur fond navy : c'est l'argument central de la page, et le
  * contraste le détache des sections tarifaires qui l'entourent.
  *
- * Deux prestations y sont distinguées, et la distinction est le sujet de la
- * section, pas un détail de mise en page :
- *
- * - l'adaptation contextuelle — « votre formation signature » — est comprise
- *   dans toute licence. Aucun montant n'est affiché à son sujet : y faire
- *   figurer un prix la ferait lire comme une option facturée. Ne jamais y
- *   réintroduire de chiffre, à l'exception de l'enveloppe de travail, qui doit
- *   au contraire rester visible ;
- * - le module entièrement sur mesure est facturé à part, et porte donc sa
- *   fourchette indicative. Elle vient de `lib/tarifs` via `content/site`.
- *
- * Confondre les deux, c'était promettre une production sans limite pour le prix
- * du socle.
+ * L'adaptation contextuelle — « votre formation signature » — est comprise
+ * dans toute licence. Aucun montant n'est affiché à son sujet : y faire figurer
+ * un prix la ferait lire comme une option facturée. Ne jamais y réintroduire de
+ * chiffre, à l'exception de l'enveloppe de travail, qui doit au contraire
+ * rester visible.
  */
 
 const etapes = [
@@ -139,47 +130,6 @@ export function TarifsFormationSignature() {
             clinique, ni avis juridique. Elle ne remplace pas le présentiel, elle
             le prépare et ancre ce qui a été transmis.
           </p>
-        </div>
-
-        {/* Prestation distincte, présentée comme telle : encadré à part, titre
-            qui la nomme, montant annoncé. Une institution doit pouvoir dire, en
-            lisant cette page, ce qui est compris et ce qui ne l'est pas. */}
-        <div className="mt-12 rounded-2xl border border-white/20 bg-white/[0.06] p-7 sm:p-8">
-          <p className="text-sm font-semibold uppercase tracking-wide text-white/60">
-            Prestation distincte, facturée à part
-          </p>
-          <h3 className="mt-3 flex items-center gap-3 text-xl font-bold text-white">
-            <PenLine aria-hidden className="h-5 w-5 shrink-0 text-[#3DBFA0]" />
-            Un module entièrement sur mesure
-          </h3>
-          <p className="mt-4 max-w-3xl leading-relaxed text-white/75">
-            {moduleSurMesure.definition} C&apos;est un travail d&apos;écriture
-            complet, sans commune mesure avec une adaptation : il fait
-            l&apos;objet d&apos;un forfait selon l&apos;ampleur, arrêté sur
-            devis. Comptez {moduleSurMesure.delaiBorne}.
-          </p>
-
-          <dl className="mt-6 grid gap-5 sm:grid-cols-2">
-            <div className="rounded-xl bg-[#1B2D5B]/40 p-5">
-              <dt className="text-sm text-white/60">Fourchette indicative</dt>
-              <dd className="mt-1.5 text-lg font-bold text-white tabular-nums">
-                {moduleSurMesure.fourchette}
-              </dd>
-            </div>
-            <div className="rounded-xl bg-[#1B2D5B]/40 p-5">
-              <dt className="text-sm text-white/60">Compris sans supplément</dt>
-              <dd className="mt-1.5 leading-relaxed text-white">
-                {moduleSurMesure.inclusionSansSupplement}
-              </dd>
-            </div>
-          </dl>
-
-          <Link
-            href="/contact?sujet=formation-institution"
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3DBFA0] transition-colors hover:text-white"
-          >
-            Nous parler de ce sujet →
-          </Link>
         </div>
       </div>
     </section>

@@ -198,7 +198,7 @@ export const conditionsLicence: ConditionLicence[] = [
     titre: `Engagement sur ${ENGAGEMENT_GEL_ANNEES} ans`,
     texte: `Un engagement sur ${ENGAGEMENT_GEL_ANNEES} ans gèle le tarif sur toute la période : il n'est pas indexé.`,
     question: `Que change un engagement sur ${ENGAGEMENT_GEL_ANNEES} ans ?`,
-    reponse: `Le tarif est gelé sur toute la période : il n'est pas indexé au renouvellement. Le module entièrement sur mesure est par ailleurs compris sans supplément. Le montant de la licence, lui, reste celui du barème.`,
+    reponse: `Le tarif est gelé sur toute la période : il n'est pas indexé au renouvellement. Le montant de la licence, lui, reste celui du barème.`,
   },
   {
     id: "prorata",
