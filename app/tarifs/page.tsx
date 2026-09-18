@@ -189,7 +189,7 @@ export default function TarifsPage() {
             pour examiner ensemble les conditions d&apos;un partenariat.
           </p>
 
-          {/* Conditions. Trois règles que la direction cherchera de toute façon
+          {/* Conditions. Deux règles que la direction cherchera de toute façon
               avant de porter la licence au budget : autant les poser sous la
               grille plutôt que de les laisser se découvrir au contrat. Texte
               sobre, sans mise en avant : ce sont des règles, pas des arguments.
@@ -197,7 +197,7 @@ export default function TarifsPage() {
               FAQPage, depuis `content/site`. */}
           <div className="mt-12 border-t border-[#1B2D5B]/10 pt-10">
             <h3 className="text-lg font-semibold text-[#1B2D5B]">Conditions</h3>
-            <dl className="mt-6 grid gap-6 sm:grid-cols-3">
+            <dl className="mt-6 grid gap-6 sm:grid-cols-2">
               {conditionsLicence.map((condition) => (
                 <div key={condition.id}>
                   <dt className="text-sm font-semibold text-[#1B2D5B]">

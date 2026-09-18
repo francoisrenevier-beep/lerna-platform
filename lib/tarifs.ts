@@ -89,14 +89,16 @@ export const SUR_MESURE_MAX_CHF = 4500
 /** Effectif à partir duquel le module sur mesure est compris sans supplément. */
 export const SUR_MESURE_INCLUS_DES_ETP = 150
 
-/** Durée d'engagement ouvrant le gel du tarif, en années. */
-export const ENGAGEMENT_GEL_ANNEES = 3
+/**
+ * Durée d'engagement ouvrant le rabais, en années.
+ *
+ * Sans engagement, le contrat est annuel et résiliable à chaque échéance. Avec
+ * engagement, la licence reste facturée chaque année.
+ */
+export const ENGAGEMENT_ANNEES = 3
 
-/** Plafond de l'indexation annuelle, en pourcent. */
-export const INDEXATION_PLAFOND_POURCENT = 3
-
-/** Préavis d'annonce de l'indexation avant échéance, en mois. */
-export const INDEXATION_PREAVIS_MOIS = 3
+/** Rabais sur la licence annuelle en cas d'engagement, en pourcent. */
+export const RABAIS_ENGAGEMENT_POURCENT = 15
 
 // ─── Calcul ──────────────────────────────────────────────────────────────────
 

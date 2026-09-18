@@ -19,10 +19,9 @@ import {
   ADAPTATION_DISPONIBLE_DES_MOIS,
   ADAPTATION_HEURES_MAX,
   ADAPTATION_HEURES_MIN,
-  ENGAGEMENT_GEL_ANNEES,
+  ENGAGEMENT_ANNEES,
   formaterCHF,
-  INDEXATION_PLAFOND_POURCENT,
-  INDEXATION_PREAVIS_MOIS,
+  RABAIS_ENGAGEMENT_POURCENT,
   SUR_MESURE_INCLUS_DES_ETP,
   SUR_MESURE_MIN_CHF,
   SUR_MESURE_MAX_CHF,
@@ -158,7 +157,7 @@ export const moduleSurMesure = {
   fourchette: `${formaterCHF(SUR_MESURE_MIN_CHF)} à ${formaterCHF(SUR_MESURE_MAX_CHF)} CHF`,
 
   /** Les deux cas où la prestation est comprise sans supplément. */
-  inclusionSansSupplement: `au-delà de ${SUR_MESURE_INCLUS_DES_ETP} ETP, ou en cas d'engagement sur ${ENGAGEMENT_GEL_ANNEES} ans`,
+  inclusionSansSupplement: `au-delà de ${SUR_MESURE_INCLUS_DES_ETP} ETP, ou en cas d'engagement sur ${ENGAGEMENT_ANNEES} ans`,
 
   delai: DELAI_SUR_MESURE,
   delaiBorne: `${DELAI_SUR_MESURE} entre le premier entretien de cadrage et la mise en ligne`,
@@ -166,13 +165,16 @@ export const moduleSurMesure = {
 
 // ─── Conditions de la licence ────────────────────────────────────────────────
 //
-// Source unique des trois règles contractuelles annoncées publiquement. La
+// Source unique des règles contractuelles annoncées publiquement. La
 // section « Conditions » de /tarifs et l'accordéon FAQ les consomment toutes
 // deux : c'est ce qui garantit que la page et le balisage FAQPage disent la
 // même chose.
 //
-// Registre : ces règles se constatent, elles ne se vendent pas. Le gel du tarif
-// n'est jamais présenté comme un rabais, et aucune remise n'est mentionnée.
+// Registre : ces règles se constatent, elles ne se vendent pas. Le rabais
+// d'engagement est énoncé comme une condition, jamais mis en avant.
+//
+// Pas d'indexation : le tarif est annuel et le contrat résiliable chaque année.
+// Annoncer un mécanisme d'indexation n'aurait pas de sens dans ce cadre.
 
 export type ConditionLicence = {
   /** Identifiant stable, réutilisé comme clé d'accordéon. */
@@ -187,18 +189,11 @@ export type ConditionLicence = {
 
 export const conditionsLicence: ConditionLicence[] = [
   {
-    id: "indexation",
-    titre: "Indexation annuelle",
-    texte: `Le tarif peut être indexé au renouvellement, dans la limite de ${INDEXATION_PLAFOND_POURCENT} % par année. Toute indexation est annoncée ${INDEXATION_PREAVIS_MOIS} mois avant l'échéance.`,
-    question: "Le tarif peut-il évoluer d'une année à l'autre ?",
-    reponse: `Le tarif est garanti pendant toute la durée du contrat. Au renouvellement, il peut être indexé dans la limite de ${INDEXATION_PLAFOND_POURCENT} % par année. Toute indexation vous est annoncée ${INDEXATION_PREAVIS_MOIS} mois avant l'échéance, de façon à ce qu'elle puisse être portée au budget.`,
-  },
-  {
     id: "engagement",
-    titre: `Engagement sur ${ENGAGEMENT_GEL_ANNEES} ans`,
-    texte: `Un engagement sur ${ENGAGEMENT_GEL_ANNEES} ans gèle le tarif sur toute la période : il n'est pas indexé.`,
-    question: `Que change un engagement sur ${ENGAGEMENT_GEL_ANNEES} ans ?`,
-    reponse: `Le tarif est gelé sur toute la période : il n'est pas indexé au renouvellement. Le montant de la licence, lui, reste celui du barème.`,
+    titre: `Engagement sur ${ENGAGEMENT_ANNEES} ans`,
+    texte: `Un contrat sur ${ENGAGEMENT_ANNEES} ans ouvre un rabais de ${RABAIS_ENGAGEMENT_POURCENT} % sur la licence. Elle reste facturée chaque année.`,
+    question: `Que change un engagement sur ${ENGAGEMENT_ANNEES} ans ?`,
+    reponse: `Le contrat est annuel et résiliable à chaque échéance. Un contrat sur ${ENGAGEMENT_ANNEES} ans ouvre un rabais de ${RABAIS_ENGAGEMENT_POURCENT} % sur le montant de la licence, qui reste facturée chaque année.`,
   },
   {
     id: "prorata",

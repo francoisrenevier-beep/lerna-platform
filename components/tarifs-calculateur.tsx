@@ -233,8 +233,7 @@ export function TarifsCalculateur() {
       <p className="mt-6 border-t border-[#1B2D5B]/10 pt-4 text-sm leading-relaxed text-muted-foreground">
         Ce tarif est garanti pendant toute la durée de votre contrat. Au
         renouvellement, il n&apos;est recalculé que si l&apos;effectif de votre
-        institution a varié de plus de vingt pour cent, et ne peut être indexé
-        que dans les limites précisées sous la grille.
+        institution a varié de plus de vingt pour cent.
       </p>
     </div>
   )

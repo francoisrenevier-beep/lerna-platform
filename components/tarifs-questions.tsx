@@ -17,10 +17,10 @@ import {
  *
  * La règle de stabilité tarifaire (garantie pendant le contrat, réexamen au
  * renouvellement au-delà de vingt pour cent de variation d'effectif) doit
- * rester lisible ici. Elle est portée par l'entrée « effectif-evolution » et
- * par la condition « indexation », reprise de `content/site` — les trois
- * conditions de la licence sont écrites une seule fois, et alimentent à la fois
- * cet accordéon, son balisage FAQPage et la section « Conditions » de la page.
+ * rester lisible ici. Elle est portée par l'entrée « effectif-evolution ». Les
+ * conditions de la licence, reprises de `content/site`, sont écrites une seule
+ * fois, et alimentent à la fois cet accordéon, son balisage FAQPage et la
+ * section « Conditions » de la page.
  */
 const questions = [
   ...conditionsLicence.map((condition) => ({
