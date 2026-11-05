@@ -9,8 +9,9 @@ import { TarifsTableau } from "@/components/tarifs-tableau"
 import { TarifsCalculateur } from "@/components/tarifs-calculateur"
 import { TarifsFormationSignature } from "@/components/tarifs-formation-signature"
 import { TarifsQuestions } from "@/components/tarifs-questions"
+import { TarifSurProposition } from "@/components/tarif-sur-proposition"
 import { conditionsLicence } from "@/content/site"
-import { PLAFOND_DEVIS_ETP } from "@/lib/tarifs"
+import { PLAFOND_DEVIS_ETP, TARIF_PUBLIC_AFFICHE } from "@/lib/tarifs"
 
 // Pas de données structurées Offer/Product : le tarif dépend de l'effectif de
 // l'institution, ce n'est pas un prix fixe. Les annoncer comme tel exposerait
@@ -63,7 +64,9 @@ export default function TarifsPage() {
               href="#tarif"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B2D5B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1B2D5B]/90"
             >
-              Calculer notre tarif
+              {TARIF_PUBLIC_AFFICHE
+                ? "Calculer notre tarif"
+                : "Comment le tarif est établi"}
             </Link>
             <Link
               href="/contact?sujet=licence-institutionnelle"
@@ -129,8 +132,15 @@ export default function TarifsPage() {
         </div>
       </section>
 
-      {/* 3 — Le tarif. La formule d'abord, pour que le socle ne soit jamais lu
-             seul, puis le simulateur, puis la grille en repli. */}
+      {/* 3 — Le tarif, sous l'interrupteur `TARIF_PUBLIC_AFFICHE`.
+
+             Affiché : la formule d'abord, pour que le socle ne soit jamais lu
+             seul, puis le simulateur, puis la grille en repli.
+
+             Masqué : la page annonce une proposition établie institution par
+             institution, et plus aucun montant n'est publié. Les trois
+             composants restent montés dans la branche voisine et reviennent
+             tels quels dès que l'interrupteur repasse à `true`. */}
       <section
         id="tarif"
         className="scroll-mt-40 border-y border-[#1B2D5B]/[0.06] bg-gradient-to-br from-[#3DBFA0]/[0.09] via-[#F8FAFC] to-[#1B2D5B]/[0.05] py-16 sm:py-20"
@@ -140,76 +150,91 @@ export default function TarifsPage() {
             Ce que ça coûte
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Un seul contrat, calculé de la même manière pour toutes les
-            institutions. Pas de palier, pas de conditions particulières selon
-            l&apos;interlocuteur.
+            Un seul contrat, calculé sur l&apos;effectif de votre institution.
+            Le même mode de calcul s&apos;applique à toutes les
+            institutions&nbsp;: pas de palier, pas de conditions particulières
+            selon l&apos;interlocuteur.
           </p>
 
-          <div className="mt-10">
-            <TarifsFormule />
-          </div>
-
-          <p className="mt-6 leading-relaxed text-muted-foreground">
-            Le socle couvre les institutions jusqu&apos;à dix ETP&nbsp;;
-            au-delà, le tarif suit l&apos;effectif. La formation signature et
-            l&apos;accès au catalogue ne se souscrivent pas séparément. Le calcul
-            se fait sur les ETP par simplicité&nbsp;: aucun collaborateur
-            n&apos;est décompté.
-          </p>
-
-          <div className="mt-10">
-            <TarifsCalculateur />
-          </div>
-
-          {/* Grille repliée : le simulateur répond mieux à la question que le
-              tableau, qui reste une référence à vérifier. Un `details` natif
-              plutôt qu'un accordéon — le contenu reste dans le HTML servi. */}
-          <details className="group mt-6 rounded-2xl border border-[#1B2D5B]/10 bg-white/70">
-            <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 list-none text-sm font-semibold text-[#1B2D5B] marker:content-none [&::-webkit-details-marker]:hidden">
-              Voir la grille complète, de 20 à {PLAFOND_DEVIS_ETP} ETP
-              <ChevronDown
-                aria-hidden
-                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <div className="border-t border-[#1B2D5B]/10 px-6 pb-6 pt-6">
-              <TarifsTableau />
+          {TARIF_PUBLIC_AFFICHE ? (
+            <>
+            <div className="mt-10">
+              <TarifsFormule />
             </div>
-          </details>
 
-          {/* Ces deux mentions doivent rester lisibles sans ouvrir la grille :
-              la première cadre l'attente des grandes institutions, la seconde
-              ouvre la porte à celles qui ne peuvent pas suivre le barème. */}
+            <p className="mt-6 leading-relaxed text-muted-foreground">
+              Le socle couvre les institutions jusqu&apos;à dix ETP&nbsp;;
+              au-delà, le tarif suit l&apos;effectif. La formation signature et
+              l&apos;accès au catalogue ne se souscrivent pas séparément. Le calcul
+              se fait sur les ETP par simplicité&nbsp;: aucun collaborateur
+              n&apos;est décompté.
+            </p>
+
+            <div className="mt-10">
+              <TarifsCalculateur />
+            </div>
+
+            {/* Grille repliée : le simulateur répond mieux à la question que le
+                tableau, qui reste une référence à vérifier. Un `details` natif
+                plutôt qu'un accordéon — le contenu reste dans le HTML servi. */}
+            <details className="group mt-6 rounded-2xl border border-[#1B2D5B]/10 bg-white/70">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 list-none text-sm font-semibold text-[#1B2D5B] marker:content-none [&::-webkit-details-marker]:hidden">
+                Voir la grille complète, de 20 à {PLAFOND_DEVIS_ETP} ETP
+                <ChevronDown
+                  aria-hidden
+                  className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <div className="border-t border-[#1B2D5B]/10 px-6 pb-6 pt-6">
+                <TarifsTableau />
+              </div>
+            </details>
+
+            {/* Ces deux mentions doivent rester lisibles sans ouvrir la grille :
+                la première cadre l'attente des grandes institutions, la seconde
+                ouvre la porte à celles qui ne peuvent pas suivre le barème. */}
+            <p className="mt-8 text-sm text-muted-foreground">
+              Au-delà de {PLAFOND_DEVIS_ETP} ETP, nous établissons une proposition
+              adaptée à votre organisation.
+            </p>
+            </>
+          ) : (
+            <TarifSurProposition />
+          )}
+
           <p className="mt-8 text-sm text-muted-foreground">
-            Au-delà de {PLAFOND_DEVIS_ETP} ETP, nous établissons une proposition
-            adaptée à votre organisation.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
             Les institutions dont la situation le justifie peuvent nous contacter
             pour examiner ensemble les conditions d&apos;un partenariat.
           </p>
 
-          {/* Conditions. Deux règles que la direction cherchera de toute façon
+          {/* Conditions. Les règles que la direction cherchera de toute façon
               avant de porter la licence au budget : autant les poser sous la
               grille plutôt que de les laisser se découvrir au contrat. Texte
               sobre, sans mise en avant : ce sont des règles, pas des arguments.
               Les mêmes formulations alimentent l'accordéon FAQ et son balisage
-              FAQPage, depuis `content/site`. */}
-          <div className="mt-12 border-t border-[#1B2D5B]/10 pt-10">
-            <h3 className="text-lg font-semibold text-[#1B2D5B]">Conditions</h3>
-            <dl className="mt-6 grid gap-6 sm:grid-cols-2">
-              {conditionsLicence.map((condition) => (
-                <div key={condition.id}>
-                  <dt className="text-sm font-semibold text-[#1B2D5B]">
-                    {condition.titre}
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {condition.texte}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+              FAQPage, depuis `content/site`.
+
+              Sous l'interrupteur, comme la grille : un rabais ou une
+              facturation au prorata ne se lisent que rapportés à un montant. */}
+          {TARIF_PUBLIC_AFFICHE && (
+            <div className="mt-12 border-t border-[#1B2D5B]/10 pt-10">
+              <h3 className="text-lg font-semibold text-[#1B2D5B]">
+                Conditions
+              </h3>
+              <dl className="mt-6 grid gap-6 sm:grid-cols-2">
+                {conditionsLicence.map((condition) => (
+                  <div key={condition.id}>
+                    <dt className="text-sm font-semibold text-[#1B2D5B]">
+                      {condition.titre}
+                    </dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {condition.texte}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </div>
       </section>
 

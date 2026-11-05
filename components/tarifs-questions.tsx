@@ -1,4 +1,5 @@
 import { conditionsLicence, formationSignature } from "@/content/site"
+import { TARIF_PUBLIC_AFFICHE } from "@/lib/tarifs"
 import { FaqJsonLd } from "@/components/faq-jsonld"
 import {
   Accordion,
@@ -15,14 +16,20 @@ import {
  * la formation signature. Deux listes séparées évitent d'imposer aux visiteurs
  * de /tarifs une FAQ générale, et à ceux de /faq des questions de facturation.
  *
- * La règle de stabilité tarifaire (garantie pendant le contrat, réexamen au
- * renouvellement au-delà de vingt pour cent de variation d'effectif) doit
- * rester lisible ici. Elle est portée par l'entrée « effectif-evolution ». Les
- * conditions de la licence, reprises de `content/site`, sont écrites une seule
- * fois, et alimentent à la fois cet accordéon, son balisage FAQPage et la
- * section « Conditions » de la page.
+ * Les questions qui ne valent qu'avec un barème publié — les conditions de la
+ * licence reprises de `content/site`, et la règle de stabilité tarifaire portée
+ * par « effectif-evolution » — suivent l'interrupteur `TARIF_PUBLIC_AFFICHE` :
+ * annoncer qu'un tarif est garanti, réexaminé ou facturé au prorata n'a pas de
+ * sens tant qu'aucun montant n'est publié. Elles reviennent avec le barème.
+ *
+ * Restent affichées les questions qui portent sur la prestation elle-même, et
+ * que le masquage du tarif ne touche pas.
+ *
+ * Les conditions de la licence sont écrites une seule fois dans `content/site`,
+ * et alimentent à la fois cet accordéon, son balisage FAQPage et la section
+ * « Conditions » de la page.
  */
-const questions = [
+const questionsTarifaires = [
   ...conditionsLicence.map((condition) => ({
     id: condition.id,
     question: condition.question,
@@ -34,6 +41,10 @@ const questions = [
     reponse:
       "Le tarif n'est réexaminé qu'au renouvellement, et uniquement si l'effectif de l'institution a varié de plus de vingt pour cent.",
   },
+]
+
+const questions = [
+  ...(TARIF_PUBLIC_AFFICHE ? questionsTarifaires : []),
   {
     id: "licences-utilisateur",
     question: "Faut-il acheter des licences par utilisateur ?",

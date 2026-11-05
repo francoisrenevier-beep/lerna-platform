@@ -9,6 +9,19 @@
 // montant par collaborateur au-delà d'un effectif inclus.
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Interrupteur du barème public.
+ *
+ * `false` masque le tarif sur /tarifs sans rien démonter : la formule, le
+ * simulateur et la grille restent en place, le barème reste calculable et
+ * testé, mais la page annonce une proposition établie institution par
+ * institution. Repasser à `true` réaffiche le barème tel quel.
+ *
+ * Tant qu'il est à `false`, aucun montant de licence n'est publié : ne pas
+ * réintroduire de chiffre ailleurs pour compenser.
+ */
+export const TARIF_PUBLIC_AFFICHE: boolean = false
+
 /** Socle institutionnel, en CHF. Couvre l'accès de l'institution. */
 export const SOCLE_CHF = 1500
 
