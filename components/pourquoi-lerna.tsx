@@ -1,6 +1,7 @@
 import { Users, Zap, TrendingUp, RefreshCw } from "lucide-react"
 
-const cartes = [
+// Exporté pour la version éditoriale (components/site/sections).
+export const cartes = [
   {
     icon: Users,
     titre: "Ancré dans le terrain",

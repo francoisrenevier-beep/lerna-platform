@@ -14,7 +14,7 @@ export function CommentCaMarche() {
       <Container>
         <Reveal className="mx-auto max-w-3xl text-center">
           <H2 className="text-white">
-            <Souligne texte={"Comment ça fonctionne ?"} mot="fonctionne" />
+            <Souligne texte={"Comment ça fonctionne\u00a0?"} mot="fonctionne" />
           </H2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/75">
             Un processus simple pour former toute votre équipe
