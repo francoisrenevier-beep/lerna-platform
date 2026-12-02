@@ -41,15 +41,16 @@ const questions: {
     id: "q4",
     question: "Pouvons-nous faire adapter une formation à notre institution ?",
     reponse:
-      "Oui. Chaque licence annuelle comprend votre formation signature. " +
+      "Oui, c'est votre formation signature. " +
       formationSignature.definition +
+      " " +
+      formationSignature.inclusionComplete +
       " Elle est visible de vos seuls collaborateurs et hébergée aux côtés du catalogue commun.\n\nVous nous transmettez vos éléments (situations rencontrées, procédures, vocabulaire interne, documents de référence), et nous retravaillons le module. Le contenu que vous fournissez reste votre propriété ; nous en assurons la mise en forme, l'hébergement et le suivi des consultations.\n\n" +
       formationSignature.reponseDelai +
       "\n\nUn module écrit entièrement sur mesure, sur un sujet absent du catalogue, est une prestation distincte et facturée : forfait selon l'ampleur, sur devis, dans une fourchette indicative de " +
       moduleSurMesure.fourchette +
-      ". Il est compris sans supplément " +
-      moduleSurMesure.inclusionSansSupplement +
-      ".",
+      ". " +
+      moduleSurMesure.conditionDevis,
   },
   {
     id: "q5",
@@ -61,7 +62,7 @@ const questions: {
     id: "q6",
     question: "Comment se passe la mise en route ?",
     reponse:
-      "Votre institution souscrit une licence annuelle, tout inclus. Vos collaborateurs créent leur compte en quelques secondes grâce à un code institutionnel, puis accèdent immédiatement à l'ensemble des formations. Aucune installation, aucune logistique complexe : l'accès est disponible en tout temps, sur tous les supports.",
+      "Votre institution signe une licence annuelle, résiliable chaque année. Vos collaborateurs créent leur compte en quelques secondes grâce à un code institutionnel, puis accèdent immédiatement à l'ensemble des formations. Aucune installation, aucune logistique complexe : l'accès est disponible en tout temps, sur tous les supports.",
   },
   {
     id: "q7",

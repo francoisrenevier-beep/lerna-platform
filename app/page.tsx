@@ -67,7 +67,7 @@ export default function Home() {
             Une licence pour tous vos collaborateurs
           </h2>
           <p className="mt-4 text-lg text-white/70">
-            Tarif annuel tout inclus, accès illimité pour l&apos;ensemble de vos collaborateurs,
+            Un tarif annuel unique, accès illimité pour l&apos;ensemble de vos collaborateurs,
             nouvelles formations comprises.
           </p>
           <Link

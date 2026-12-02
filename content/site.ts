@@ -12,7 +12,9 @@
 // domaines : ces valeurs périment à chaque publication au catalogue.
 //
 // ⚠️ Aucun montant ni aucune valeur du barème ne s'écrit en clair ici : tout
-// vient de `lib/tarifs`, seule source de vérité tarifaire.
+// vient de `lib/pricing/tarifs`, seule source de vérité tarifaire. `lib/tarifs`
+// (déprécié) ne fournit plus que les constantes de production de la formation
+// signature et du module sur mesure.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import {
@@ -26,6 +28,18 @@ import {
   SUR_MESURE_MIN_CHF,
   SUR_MESURE_MAX_CHF,
 } from "@/lib/tarifs"
+import {
+  ETP_ROUNDING_STEP,
+  ETP_UPDATE_THRESHOLD,
+  formaterMontant,
+  formaterPourcentage,
+  MAX_ETP_SELF_SERVICE,
+  MIN_ANNUAL_PRICE,
+  PRICE_GUARANTEE_YEARS,
+  PRICE_PER_ETP_MONTH,
+  PRICE_PER_ETP_YEAR,
+  SIGNATURE_MIN_ETP,
+} from "@/lib/pricing/tarifs"
 
 // ─── Hero de l'accueil ───────────────────────────────────────────────────────
 
@@ -93,7 +107,9 @@ export const blendedLearning = {
 //
 // « Votre formation signature » désigne l'adaptation contextuelle : un module
 // existant du catalogue, retravaillé avec les situations, le vocabulaire et les
-// références de l'institution. Elle est comprise dans toute licence.
+// références de l'institution. Elle est incluse dans la licence dès
+// `SIGNATURE_MIN_ETP` ETP retenus ; en dessous, elle est proposée en option sur
+// devis (voir `formationSignature.inclusion`).
 //
 // Le module écrit entièrement sur mesure est une prestation distincte, facturée
 // à part (voir `moduleSurMesure`). Les deux étaient auparavant confondus sous
@@ -137,6 +153,12 @@ export const formationSignature = {
    */
   enveloppe: ENVELOPPE_ADAPTATION,
 
+  /** La règle d'inclusion, en clair : « incluse dès 30 ETP ». */
+  inclusion: `incluse dès ${SIGNATURE_MIN_ETP} ETP`,
+
+  /** La règle complète, pour les phrases qui doivent nommer les deux cas. */
+  inclusionComplete: `Elle est incluse dans la licence dès ${SIGNATURE_MIN_ETP} ETP. En dessous, elle est proposée en option, sur devis.`,
+
   /** Réponse de référence à « combien de temps ? », reprise par les deux FAQ. */
   reponseDelai: `L'adaptation représente une enveloppe de ${ENVELOPPE_ADAPTATION} de travail, ouverte ${DISPONIBILITE_ADAPTATION} : les premiers mois servent à identifier les modules qui comptent pour vos équipes. Une fois le module choisi et vos éléments réunis, la mise en ligne intervient sous quelques semaines.`,
 }
@@ -156,8 +178,17 @@ export const moduleSurMesure = {
    */
   fourchette: `${formaterCHF(SUR_MESURE_MIN_CHF)} à ${formaterCHF(SUR_MESURE_MAX_CHF)} CHF`,
 
-  /** Les deux cas où la prestation est comprise sans supplément. */
+  /**
+   * Les deux cas où la prestation était comprise sans supplément.
+   *
+   * @deprecated Cette inclusion reposait sur l'ancien barème et sur
+   * l'engagement pluriannuel, tous deux retirés. Le module sur mesure est
+   * désormais toujours sur devis : utiliser `conditionDevis`.
+   */
   inclusionSansSupplement: `au-delà de ${SUR_MESURE_INCLUS_DES_ETP} ETP, ou en cas d'engagement sur ${ENGAGEMENT_ANNEES} ans`,
+
+  /** La condition actuelle : toujours sur devis, quelle que soit la taille. */
+  conditionDevis: "Il fait l'objet d'un devis distinct, quelle que soit la taille de l'établissement.",
 
   delai: DELAI_SUR_MESURE,
   delaiBorne: `${DELAI_SUR_MESURE} entre le premier entretien de cadrage et la mise en ligne`,
@@ -187,6 +218,10 @@ export type ConditionLicence = {
   reponse: string
 }
 
+/**
+ * @deprecated Conditions de l'ancien barème (rabais d'engagement sur 3 ans,
+ * retiré). Utiliser `conditionsLicenceV2`, adossée à `lib/pricing/tarifs`.
+ */
 export const conditionsLicence: ConditionLicence[] = [
   {
     id: "engagement",
@@ -206,16 +241,78 @@ export const conditionsLicence: ConditionLicence[] = [
   },
 ]
 
+// ─── Grille 2 CHF par ETP — règles publiques ─────────────────────────────────
+//
+// Source unique des règles de la grille actuelle. La page /tarifs, son
+// simulateur, sa FAQ et le balisage FAQPage consomment ces textes : tous les
+// chiffres viennent de `lib/pricing/tarifs`.
+//
+// Registre : des règles qui se constatent. Pas de promotion, pas de remise,
+// pas d'urgence. On parle d'« établissements ».
+
+const PRIX_MENSUEL = `${formaterMontant(PRICE_PER_ETP_MONTH)} CHF`
+const PRIX_ANNUEL = `${formaterMontant(PRICE_PER_ETP_YEAR)} CHF`
+const MINIMUM = `${formaterMontant(MIN_ANNUAL_PRICE)} CHF`
+const SEUIL_VARIATION = formaterPourcentage(ETP_UPDATE_THRESHOLD)
+const GARANTIE = PRICE_GUARANTEE_YEARS === 3 ? "trois ans" : `${PRICE_GUARANTEE_YEARS} ans`
+const ARRONDI = ETP_ROUNDING_STEP === 10 ? "à la dizaine supérieure" : `au multiple de ${ETP_ROUNDING_STEP} supérieur`
+
+export const grilleTarifaire = {
+  /** Le tarif, en une ligne. */
+  tarifUnique: `${PRIX_MENSUEL} par ETP et par mois`,
+  tarifUniqueDetail: `Soit ${PRIX_ANNUEL} par ETP et par an, avec un minimum de ${MINIMUM} par an et par établissement.`,
+  /** Le tarif en une phrase complète, pour la FAQ. */
+  tarifPhrase: `Le tarif est de ${PRIX_MENSUEL} par ETP et par mois, soit ${PRIX_ANNUEL} par ETP et par an, avec un minimum de ${MINIMUM} par an et par établissement.`,
+
+  /** Seule formulation autorisée rapportée aux personnes. */
+  parCollaborateur: `moins de ${PRIX_MENSUEL} par collaborateur et par mois`,
+
+  /** Ce qui est compté. */
+  assiette: `Le tarif est calculé sur le total des ETP de l'établissement. Apprentis, stagiaires et remplaçants ont accès à la plateforme sans frais supplémentaires.`,
+  assietteDetail: `Le calcul porte sur le total des ETP de l'établissement, toutes fonctions confondues, tel qu'il figure dans le dernier rapport annuel ou le budget, arrondi ${ARRONDI}.`,
+
+  /** Stabilité de l'effectif. */
+  stabilite: `L'effectif est fixé à la signature et ne change pas jusqu'au renouvellement. Au renouvellement, il n'est mis à jour que s'il a varié de plus de ${SEUIL_VARIATION}.`,
+
+  /** Garantie de prix. */
+  garantie: `Le tarif par ETP est garanti ${GARANTIE} pour les établissements qui renouvellent. C'est une condition permanente de l'offre, et non une promotion.`,
+
+  /** Durée du contrat. */
+  duree: "La licence est annuelle et résiliable chaque année, sans engagement pluriannuel.",
+
+  /** Grands établissements. */
+  devis: `Au-delà de ${MAX_ETP_SELF_SERVICE} ETP, nous établissons une offre sur devis.`,
+}
+
+export const conditionsLicenceV2: ConditionLicence[] = [
+  {
+    id: "duree",
+    titre: "Licence annuelle",
+    texte: grilleTarifaire.duree,
+    question: "Sommes-nous engagés sur plusieurs années ?",
+    reponse: `Non. ${grilleTarifaire.duree} ${grilleTarifaire.garantie}`,
+  },
+  {
+    id: "prorata",
+    titre: "Signature en cours d'année",
+    texte:
+      "La première année est facturée au prorata des mois restants, puis la licence s'aligne sur l'année civile. Un établissement peut donc signer hors de son cycle budgétaire.",
+    question: "Faut-il attendre le début de l'année pour signer ?",
+    reponse:
+      "Non. La première année est facturée au prorata des mois restants, puis la licence s'aligne sur l'année civile. Vous pouvez donc signer à n'importe quel moment de votre cycle budgétaire sans payer une année pleine pour quelques mois d'accès.",
+  },
+]
+
 // ─── Section formation signature (accueil) ───────────────────────────────────
 
-// Prestation comprise dans la licence : un module du catalogue retravaillé pour
+// Prestation incluse dans la licence dès 30 ETP : un module du catalogue retravaillé pour
 // la seule institution cliente, hébergé aux côtés du catalogue commun. À
 // distinguer des parcours en partenariat ci-dessous, qui enrichissent le
 // catalogue partagé, et du module écrit sur mesure, facturé à part.
 export const formationInstitution = {
   titre: "Votre formation signature",
   introduction:
-    "Au-delà du catalogue commun, chaque licence comprend votre formation signature : un module existant, retravaillé avec les situations, le vocabulaire et les références de votre institution, et accessible à vos seules équipes. Vos exemples remplacent les exemples génériques, sans que vous ayez à écrire la formation.",
+    `Au-delà du catalogue commun, votre formation signature : un module existant, retravaillé avec les situations, le vocabulaire et les références de votre institution, et accessible à vos seules équipes. Vos exemples remplacent les exemples génériques, sans que vous ayez à écrire la formation. ${formationSignature.inclusionComplete}`,
   colonnes: [
     {
       titre: "Accueillir",
@@ -230,7 +327,7 @@ export const formationInstitution = {
     {
       titre: "Aller plus loin",
       texte:
-        "Une adaptation est comprise chaque année dans la licence. Un module écrit entièrement sur mesure, sur un sujet absent du catalogue, relève d'un mandat distinct.",
+        `Une adaptation par année de licence, ${formationSignature.inclusion}. Un module écrit entièrement sur mesure, sur un sujet absent du catalogue, relève d'un mandat distinct, sur devis.`,
     },
   ],
   cta: {
@@ -246,8 +343,8 @@ export const parcoursPartenariat = {
   paragraphes: [
     "Le catalogue Learna évolue au fil des besoins identifiés sur le terrain. Certains de ces besoins sont propres à une institution, à un secteur ou à un projet en cours. Nous développons également des parcours en partenariat, construits à partir de vos priorités et mis à disposition de vos équipes sur la plateforme.",
     "Ces parcours suivent la même démarche que les formations du catalogue : ils partent d'une question de terrain et se construisent avec les professionnel·les concerné·es.",
-    `Chaque licence comprend par ailleurs votre formation signature, visible de vos seuls collaborateurs. ${formationSignature.definition} Comptez ${formationSignature.rythme}, ouverte ${formationSignature.disponibilite}, pour une enveloppe de ${formationSignature.enveloppe} de travail.`,
-    `Écrire un module entièrement sur mesure, sur un sujet qui n'existe pas au catalogue, est une autre affaire : c'est une prestation distincte et facturée, sous forme d'un forfait selon l'ampleur, arrêté sur devis, dans une fourchette indicative de ${moduleSurMesure.fourchette}. Elle est comprise sans supplément ${moduleSurMesure.inclusionSansSupplement}.`,
+    `La licence comprend par ailleurs votre formation signature, visible de vos seuls collaborateurs. ${formationSignature.definition} ${formationSignature.inclusionComplete} Comptez ${formationSignature.rythme}, ouverte ${formationSignature.disponibilite}, pour une enveloppe de ${formationSignature.enveloppe} de travail.`,
+    `Écrire un module entièrement sur mesure, sur un sujet qui n'existe pas au catalogue, est une autre affaire : c'est une prestation distincte et facturée, sous forme d'un forfait selon l'ampleur, arrêté sur devis, dans une fourchette indicative de ${moduleSurMesure.fourchette}. ${moduleSurMesure.conditionDevis}`,
   ],
   cta: {
     libelle: "Discuter d'un parcours co-développé pour le catalogue →",
