@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { Navigation } from "@/components/navigation"
-import { FaqDirecteurs } from "@/components/faq-directeurs"
-import { Footer } from "@/components/footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { BackToTop } from "@/components/site/back-to-top"
+import { CardLink, Container } from "@/components/site/primitives"
+import { FaqEditoriale } from "@/components/site/sections/faq"
 
 export const metadata: Metadata = {
   title: "Questions fréquentes | LEARNA",
@@ -12,20 +13,21 @@ export const metadata: Metadata = {
 
 export default function FaqPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
-      <FaqDirecteurs />
-      <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-muted-foreground">
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
+      <FaqEditoriale />
+      <section className="bg-mist py-16 sm:py-20">
+        <Container className="text-center">
+          <p className="font-serif text-xl text-navy sm:text-2xl">
             Vous ne trouvez pas la réponse à votre question&nbsp;?{" "}
-            <Link href="/contact" className="font-semibold text-[#3DBFA0] hover:underline">
-              Contactez-nous →
-            </Link>
           </p>
-        </div>
+          <CardLink href="/contact" className="mt-6">
+            Contactez-nous →
+          </CardLink>
+        </Container>
       </section>
-      <Footer />
+      <SiteFooter />
+      <BackToTop />
     </main>
   )
 }

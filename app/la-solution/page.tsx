@@ -80,7 +80,7 @@ export default function LaSolutionPage() {
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <H2>
-              <Souligne texte={"Prêt à découvrir LEARNA ?"} mot="découvrir" />
+              <Souligne texte={"Prêt à découvrir LEARNA\u00a0?"} mot="découvrir" />
             </H2>
             <p className="mt-6 text-lg text-ink/75">
               Rencontrons-nous 30 minutes pour explorer comment LEARNA s&apos;intègre à votre institution.

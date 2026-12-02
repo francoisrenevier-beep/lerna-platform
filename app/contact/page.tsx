@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
-import { Navigation } from "@/components/navigation"
-import { DemoForm } from "@/components/demo-form"
-import { Footer } from "@/components/footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { BackToTop } from "@/components/site/back-to-top"
+import { FormulaireDemo } from "@/components/site/sections/formulaire-demo"
 
 export const metadata: Metadata = {
   title: "Demander une démonstration | LEARNA",
@@ -20,10 +21,11 @@ export default async function ContactPage({
   const { sujet } = await searchParams
 
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
-      <DemoForm sujetInitial={sujet} />
-      <Footer />
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
+      <FormulaireDemo sujetInitial={sujet} />
+      <SiteFooter />
+      <BackToTop />
     </main>
   )
 }

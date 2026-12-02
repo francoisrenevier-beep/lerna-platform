@@ -11,7 +11,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
-const questions: {
+// Exporté pour la version éditoriale (components/site/sections/faq).
+export const questions: {
   id: string
   question: string
   reponse: string

@@ -246,7 +246,7 @@ export function TarifsPageV3() {
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <H2 className="text-balance text-white">
-              <Souligne texte={"Un sujet en tête pour votre formation signature ?"} mot="signature" />
+              <Souligne texte={"Un sujet en tête pour votre formation signature\u00a0?"} mot="signature" />
             </H2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
               Dites-nous lequel. Vous recevez une proposition chiffrée pour votre
