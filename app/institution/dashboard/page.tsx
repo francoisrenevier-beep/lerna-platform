@@ -56,16 +56,16 @@ type StatCard = {
 
 function StatCardView({ c }: { c: StatCard }) {
   return (
-    <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm transition-all duration-200 hover:shadow-md">
+    <div className="bg-white rounded-sm p-5 border border-navy/10 shadow-sm transition-all duration-200 hover:shadow-md">
       <div
-        className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
+        className="w-10 h-10 rounded-sm flex items-center justify-center mb-3"
         style={{ backgroundColor: c.accent + "1A", color: c.accent }}
       >
         <c.Icon className="w-5 h-5" />
       </div>
       <p className="text-3xl font-bold text-[#1B2D5B] leading-none">{c.valeur}</p>
-      <p className="text-sm text-gray-500 mt-2">{c.label}</p>
-      {c.sousLabel && <p className="text-xs text-gray-400 mt-0.5">{c.sousLabel}</p>}
+      <p className="text-sm text-ink/70 mt-2">{c.label}</p>
+      {c.sousLabel && <p className="text-xs text-ink/70 mt-0.5">{c.sousLabel}</p>}
     </div>
   )
 }
@@ -82,18 +82,18 @@ function LienRapideCard({ l }: { l: LienRapide }) {
   return (
     <a
       href={l.href}
-      className="group relative flex items-start gap-4 bg-white rounded-2xl border border-gray-100 shadow-sm p-5 pl-6 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      className="group relative flex items-start gap-4 bg-white rounded-sm border border-navy/10 shadow-sm p-5 pl-6 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
     >
       <span className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: l.accent }} />
       <div
-        className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+        className="w-11 h-11 rounded-sm flex items-center justify-center flex-shrink-0"
         style={{ backgroundColor: l.accent + "1A", color: l.accent }}
       >
         <l.Icon className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-bold text-[#1B2D5B]">{l.titre}</p>
-        <p className="text-xs text-gray-400 mt-1 leading-relaxed">{l.description}</p>
+        <p className="text-xs text-ink/70 mt-1 leading-relaxed">{l.description}</p>
       </div>
       <ArrowRight
         className="w-4 h-4 self-center flex-shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
@@ -106,12 +106,12 @@ function LienRapideCard({ l }: { l: LienRapide }) {
 // ── Skeleton ───────────────────────────────────────────────────────────────────
 
 function Pulse({ className }: { className?: string }) {
-  return <div className={`animate-pulse bg-gray-200 rounded ${className ?? ""}`} />
+  return <div className={`animate-pulse bg-sand rounded ${className ?? ""}`} />
 }
 
 function DashboardSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <div className="hidden md:block w-64 bg-[#1B2D5B] flex-shrink-0" />
       <main className="flex-1">
         <div className="bg-[#1B2D5B] px-4 md:px-8 py-6 flex justify-between items-center">
@@ -122,13 +122,13 @@ function DashboardSkeleton() {
           <Pulse className="h-6 w-32 bg-white/10" />
         </div>
         <div className="px-4 md:px-8 py-6 space-y-6 max-w-6xl">
-          <Pulse className="h-28 rounded-2xl" />
+          <Pulse className="h-28 rounded-sm" />
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => <Pulse key={i} className="h-36 rounded-2xl" />)}
+            {[0, 1, 2, 3].map((i) => <Pulse key={i} className="h-36 rounded-sm" />)}
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Pulse className="h-24 rounded-2xl" />
-            <Pulse className="h-24 rounded-2xl" />
+            <Pulse className="h-24 rounded-sm" />
+            <Pulse className="h-24 rounded-sm" />
           </div>
         </div>
       </main>
@@ -272,7 +272,7 @@ export default function InstitutionDashboardPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <InstitutionSidebar pageActive="dashboard" institution={institution?.nom} />
       <main className="flex-1 min-w-0">
         <PageHeader
@@ -298,7 +298,7 @@ export default function InstitutionDashboardPage() {
           {/* Alerte licence */}
           {licenceAlerte && (
             <div
-              className={`flex items-start gap-3 p-4 rounded-2xl border text-sm ${
+              className={`flex items-start gap-3 p-4 rounded-sm border text-sm ${
                 jours! < 0
                   ? "bg-red-50 border-red-200 text-red-700"
                   : "bg-amber-50 border-amber-200 text-amber-800"
@@ -315,38 +315,38 @@ export default function InstitutionDashboardPage() {
           )}
 
           {/* Licence & code d'accès */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
               <div className="flex items-center gap-3 flex-1">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#3DBFA0]/10 text-[#3DBFA0]">
+                <div className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0 bg-[#3DBFA0]/10 text-emerald-ink">
                   <KeyRound className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide">Code d'accès institution</p>
+                  <p className="text-xs text-ink/70 uppercase tracking-wide">Code d'accès institution</p>
                   <div className="flex items-center gap-2 mt-0.5">
                     <p className="text-base font-mono font-bold text-[#1B2D5B]">{institution?.code_acces || "—"}</p>
                     {institution?.code_acces && (
                       <button
                         onClick={copierCode}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg bg-[#3DBFA0] text-white hover:bg-[#2ea88b] transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-sm bg-[#3DBFA0] text-navy hover:bg-emerald/85 transition-colors"
                       >
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                         {copied ? "Copié" : "Copier"}
                       </button>
                     )}
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">À transmettre aux collaborateurs pour créer leur compte.</p>
+                  <p className="text-xs text-ink/70 mt-1">À transmettre aux collaborateurs pour créer leur compte.</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 sm:border-l sm:border-gray-100 sm:pl-8">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#1B2D5B]/5 text-[#1B2D5B]">
+              <div className="flex items-center gap-3 sm:border-l sm:border-navy/10 sm:pl-8">
+                <div className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0 bg-[#1B2D5B]/5 text-[#1B2D5B]">
                   <CalendarClock className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide">Expiration de la licence</p>
+                  <p className="text-xs text-ink/70 uppercase tracking-wide">Expiration de la licence</p>
                   <p className="text-sm font-semibold text-[#1B2D5B] mt-0.5">{dateFormat(institution?.licence_expiration)}</p>
                   {jours !== null && jours >= 0 && (
-                    <p className="text-xs text-gray-400 mt-1">{jours} jour{jours > 1 ? "s" : ""} restant{jours > 1 ? "s" : ""}</p>
+                    <p className="text-xs text-ink/70 mt-1">{jours} jour{jours > 1 ? "s" : ""} restant{jours > 1 ? "s" : ""}</p>
                   )}
                 </div>
               </div>

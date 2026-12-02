@@ -174,7 +174,7 @@ export default function FormationDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
@@ -182,9 +182,9 @@ export default function FormationDetailPage() {
 
   if (notFound) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-cream flex flex-col items-center justify-center">
         <p className="text-[#1B2D5B] text-lg font-bold mb-2">Formation introuvable</p>
-        <a href="/formations" className="text-[#3DBFA0] hover:underline text-sm">Retour aux formations</a>
+        <a href="/formations" className="text-emerald-ink hover:underline text-sm">Retour aux formations</a>
       </div>
     )
   }
@@ -192,15 +192,15 @@ export default function FormationDetailPage() {
   const formSlug = formation ? formation.slug : ""
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-cream flex">
       <Sidebar pageActive="formations" />
       <main className="flex-1 p-8">
-        <a href="/formations" className="text-sm text-[#3DBFA0] hover:underline mb-6 inline-block">
+        <a href="/formations" className="text-sm text-emerald-ink hover:underline mb-6 inline-block">
           Retour aux formations
         </a>
 
         {/* Carte formation */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 mb-6">
+        <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-8 mb-6">
           <div className="flex flex-wrap gap-2">
             {formation?.domaine && (
               <span className={`text-xs font-medium px-2 py-1 rounded-full ${getCouleurEtiquette("domaine", normaliseDomaine(formation.domaine))}`}>
@@ -218,14 +218,14 @@ export default function FormationDetailPage() {
               </span>
             )}
             {!formation?.domaine && (
-              <span className="text-xs font-medium text-[#3DBFA0] bg-[#3DBFA0]/10 px-2 py-1 rounded-full">
+              <span className="text-xs font-medium text-emerald-ink bg-[#3DBFA0]/10 px-2 py-1 rounded-full">
                 {formation?.categorie}
               </span>
             )}
           </div>
-          <h2 className="text-2xl font-bold text-[#1B2D5B] mt-3 mb-2">{formation?.titre}</h2>
-          <p className="text-gray-500 text-sm mb-4">{formation?.description}</p>
-          <div className="flex gap-6 text-xs text-gray-400">
+          <h2 className="text-2xl font-serif font-normal text-[#1B2D5B] mt-3 mb-2">{formation?.titre}</h2>
+          <p className="text-ink/70 text-sm mb-4">{formation?.description}</p>
+          <div className="flex gap-6 text-xs text-ink/70">
             <span>Niveau : {formation?.niveau}</span>
             <span>{formation?.duree_estimee_minutes} minutes</span>
             <span>{listeModules.length} modules</span>
@@ -233,10 +233,10 @@ export default function FormationDetailPage() {
           {listeModules.length > 0 && (
             <div className="mt-4">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs text-gray-400">Progression</span>
+                <span className="text-xs text-ink/70">Progression</span>
                 <span className="text-xs font-medium text-[#1B2D5B]">{nbTermines}/{listeModules.length} modules</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-sand/70 rounded-full h-2">
                 <div className="bg-[#3DBFA0] h-2 rounded-full transition-all" style={{ width: (nbTermines / listeModules.length * 100) + "%" }} />
               </div>
             </div>
@@ -244,13 +244,13 @@ export default function FormationDetailPage() {
         </div>
 
         {/* Navigation par onglets */}
-        <div className="flex border-b border-gray-200 mb-6">
+        <div className="flex border-b border-navy/10 mb-6">
           <button
             onClick={() => setOnglet("modules")}
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
               onglet === "modules"
                 ? "border-[#3DBFA0] text-[#1B2D5B]"
-                : "border-transparent text-gray-400 hover:text-gray-600"
+                : "border-transparent text-ink/70 hover:text-ink/80"
             }`}
           >
             Modules ({listeModules.length})
@@ -260,7 +260,7 @@ export default function FormationDetailPage() {
             className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
               onglet === "ressources"
                 ? "border-[#3DBFA0] text-[#1B2D5B]"
-                : "border-transparent text-gray-400 hover:text-gray-600"
+                : "border-transparent text-ink/70 hover:text-ink/80"
             }`}
           >
             Ressources{formationResources.length > 0 ? ` (${formationResources.length})` : ""}
@@ -277,21 +277,21 @@ export default function FormationDetailPage() {
               return (
                 <div
                   key={index}
-                  className={"bg-white rounded-xl border shadow-sm p-5 flex items-center gap-4 " + (accessible ? "border-gray-100 cursor-pointer hover:shadow-md transition-shadow" : "border-gray-100 opacity-50 cursor-not-allowed")}
+                  className={"bg-white rounded-sm border shadow-sm p-5 flex items-center gap-4 " + (accessible ? "border-navy/10 cursor-pointer hover:shadow-md transition-shadow" : "border-navy/10 opacity-50 cursor-not-allowed")}
                   onClick={function() { if (accessible) router.push(lienModule) }}
                 >
-                  <div className={"w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 " + (statutMod === "termine" ? "bg-[#3DBFA0] text-white" : "bg-[#3DBFA0]/10 text-[#3DBFA0]")}>
+                  <div className={"w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 " + (statutMod === "termine" ? "bg-[#3DBFA0] text-navy" : "bg-[#3DBFA0]/10 text-emerald-ink")}>
                     {statutMod === "termine" ? "V" : mod.ordre}
                   </div>
                   <div className="flex-1">
                     <h4 className="text-sm font-semibold text-[#1B2D5B]">{mod.titre}</h4>
-                    <p className="text-xs text-gray-400 mt-1">{mod.description}</p>
+                    <p className="text-xs text-ink/70 mt-1">{mod.description}</p>
                   </div>
                   <div className="flex items-center gap-3 flex-shrink-0">
-                    <span className="text-xs text-gray-400">{mod.duree_minutes} min</span>
+                    <span className="text-xs text-ink/70">{mod.duree_minutes} min</span>
                     {!accessible && <span className="text-xs text-gray-300">verrou</span>}
-                    {statutMod === "en_cours" && <span className="text-xs text-[#3DBFA0] font-medium">En cours</span>}
-                    {statutMod === "termine" && <span className="text-xs text-[#3DBFA0] font-medium">Terminé</span>}
+                    {statutMod === "en_cours" && <span className="text-xs text-emerald-ink font-medium">En cours</span>}
+                    {statutMod === "termine" && <span className="text-xs text-emerald-ink font-medium">Terminé</span>}
                   </div>
                 </div>
               )
@@ -303,10 +303,10 @@ export default function FormationDetailPage() {
         {onglet === "ressources" && (
           <div>
             {formationResources.length === 0 ? (
-              <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-12 text-center">
+              <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-12 text-center">
                 <p className="text-4xl mb-3">📭</p>
                 <p className="text-[#1B2D5B] font-semibold">Aucune ressource pour cette formation</p>
-                <p className="text-gray-400 text-sm mt-1">Des ressources seront peut-être ajoutées prochainement.</p>
+                <p className="text-ink/70 text-sm mt-1">Des ressources seront peut-être ajoutées prochainement.</p>
               </div>
             ) : (
               <div className="space-y-8">

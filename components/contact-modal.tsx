@@ -62,7 +62,7 @@ export function ContactModal() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Nous contacter"
-        className="print:hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-[#1B2D5B] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#1B2D5B]/90 hover:shadow-xl active:scale-95"
+        className="print:hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-sm bg-navy px-4 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white shadow-soft transition-all hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald active:scale-95"
       >
         <MessageCircle className="h-4 w-4" />
         <span className="hidden sm:inline">Nous contacter</span>
@@ -71,7 +71,7 @@ export function ContactModal() {
       {/* Backdrop */}
       {open && (
         <div
-          className="print:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+          className="print:hidden fixed inset-0 z-50 bg-navy-deep/50 backdrop-blur-sm"
           onClick={handleClose}
         />
       )}
@@ -82,49 +82,51 @@ export function ContactModal() {
           open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="rounded-t-2xl sm:rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden">
+        <div className="overflow-hidden rounded-t-md bg-cream shadow-soft sm:rounded-md">
           {/* Header */}
-          <div className="flex items-center justify-between bg-[#1B2D5B] px-5 py-4">
+          <div className="flex items-center justify-between bg-navy px-6 py-5">
             <div>
-              <p className="font-semibold text-white text-sm">Nous contacter</p>
-              <p className="text-xs text-white/60 mt-0.5">Réponse sous 48h ouvrables</p>
+              <p className="font-serif text-xl text-white">Nous contacter</p>
+              <p className="mt-1 text-xs text-white/70">Réponse sous 48h ouvrables</p>
             </div>
             <button
               onClick={handleClose}
-              className="rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+              aria-label="Fermer"
+              className="rounded-sm p-1.5 text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-emerald"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Body */}
-          <div className="p-5">
+          <div className="p-6">
             {success ? (
               <div className="flex flex-col items-center py-6 text-center gap-3">
-                <CheckCircle className="h-12 w-12 text-[#3DBFA0]" />
-                <p className="font-semibold text-[#1B2D5B]">Message envoyé !</p>
-                <p className="text-sm text-muted-foreground">
+                <CheckCircle className="h-12 w-12 text-emerald-ink" />
+                <p className="font-serif text-2xl text-navy">Message envoyé !</p>
+                <p className="text-sm text-ink/75">
                   Nous reviendrons vers vous dans les 48 heures ouvrables.
                 </p>
                 <button
                   onClick={handleClose}
-                  className="mt-2 rounded-lg border border-gray-200 px-4 py-2 text-sm text-[#1B2D5B] hover:bg-gray-50 transition-colors"
+                  className="mt-2 rounded-sm border border-navy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-navy hover:text-white"
                 >
                   Fermer
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-3">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#1B2D5B]">
-                    Sujet <span className="text-red-500">*</span>
+                  <label htmlFor="contact-sujet" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
+                    Sujet <span className="text-[#B42318]">*</span>
                   </label>
                   <select
+                    id="contact-sujet"
                     name="sujet"
                     required
                     value={form.sujet}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1B2D5B] outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20"
+                    className="w-full rounded-sm border border-navy/25 bg-white px-3 py-2.5 text-base text-navy outline-none transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:ring-2 focus:ring-emerald/30 sm:text-sm"
                   >
                     <option value="" disabled>Choisir un sujet…</option>
                     {SUJETS_CONTACT.map((s) => (
@@ -134,58 +136,61 @@ export function ContactModal() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#1B2D5B]">
-                    Votre nom <span className="text-red-500">*</span>
+                  <label htmlFor="contact-nom" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
+                    Votre nom <span className="text-[#B42318]">*</span>
                   </label>
                   <input
                     type="text"
+                    id="contact-nom"
                     name="nom"
                     required
                     value={form.nom}
                     onChange={handleChange}
                     placeholder="Prénom Nom"
-                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1B2D5B] outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20"
+                    className="w-full rounded-sm border border-navy/25 bg-white px-3 py-2.5 text-base text-navy outline-none transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:ring-2 focus:ring-emerald/30 sm:text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#1B2D5B]">
-                    Email <span className="text-red-500">*</span>
+                  <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
+                    Email <span className="text-[#B42318]">*</span>
                   </label>
                   <input
                     type="email"
+                    id="contact-email"
                     name="email"
                     required
                     value={form.email}
                     onChange={handleChange}
                     placeholder="vous@exemple.ch"
-                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1B2D5B] outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20"
+                    className="w-full rounded-sm border border-navy/25 bg-white px-3 py-2.5 text-base text-navy outline-none transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:ring-2 focus:ring-emerald/30 sm:text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#1B2D5B]">
-                    Message <span className="text-red-500">*</span>
+                  <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
+                    Message <span className="text-[#B42318]">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     required
                     rows={4}
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Décrivez votre demande…"
-                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-[#1B2D5B] outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 resize-none"
+                    className="w-full rounded-sm border border-navy/25 bg-white px-3 py-2.5 text-base text-navy outline-none transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:ring-2 focus:ring-emerald/30 sm:text-sm resize-none"
                   />
                 </div>
 
                 {error && (
-                  <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">{error}</p>
+                  <p className="rounded-sm border border-[#B42318]/30 bg-[#FEF3F2] px-3 py-2 text-xs text-[#B42318]">{error}</p>
                 )}
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#3DBFA0] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3DBFA0]/90 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-sm bg-emerald px-4 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-colors hover:bg-emerald-dark hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   {loading ? "Envoi en cours…" : "Envoyer"}

@@ -134,14 +134,14 @@ function DomainIllustration({ domaine }: { domaine: string }) {
 
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl overflow-hidden shadow-sm bg-white animate-pulse" style={{ height: 404 }}>
-      <div className="bg-gray-100" style={{ height: 176 }} />
+    <div className="rounded-sm overflow-hidden shadow-sm bg-white animate-pulse" style={{ height: 404 }}>
+      <div className="bg-sand/70" style={{ height: 176 }} />
       <div className="p-5 space-y-3">
-        <div className="h-3.5 bg-gray-100 rounded-full w-1/3" />
-        <div className="h-5 bg-gray-100 rounded w-4/5" />
-        <div className="h-4 bg-gray-100 rounded w-full" />
-        <div className="h-4 bg-gray-100 rounded w-3/4" />
-        <div className="mt-8 h-9 bg-gray-100 rounded-lg w-1/3" />
+        <div className="h-3.5 bg-sand/70 rounded-full w-1/3" />
+        <div className="h-5 bg-sand/70 rounded w-4/5" />
+        <div className="h-4 bg-sand/70 rounded w-full" />
+        <div className="h-4 bg-sand/70 rounded w-3/4" />
+        <div className="mt-8 h-9 bg-sand/70 rounded-sm w-1/3" />
       </div>
     </div>
   )
@@ -170,7 +170,7 @@ function FormationCard({
       ? "border border-[#3DBFA0] border-l-4"
       : state === "termine"
       ? "border border-green-200"
-      : "border border-gray-100"
+      : "border border-navy/10"
 
   const cardBg = state === "termine" ? "bg-green-50/50" : "bg-white"
 
@@ -187,7 +187,7 @@ function FormationCard({
           </span>
         )}
         {state === "nouveau" && !isAVenir && (
-          <span className="absolute top-3 right-3 text-xs font-bold bg-white text-[#3DBFA0] px-2.5 py-1 rounded-full shadow-sm">
+          <span className="absolute top-3 right-3 text-xs font-bold bg-white text-emerald-ink px-2.5 py-1 rounded-full shadow-sm">
             Nouveau
           </span>
         )}
@@ -214,7 +214,7 @@ function FormationCard({
             {formation.titre}
           </h3>
           <p
-            className="text-sm text-gray-500 overflow-hidden"
+            className="text-sm text-ink/70 overflow-hidden"
             style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}
           >
             {formation.description_courte || ""}
@@ -223,10 +223,10 @@ function FormationCard({
         {state === "en_cours" && nbTotal > 0 && (
           <div className="mt-2 mb-2">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs text-gray-500">{nbTermines}/{nbTotal} modules</span>
-              <span className="text-xs font-medium text-[#3DBFA0]">{Math.round((nbTermines / nbTotal) * 100)}%</span>
+              <span className="text-xs text-ink/70">{nbTermines}/{nbTotal} modules</span>
+              <span className="text-xs font-medium text-emerald-ink">{Math.round((nbTermines / nbTotal) * 100)}%</span>
             </div>
-            <div className="w-full bg-gray-100 rounded-full h-1.5">
+            <div className="w-full bg-sand/70 rounded-full h-1.5">
               <div
                 className="bg-green-500 h-1.5 rounded-full transition-all"
                 style={{ width: `${(nbTermines / nbTotal) * 100}%` }}
@@ -235,18 +235,18 @@ function FormationCard({
           </div>
         )}
         <div className="flex items-center justify-between mt-auto pt-2">
-          <div className="flex items-center gap-1.5 text-xs text-gray-400">
+          <div className="flex items-center gap-1.5 text-xs text-ink/70">
             <span>{dureeFormat(formation.duree_estimee_minutes)}</span>
             {formation.niveau && <span>· {formation.niveau}</span>}
           </div>
           {!isAVenir && (
             <span
-              className={`text-xs font-semibold px-3 py-1.5 rounded-lg ${
+              className={`text-xs font-semibold px-3 py-1.5 rounded-sm ${
                 state === "termine"
-                  ? "bg-gray-100 text-gray-500"
+                  ? "bg-sand/70 text-ink/70"
                   : state === "en_cours"
                   ? "bg-[#1B2D5B] text-white"
-                  : "bg-[#3DBFA0] text-white"
+                  : "bg-[#3DBFA0] text-navy"
               }`}
             >
               {state === "termine" ? "Revoir →" : state === "en_cours" ? "Continuer →" : "Commencer →"}
@@ -259,7 +259,7 @@ function FormationCard({
 
   if (isAVenir) {
     return (
-      <div className={`rounded-2xl overflow-hidden shadow-sm flex flex-col ${cardBg} ${cardBorder}`} style={{ height: 404 }}>
+      <div className={`rounded-sm overflow-hidden shadow-sm flex flex-col ${cardBg} ${cardBorder}`} style={{ height: 404 }}>
         {inner}
       </div>
     )
@@ -268,7 +268,7 @@ function FormationCard({
   return (
     <a
       href={`/catalogue/${formation.slug}`}
-      className={`rounded-2xl overflow-hidden shadow-sm flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${cardBg} ${cardBorder}`}
+      className={`rounded-sm overflow-hidden shadow-sm flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${cardBg} ${cardBorder}`}
       style={{ height: 404 }}
     >
       {inner}
@@ -294,10 +294,10 @@ function FilterSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`appearance-none pl-3 pr-7 py-2 text-sm rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] transition-colors ${
+        className={`appearance-none pl-3 pr-7 py-2 text-sm rounded-sm border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] transition-colors ${
           value
-            ? "border-[#3DBFA0] bg-[#3DBFA0]/5 text-[#3DBFA0] font-medium"
-            : "border-gray-200 bg-white text-gray-600"
+            ? "border-[#3DBFA0] bg-[#3DBFA0]/5 text-emerald-ink font-medium"
+            : "border-navy/10 bg-white text-ink/80"
         }`}
       >
         <option value="">{label}</option>
@@ -305,7 +305,7 @@ function FilterSelect({
           <option key={o} value={o}>{o}</option>
         ))}
       </select>
-      <svg className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+      <svg className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink/70 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
         <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
       </svg>
     </div>
@@ -380,12 +380,12 @@ export default function DomainePage() {
 
   if (!domaine) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <Sidebar pageActive="catalogue" />
         <main className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <p className="text-[#1B2D5B] text-lg font-bold mb-2">Domaine introuvable</p>
-            <a href="/catalogue" className="text-[#3DBFA0] hover:underline text-sm">← Retour au catalogue</a>
+            <a href="/catalogue" className="text-emerald-ink hover:underline text-sm">← Retour au catalogue</a>
           </div>
         </main>
       </div>
@@ -408,7 +408,7 @@ export default function DomainePage() {
   const hasFilters = !!(filterThematique || filterNiveau || filterDuree || search)
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header avec couleur du domaine */}
@@ -419,14 +419,14 @@ export default function DomainePage() {
             </svg>
             Catalogue
           </a>
-          <h1 className="text-3xl font-bold text-white mb-1">{domaine}</h1>
+          <h1 className="text-3xl font-serif font-normal text-white mb-1">{domaine}</h1>
           <p className="text-white/70 text-base">
             {loading ? "..." : `${formations.length} formation${formations.length !== 1 ? "s" : ""} dans ce domaine`}
           </p>
         </div>
 
         {/* Filters */}
-        <div className="sticky top-0 z-30 bg-white border-b border-gray-100 shadow-sm px-8 py-3">
+        <div className="sticky top-0 z-30 bg-white border-b border-navy/10 shadow-sm px-8 py-3">
           <div className="flex items-center gap-3 flex-wrap">
             <div className="relative">
               <input
@@ -434,9 +434,9 @@ export default function DomainePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Rechercher..."
-                className="pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] w-48"
+                className="pl-8 pr-3 py-2 text-sm border border-navy/10 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] w-48"
               />
-              <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+              <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink/70 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clipRule="evenodd" />
               </svg>
             </div>
@@ -446,12 +446,12 @@ export default function DomainePage() {
             {hasFilters && (
               <button
                 onClick={() => { setFilterThematique(""); setFilterNiveau(""); setFilterDuree(""); setSearch("") }}
-                className="text-sm text-gray-400 hover:text-gray-700 transition-colors underline underline-offset-2"
+                className="text-sm text-ink/70 hover:text-ink/90 transition-colors underline underline-offset-2"
               >
                 Effacer
               </button>
             )}
-            <span className="ml-auto text-sm text-gray-400">
+            <span className="ml-auto text-sm text-ink/70">
               {filtered.length} résultat{filtered.length !== 1 ? "s" : ""}
             </span>
           </div>
@@ -465,11 +465,11 @@ export default function DomainePage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-center">
-              <p className="text-gray-400 text-lg font-medium">Aucune formation trouvée</p>
+              <p className="text-ink/70 text-lg font-medium">Aucune formation trouvée</p>
               {hasFilters && (
                 <button
                   onClick={() => { setFilterThematique(""); setFilterNiveau(""); setFilterDuree(""); setSearch("") }}
-                  className="mt-3 text-[#3DBFA0] hover:underline text-sm"
+                  className="mt-3 text-emerald-ink hover:underline text-sm"
                 >
                   Effacer les filtres
                 </button>

@@ -174,17 +174,17 @@ export default function StatistiquesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <div className="hidden md:block w-64 bg-[#1B2D5B] flex-shrink-0" />
         <main className="flex-1">
           <div className="bg-[#1B2D5B] px-4 md:px-8 py-6">
             <div className="h-8 w-56 bg-white/20 rounded animate-pulse" />
           </div>
           <div className="px-4 md:px-8 py-6 space-y-6 max-w-6xl">
-            <div className="h-64 bg-gray-200 rounded-2xl animate-pulse" />
+            <div className="h-64 bg-sand rounded-sm animate-pulse" />
             <div className="grid grid-cols-2 gap-6">
-              <div className="h-56 bg-gray-200 rounded-2xl animate-pulse" />
-              <div className="h-56 bg-gray-200 rounded-2xl animate-pulse" />
+              <div className="h-56 bg-sand rounded-sm animate-pulse" />
+              <div className="h-56 bg-sand rounded-sm animate-pulse" />
             </div>
           </div>
         </main>
@@ -218,7 +218,7 @@ export default function StatistiquesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <InstitutionSidebar pageActive="statistiques" institution={institutionNom} />
       <main className="flex-1 min-w-0">
         <PageHeader
@@ -229,7 +229,7 @@ export default function StatistiquesPage() {
           right={
             <button
               onClick={exporterCSV}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-sm border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors"
             >
               <Download className="w-4 h-4" />
               Exporter CSV
@@ -239,41 +239,41 @@ export default function StatistiquesPage() {
 
         <div className="px-4 md:px-8 py-6 max-w-6xl">
         {/* Tableau récapitulatif par formation */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-8">
-          <div className="px-6 py-4 border-b border-gray-100">
-            <h3 className="text-base font-semibold text-[#1B2D5B]">Progression par formation</h3>
+        <div className="bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden mb-8">
+          <div className="px-6 py-4 border-b border-navy/10">
+            <h3 className="text-base font-serif font-normal text-[#1B2D5B]">Progression par formation</h3>
           </div>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-100 bg-gray-50">
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Formation</th>
-                <th className="text-center px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Commencé</th>
-                <th className="text-center px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Terminé</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide w-48">Taux de complétion</th>
+              <tr className="border-b border-navy/10 bg-cream">
+                <th className="text-left px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide">Formation</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide">Commencé</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide">Terminé</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide w-48">Taux de complétion</th>
               </tr>
             </thead>
             <tbody>
               {lignes.map((l) => (
-                <tr key={l.formation_id} className="border-b border-gray-50 last:border-0">
+                <tr key={l.formation_id} className="border-b border-navy/10 last:border-0">
                   <td className="px-4 py-3 font-medium text-[#1B2D5B]">{l.titre}</td>
-                  <td className="px-4 py-3 text-center text-gray-700">{l.nb_commences}</td>
-                  <td className="px-4 py-3 text-center text-gray-700">{l.nb_termines}</td>
+                  <td className="px-4 py-3 text-center text-ink/90">{l.nb_commences}</td>
+                  <td className="px-4 py-3 text-center text-ink/90">{l.nb_termines}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <div className="flex-1 bg-gray-100 rounded-full h-2">
+                      <div className="flex-1 bg-sand/70 rounded-full h-2">
                         <div
                           className="h-2 rounded-full bg-[#3DBFA0] transition-all"
                           style={{ width: `${l.taux}%` }}
                         />
                       </div>
-                      <span className="text-xs font-semibold text-gray-600 w-10 text-right">{l.taux} %</span>
+                      <span className="text-xs font-semibold text-ink/80 w-10 text-right">{l.taux} %</span>
                     </div>
                   </td>
                 </tr>
               ))}
               {lignes.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-4 py-8 text-center text-gray-400 text-sm">
+                  <td colSpan={4} className="px-4 py-8 text-center text-ink/70 text-sm">
                     Aucune donnée disponible.
                   </td>
                 </tr>
@@ -284,22 +284,22 @@ export default function StatistiquesPage() {
 
         {/* Satisfaction des formations */}
         {lignes.some((l) => l.nb_evaluations > 0) && (
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-8">
-            <div className="px-6 py-4 border-b border-gray-100">
-              <h3 className="text-base font-semibold text-[#1B2D5B]">Satisfaction des formations</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Note de recommandation moyenne par formation</p>
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden mb-8">
+            <div className="px-6 py-4 border-b border-navy/10">
+              <h3 className="text-base font-serif font-normal text-[#1B2D5B]">Satisfaction des formations</h3>
+              <p className="text-xs text-ink/70 mt-0.5">Note de recommandation moyenne par formation</p>
             </div>
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50">
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Formation</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Recommandation moyenne</th>
-                  <th className="text-center px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Évaluations</th>
+                <tr className="border-b border-navy/10 bg-cream">
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide">Formation</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide">Recommandation moyenne</th>
+                  <th className="text-center px-4 py-3 text-xs font-semibold text-ink/70 uppercase tracking-wide">Évaluations</th>
                 </tr>
               </thead>
               <tbody>
                 {lignes.filter((l) => l.nb_evaluations > 0).map((l) => (
-                  <tr key={l.formation_id} className="border-b border-gray-50 last:border-0">
+                  <tr key={l.formation_id} className="border-b border-navy/10 last:border-0">
                     <td className="px-4 py-3 font-medium text-[#1B2D5B]">{l.titre}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
@@ -311,10 +311,10 @@ export default function StatistiquesPage() {
                             </svg>
                           )
                         })}
-                        <span className="text-xs text-gray-500 ml-1">{l.moy_recommandation.toFixed(1)}</span>
+                        <span className="text-xs text-ink/70 ml-1">{l.moy_recommandation.toFixed(1)}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-center text-gray-700">{l.nb_evaluations}</td>
+                    <td className="px-4 py-3 text-center text-ink/90">{l.nb_evaluations}</td>
                   </tr>
                 ))}
               </tbody>
@@ -324,10 +324,10 @@ export default function StatistiquesPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Graphique en barres */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-            <h3 className="text-base font-semibold text-[#1B2D5B] mb-5">Formations les plus suivies</h3>
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6">
+            <h3 className="text-base font-serif font-normal text-[#1B2D5B] mb-5">Formations les plus suivies</h3>
             {lignes.filter((l) => l.nb_commences > 0).length === 0 ? (
-              <p className="text-sm text-gray-400 text-center py-8">Aucune formation commencée.</p>
+              <p className="text-sm text-ink/70 text-center py-8">Aucune formation commencée.</p>
             ) : (
               <div className="space-y-3">
                 {lignes
@@ -336,10 +336,10 @@ export default function StatistiquesPage() {
                   .map((l) => (
                     <div key={l.formation_id}>
                       <div className="flex justify-between items-center mb-1">
-                        <span className="text-xs text-gray-600 truncate max-w-[70%]">{l.titre}</span>
+                        <span className="text-xs text-ink/80 truncate max-w-[70%]">{l.titre}</span>
                         <span className="text-xs font-semibold text-[#1B2D5B]">{l.nb_commences}</span>
                       </div>
-                      <div className="h-5 bg-gray-100 rounded-md overflow-hidden">
+                      <div className="h-5 bg-sand/70 rounded-md overflow-hidden">
                         <div
                           className="h-5 bg-[#1B2D5B] rounded-md transition-all"
                           style={{ width: `${Math.round((l.nb_commences / maxCommences) * 100)}%` }}
@@ -352,24 +352,24 @@ export default function StatistiquesPage() {
           </div>
 
           {/* 5 dernières attestations */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-            <h3 className="text-base font-semibold text-[#1B2D5B] mb-5">5 dernières attestations</h3>
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6">
+            <h3 className="text-base font-serif font-normal text-[#1B2D5B] mb-5">5 dernières attestations</h3>
             {dernieresAttestations.length === 0 ? (
-              <p className="text-sm text-gray-400 text-center py-8">Aucune attestation obtenue.</p>
+              <p className="text-sm text-ink/70 text-center py-8">Aucune attestation obtenue.</p>
             ) : (
               <div className="space-y-3">
                 {dernieresAttestations.map((a) => (
-                  <div key={a.id} className="flex items-start gap-3 py-2 border-b border-gray-50 last:border-0">
+                  <div key={a.id} className="flex items-start gap-3 py-2 border-b border-navy/10 last:border-0">
                     <div className="w-8 h-8 rounded-full bg-[#3DBFA0]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="text-[#3DBFA0] text-xs font-bold">
+                      <span className="text-emerald-ink text-xs font-bold">
                         {a.prenom.charAt(0)}{a.nom.charAt(0)}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-[#1B2D5B]">{a.prenom} {a.nom}</p>
-                      <p className="text-xs text-gray-500 truncate">{a.formation_titre}</p>
+                      <p className="text-xs text-ink/70 truncate">{a.formation_titre}</p>
                     </div>
-                    <span className="text-xs text-gray-400 whitespace-nowrap">{dateFormat(a.created_at)}</span>
+                    <span className="text-xs text-ink/70 whitespace-nowrap">{dateFormat(a.created_at)}</span>
                   </div>
                 ))}
               </div>

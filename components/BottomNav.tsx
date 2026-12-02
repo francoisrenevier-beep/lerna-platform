@@ -180,7 +180,7 @@ export function BottomNav({
     <>
       {/* ── Bottom navigation bar ─────────────────────────────────────────── */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden bg-white border-t border-gray-200 shadow-[0_-2px_8px_rgba(0,0,0,0.06)]"
+        className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden bg-cream border-t border-navy/10 shadow-[0_-6px_20px_-12px_rgba(27,45,91,0.35)]"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         {BOTTOM_ITEMS.map(({ href, label, Icon, id }) => {
@@ -189,11 +189,15 @@ export function BottomNav({
             <a
               key={id}
               href={href}
-              className="flex flex-1 flex-col items-center justify-center py-2 gap-0.5"
-              style={{ color: isActive ? "#3DBFA0" : "#9CA3AF" }}
+              aria-current={isActive ? "page" : undefined}
+              className={
+                "relative flex flex-1 flex-col items-center justify-center py-2 gap-0.5 " +
+                (isActive ? "text-emerald-ink" : "text-ink/65")
+              }
             >
+              {isActive && <span aria-hidden="true" className="absolute top-0 h-0.5 w-8 bg-emerald" />}
               <Icon />
-              <span className="text-[9px] font-medium leading-tight text-center">{label}</span>
+              <span className="text-[10px] font-medium leading-tight text-center">{label}</span>
             </a>
           )
         })}
@@ -201,12 +205,14 @@ export function BottomNav({
         {/* Bouton Menu (3 traits) */}
         <button
           onClick={() => setDrawerOpen(true)}
-          className="flex flex-1 flex-col items-center justify-center py-2 gap-0.5"
-          style={{ color: isMenuActive || drawerOpen ? "#3DBFA0" : "#9CA3AF" }}
+          className={
+            "relative flex flex-1 flex-col items-center justify-center py-2 gap-0.5 " +
+            (isMenuActive || drawerOpen ? "text-emerald-ink" : "text-ink/65")
+          }
           aria-label="Ouvrir le menu"
         >
           <IconMenu />
-          <span className="text-[9px] font-medium leading-tight">Menu</span>
+          <span className="text-[10px] font-medium leading-tight">Menu</span>
         </button>
       </nav>
 
@@ -215,7 +221,7 @@ export function BottomNav({
         className={`fixed inset-0 z-[60] md:hidden transition-opacity duration-300 ${
           drawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{ backgroundColor: "rgba(0,0,0,0.55)" }}
+        style={{ backgroundColor: "rgba(20,34,63,0.6)" }}
         onClick={() => setDrawerOpen(false)}
         aria-hidden="true"
       />
@@ -225,24 +231,22 @@ export function BottomNav({
         className={`fixed top-0 left-0 bottom-0 z-[70] md:hidden w-72 flex flex-col transition-transform duration-300 ease-out ${
           drawerOpen ? "translate-x-0" : "-translate-x-full"
         }`}
-        style={{ backgroundColor: "var(--learna-navy)" }}
+        style={{ backgroundColor: "var(--color-navy)" }}
         aria-modal="true"
         role="dialog"
       >
         {/* Header drawer */}
         <div
-          className="flex items-center justify-between px-4 py-3 border-b flex-shrink-0"
-          style={{ borderColor: "rgba(255,255,255,0.08)" }}
+          className="flex items-center justify-between px-4 py-3 border-b border-white/10 flex-shrink-0"
         >
           <img
             src="/logo-learna-bleu.png"
             alt="LEARNA"
-            className="h-12 object-contain"
+            className="h-12 object-contain mix-blend-lighten"
           />
           <button
             onClick={() => setDrawerOpen(false)}
-            className="p-2 rounded-lg transition-colors"
-            style={{ color: "rgba(255,255,255,0.6)" }}
+            className="p-2 rounded-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
             aria-label="Fermer le menu"
           >
             <IconClose />
@@ -258,23 +262,16 @@ export function BottomNav({
                 key={id}
                 href={href}
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-100"
-                style={
-                  isActive
-                    ? {
-                        backgroundColor: "rgba(61,191,160,0.15)",
-                        color: "#ffffff",
-                        borderLeft: "3px solid #3DBFA0",
-                        paddingLeft: "calc(0.75rem - 3px)",
-                      }
-                    : {
-                        color: "rgba(255,255,255,0.62)",
-                        borderLeft: "3px solid transparent",
-                        paddingLeft: "calc(0.75rem - 3px)",
-                      }
+                aria-current={isActive ? "page" : undefined}
+                className={
+                  "flex items-center gap-3 px-3 py-2.5 rounded-sm border-l-[3px] text-sm font-medium transition-colors duration-100 " +
+                  (isActive
+                    ? "border-emerald bg-white/10 text-white"
+                    : "border-transparent text-white/75 hover:bg-white/[0.08] hover:text-white")
                 }
+                style={{ paddingLeft: "calc(0.75rem - 3px)" }}
               >
-                <span className="flex-shrink-0 opacity-90">
+                <span className={"flex-shrink-0 " + (isActive ? "text-emerald" : "opacity-90")}>
                   <Icon />
                 </span>
                 <span>{label}</span>
@@ -285,27 +282,20 @@ export function BottomNav({
 
         {/* Institution + déconnexion */}
         <div
-          className="px-3 pb-6 space-y-2 border-t pt-3 flex-shrink-0"
-          style={{ borderColor: "rgba(255,255,255,0.08)", paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
+          className="px-3 pb-6 space-y-2 border-t border-white/10 pt-3 flex-shrink-0"
+          style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
         >
           {institution && (
-            <div
-              className="px-3 py-2.5 rounded-lg"
-              style={{
-                backgroundColor: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-              }}
-            >
-              <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>
+            <div className="rounded-sm border border-white/10 bg-white/5 px-3 py-2.5">
+              <p className="mb-0.5 text-[10px] uppercase tracking-[0.15em] text-white/65">
                 Institution
               </p>
-              <p style={{ fontSize: 12, color: "#ffffff", fontWeight: 600 }}>{institution}</p>
+              <p className="font-serif text-sm text-white">{institution}</p>
             </div>
           )}
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-all duration-100"
-            style={{ color: "rgba(255,255,255,0.45)" }}
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-sm text-white/70 transition-colors duration-100 hover:bg-white/[0.08] hover:text-white"
           >
             <IconLogout />
             <span>Se déconnecter</span>

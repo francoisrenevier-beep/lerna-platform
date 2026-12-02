@@ -173,9 +173,8 @@ export function Sidebar({ pageActive, institution }: SidebarProps) {
       style={{ width: sidebarWidth, transition: "width 0.25s ease" }}
     >
     <aside
-      className="fixed top-0 left-0 flex flex-col overflow-y-auto overflow-x-hidden"
+      className="fixed top-0 left-0 flex flex-col overflow-y-auto overflow-x-hidden bg-navy text-white"
       style={{
-        backgroundColor: "var(--learna-navy)",
         width: sidebarWidth,
         height: "100vh",
         transition: "width 0.25s ease",
@@ -183,16 +182,10 @@ export function Sidebar({ pageActive, institution }: SidebarProps) {
       }}
     >
       {/* Logo */}
-      <div
-        className="border-b flex-shrink-0"
-        style={{ borderColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}
-      >
+      <div className="flex-shrink-0 overflow-hidden border-b border-white/10">
         {collapsed ? (
           <div className="flex items-center justify-center py-4">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm"
-              style={{ backgroundColor: "#3DBFA0", color: "#ffffff" }}
-            >
+            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-emerald font-serif text-base text-navy">
               L
             </div>
           </div>
@@ -200,34 +193,21 @@ export function Sidebar({ pageActive, institution }: SidebarProps) {
           <img
             src="/logo-learna-bleu.png"
             alt="LEARNA"
-            className="w-full block"
-            style={{ display: "block" }}
+            className="block w-full mix-blend-lighten"
           />
         )}
       </div>
 
       {/* Sélecteur de vue (responsables uniquement) */}
       {estResponsable && !collapsed && (
-        <div className="px-3 pt-3 pb-1 flex-shrink-0">
-          <div className="flex rounded-lg p-0.5 gap-0.5" style={{ backgroundColor: "rgba(255,255,255,0.1)" }}>
-            <span
-              className="flex-1 text-center text-xs font-semibold py-1.5 px-2 rounded-md select-none"
-              style={{ backgroundColor: "rgba(255,255,255,0.15)", color: "#ffffff" }}
-            >
+        <div className="px-3 pt-4 pb-1 flex-shrink-0">
+          <div className="flex gap-0.5 rounded-sm border border-white/15 p-0.5">
+            <span className="flex-1 select-none rounded-sm bg-white/15 px-2 py-1.5 text-center text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
               Mon espace
             </span>
             <a
               href="/institution/dashboard"
-              className="flex-1 text-center text-xs font-medium py-1.5 px-2 rounded-md transition-colors"
-              style={{ color: "rgba(255,255,255,0.55)" }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255,255,255,0.1)"
-                ;(e.currentTarget as HTMLElement).style.color = "#ffffff"
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"
-                ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.55)"
-              }}
+              className="flex-1 rounded-sm px-2 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             >
               Vue RH
             </a>
@@ -244,37 +224,19 @@ export function Sidebar({ pageActive, institution }: SidebarProps) {
               key={id}
               href={href}
               title={collapsed ? label : undefined}
-              className="flex items-center gap-3 rounded-lg text-sm font-medium transition-all duration-100"
-              style={
-                isActive
-                  ? {
-                      backgroundColor: "rgba(61,191,160,0.15)",
-                      color: "#ffffff",
-                      borderLeft: "3px solid #3DBFA0",
-                      padding: collapsed ? "0.625rem 0" : "0.625rem calc(0.75rem - 3px)",
-                      justifyContent: collapsed ? "center" : undefined,
-                    }
-                  : {
-                      color: "rgba(255,255,255,0.62)",
-                      borderLeft: "3px solid transparent",
-                      padding: collapsed ? "0.625rem 0" : "0.625rem calc(0.75rem - 3px)",
-                      justifyContent: collapsed ? "center" : undefined,
-                    }
+              aria-current={isActive ? "page" : undefined}
+              className={
+                "flex items-center gap-3 rounded-sm border-l-[3px] text-sm font-medium transition-colors duration-100 " +
+                (isActive
+                  ? "border-emerald bg-white/10 text-white"
+                  : "border-transparent text-white/75 hover:bg-white/[0.08] hover:text-white")
               }
-              onMouseEnter={(e) => {
-                if (!isActive) {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255,255,255,0.08)"
-                  ;(e.currentTarget as HTMLElement).style.color = "#ffffff"
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive) {
-                  (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"
-                  ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.62)"
-                }
+              style={{
+                padding: collapsed ? "0.625rem 0" : "0.625rem calc(0.75rem - 3px)",
+                justifyContent: collapsed ? "center" : undefined,
               }}
             >
-              <span className="flex-shrink-0 opacity-90"><Icon /></span>
+              <span className={"flex-shrink-0 " + (isActive ? "text-emerald" : "opacity-90")}><Icon /></span>
               {!collapsed && <span>{label}</span>}
             </a>
           )
@@ -282,37 +244,22 @@ export function Sidebar({ pageActive, institution }: SidebarProps) {
       </nav>
 
       {/* Institution + déconnexion */}
-      <div className="px-2 pb-3 space-y-1 border-t pt-3 flex-shrink-0" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+      <div className="px-2 pb-3 space-y-1 border-t border-white/10 pt-3 flex-shrink-0">
         {institution && !collapsed && (
-          <div
-            className="px-3 py-2.5 rounded-lg"
-            style={{
-              backgroundColor: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.1)",
-            }}
-          >
-            <p style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>
+          <div className="rounded-sm border border-white/10 bg-white/5 px-3 py-2.5">
+            <p className="mb-0.5 text-[10px] uppercase tracking-[0.15em] text-white/65">
               Institution
             </p>
-            <p style={{ fontSize: 12, color: "#ffffff", fontWeight: 600 }}>{institution}</p>
+            <p className="font-serif text-sm text-white">{institution}</p>
           </div>
         )}
         <button
           onClick={handleLogout}
           title={collapsed ? "Se déconnecter" : undefined}
-          className="w-full flex items-center gap-2.5 rounded-lg text-sm transition-all duration-100"
+          className="w-full flex items-center gap-2.5 rounded-sm text-sm text-white/70 transition-colors duration-100 hover:bg-white/[0.08] hover:text-white"
           style={{
-            color: "rgba(255,255,255,0.45)",
             padding: collapsed ? "0.625rem 0" : "0.625rem 0.75rem",
             justifyContent: collapsed ? "center" : undefined,
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255,255,255,0.08)"
-            ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.85)"
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"
-            ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.45)"
           }}
         >
           <IconLogout />
@@ -323,19 +270,10 @@ export function Sidebar({ pageActive, institution }: SidebarProps) {
         <button
           onClick={toggleCollapsed}
           title={collapsed ? "Afficher le menu" : "Masquer le menu"}
-          className="w-full flex items-center gap-2 rounded-lg text-xs transition-all duration-100"
+          className="w-full flex items-center gap-2 rounded-sm text-xs text-white/65 transition-colors duration-100 hover:bg-white/[0.06] hover:text-white"
           style={{
-            color: "rgba(255,255,255,0.3)",
             padding: collapsed ? "0.5rem 0" : "0.5rem 0.75rem",
             justifyContent: collapsed ? "center" : undefined,
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(255,255,255,0.06)"
-            ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.7)"
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"
-            ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.3)"
           }}
         >
           {collapsed ? <IconChevronRight /> : <IconChevronLeft />}

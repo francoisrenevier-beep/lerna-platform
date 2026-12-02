@@ -18,7 +18,8 @@ import {
  * Ce que la licence couvre, rappelé sous le résultat. La ligne de la formation
  * signature est rendue à part, puisqu'elle dépend de l'effectif retenu.
  */
-const COUVERTURE = [
+// Exporté pour la version éditoriale (components/site/tarifs).
+export const COUVERTURE = [
   "L'accès de tous vos collaborateurs au catalogue, sans compte nominatif",
   "Les formations publiées pendant la durée de la licence",
   "Les attestations individuelles et le suivi pour la direction",
@@ -67,7 +68,7 @@ export function TarifsSimulateurEtp() {
           />
           <p id="etp-aide" className="mt-2 text-xs leading-relaxed text-muted-foreground">
             Total des ETP, toutes fonctions confondues, selon votre dernier
-            rapport annuel ou votre budget. Les décimales sont acceptées.
+            rapport annuel ou votre budget.
           </p>
         </div>
 

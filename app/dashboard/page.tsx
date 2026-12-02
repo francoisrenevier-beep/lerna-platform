@@ -105,13 +105,13 @@ function QuickAccessCard({ c }: { c: QuickAccess }) {
   return (
     <a
       href={c.href}
-      className="group relative flex flex-col gap-3 bg-white rounded-2xl border border-gray-100 p-5 pl-6 overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+      className="group relative flex flex-col gap-3 bg-white rounded-sm border border-navy/10 p-5 pl-6 overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
     >
       <span className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: c.accent }} />
 
       <div className="flex items-start justify-between">
         <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+          className="w-11 h-11 rounded-sm flex items-center justify-center flex-shrink-0"
           style={{ backgroundColor: c.accent + "1A", color: c.accent }}
         >
           <c.Icon className="w-5 h-5" />
@@ -128,7 +128,7 @@ function QuickAccessCard({ c }: { c: QuickAccess }) {
 
       <div>
         <h3 className="text-sm font-bold text-[#1B2D5B]">{c.titre}</h3>
-        <p className="text-xs text-gray-400 mt-1 leading-relaxed">{c.description}</p>
+        <p className="text-xs text-ink/70 mt-1 leading-relaxed">{c.description}</p>
       </div>
 
       <ArrowRight
@@ -171,7 +171,7 @@ function BoutonVoirPlus({
   return (
     <button
       onClick={onClick}
-      className="mt-4 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl border border-gray-100 text-xs font-semibold transition-colors hover:bg-gray-50"
+      className="mt-4 w-full flex items-center justify-center gap-1.5 py-2 rounded-sm border border-navy/10 text-xs font-semibold transition-colors hover:bg-cream"
       style={{ color: accent }}
     >
       {deplie ? "Réduire la liste" : `Voir ${restants} de plus`}
@@ -202,12 +202,12 @@ function StarsDisplay({ rating }: { rating: number }) {
 // ── Skeleton ───────────────────────────────────────────────────────────────────
 
 function Pulse({ className }: { className?: string }) {
-  return <div className={`animate-pulse bg-gray-200 rounded ${className ?? ""}`} />
+  return <div className={`animate-pulse bg-sand rounded ${className ?? ""}`} />
 }
 
 function DashboardSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <div className="hidden md:block w-64 bg-[#1B2D5B] flex-shrink-0" />
       <main className="flex-1 pb-20 md:pb-0">
         <div className="bg-[#1B2D5B] px-4 md:px-8 py-6 flex justify-between items-center">
@@ -219,14 +219,14 @@ function DashboardSkeleton() {
         </div>
         <div className="px-4 md:px-8 py-6 space-y-8 max-w-6xl">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {[0, 1, 2, 3, 4, 5].map((i) => <Pulse key={i} className="h-32 rounded-2xl" />)}
+            {[0, 1, 2, 3, 4, 5].map((i) => <Pulse key={i} className="h-32 rounded-sm" />)}
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-3">
-              <Pulse className="h-24 rounded-xl" />
-              <Pulse className="h-24 rounded-xl" />
+              <Pulse className="h-24 rounded-sm" />
+              <Pulse className="h-24 rounded-sm" />
             </div>
-            <Pulse className="h-56 rounded-2xl" />
+            <Pulse className="h-56 rounded-sm" />
           </div>
         </div>
       </main>
@@ -427,7 +427,7 @@ export default function DashboardPage() {
   const plusAimees = voirToutAimees ? plusAimeesTout : plusAimeesTout.slice(0, APERCU_POPULAIRES)
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="dashboard" institution={institution?.nom} />
 
       <main className="flex-1 min-w-0 pb-20 md:pb-0">
@@ -462,7 +462,7 @@ export default function DashboardPage() {
 
           {/* ── Où souhaitez-vous aller ? ─────────────────────────────────── */}
           <section>
-            <h2 className="text-lg font-bold text-[#1B2D5B] mb-4">Où souhaitez-vous aller ?</h2>
+            <h2 className="text-lg font-serif font-normal text-[#1B2D5B] mb-4">Où souhaitez-vous aller ?</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {quickAccess.map((c) => (
                 <QuickAccessCard key={c.href} c={c} />
@@ -473,7 +473,7 @@ export default function DashboardPage() {
           {/* ── Reprendre + En un coup d'œil ──────────────────────────────── */}
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
-              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+              <h2 className="text-xs font-semibold text-ink/70 uppercase tracking-widest mb-3">
                 Reprendre où vous en étiez
               </h2>
               {formationsEnCours.length > 0 ? (
@@ -482,7 +482,7 @@ export default function DashboardPage() {
                     const pct = f.nbModules > 0 ? Math.round((f.nbTermines / f.nbModules) * 100) : 0
                     const domaineMeta = getDomaineMeta(f.domaine)
                     return (
-                      <div key={f.id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+                      <div key={f.id} className="bg-white rounded-sm border border-navy/10 shadow-sm p-4">
                         {f.domaine && domaineMeta.value && (
                           <span
                             className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full mb-2"
@@ -492,17 +492,17 @@ export default function DashboardPage() {
                           </span>
                         )}
                         <h3 className="text-sm font-bold text-[#1B2D5B] mb-3">{f.titre}</h3>
-                        <div className="w-full bg-gray-100 rounded-full h-2 mb-2 overflow-hidden">
+                        <div className="w-full bg-sand/70 rounded-full h-2 mb-2 overflow-hidden">
                           <div
                             className="h-2 rounded-full transition-all"
                             style={{ width: pct + "%", background: "linear-gradient(90deg, #3DBFA0, #1B8B72)" }}
                           />
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-xs text-gray-400">{f.nbTermines}/{f.nbModules} modules</span>
+                          <span className="text-xs text-ink/70">{f.nbTermines}/{f.nbModules} modules</span>
                           <a
                             href={"/formations/" + f.slug}
-                            className="text-xs font-semibold text-[#3DBFA0] hover:underline"
+                            className="text-xs font-semibold text-emerald-ink hover:underline"
                           >
                             Continuer →
                           </a>
@@ -512,26 +512,26 @@ export default function DashboardPage() {
                   })}
                 </div>
               ) : (
-                <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center">
+                <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 text-center">
                   <p className="text-sm font-semibold text-[#1B2D5B] mb-1">Aucune formation en cours</p>
-                  <p className="text-xs text-gray-400 mb-3">Découvrez le catalogue pour démarrer une formation.</p>
-                  <a href="/catalogue" className="text-xs font-semibold text-[#3DBFA0] hover:underline">
+                  <p className="text-xs text-ink/70 mb-3">Découvrez le catalogue pour démarrer une formation.</p>
+                  <a href="/catalogue" className="text-xs font-semibold text-emerald-ink hover:underline">
                     Voir le catalogue →
                   </a>
                 </div>
               )}
               {totalEnCours > formationsEnCours.length && (
-                <a href="/formations" className="inline-block mt-2.5 text-xs text-[#3DBFA0] hover:underline">
+                <a href="/formations" className="inline-block mt-2.5 text-xs text-emerald-ink hover:underline">
                   Voir toutes mes formations →
                 </a>
               )}
             </div>
 
             <div>
-              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+              <h2 className="text-xs font-semibold text-ink/70 uppercase tracking-widest mb-3">
                 En un coup d'œil
               </h2>
-              <div className="rounded-2xl p-5 flex flex-col gap-4" style={{ backgroundColor: "var(--learna-navy)" }}>
+              <div className="rounded-sm p-5 flex flex-col gap-4" style={{ backgroundColor: "var(--learna-navy)" }}>
                 {[
                   { icon: GraduationCap, valeur: formationsCompletees, label: "Formations complétées" },
                   { icon: Clock, valeur: totalMinutesCompletees > 0 ? heuresFormat(totalMinutesCompletees) : "—", label: "Heures de formation" },
@@ -539,7 +539,7 @@ export default function DashboardPage() {
                 ].map((s, i) => (
                   <div key={i} className={`flex items-center gap-3 ${i > 0 ? "pt-4 border-t" : ""}`} style={i > 0 ? { borderColor: "rgba(255,255,255,0.1)" } : undefined}>
                     <div
-                      className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                      className="w-9 h-9 rounded-sm flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: "rgba(61,191,160,0.15)", color: "#3DBFA0" }}
                     >
                       <s.icon className="w-4 h-4" />
@@ -558,18 +558,18 @@ export default function DashboardPage() {
           <section className="pb-6">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="text-lg font-bold text-[#1B2D5B]">Formations populaires</h2>
-                <p className="text-xs text-gray-400 mt-0.5">Les plus suivies et les mieux notées, tous établissements LEARNA confondus</p>
+                <h2 className="text-lg font-serif font-normal text-[#1B2D5B]">Formations populaires</h2>
+                <p className="text-xs text-ink/70 mt-0.5">Les plus suivies et les mieux notées, tous établissements LEARNA confondus</p>
               </div>
-              <a href="/catalogue" className="text-sm font-semibold text-[#3DBFA0] hover:text-[#2ea88b] transition-colors hidden sm:block">
+              <a href="/catalogue" className="text-sm font-semibold text-emerald-ink hover:text-navy transition-colors hidden sm:block">
                 Voir tout le catalogue →
               </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+              <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <Users className="w-4 h-4 text-[#3DBFA0]" />
+                  <Users className="w-4 h-4 text-emerald-ink" />
                   <h3 className="text-sm font-bold text-[#1B2D5B]">Les plus suivies</h3>
                 </div>
                 {plusSuivies.length > 0 ? (
@@ -580,14 +580,14 @@ export default function DashboardPage() {
                         <a href={"/catalogue/" + f.slug} className="flex-1 min-w-0 text-sm font-medium text-[#1B2D5B] truncate hover:underline">
                           {f.titre}
                         </a>
-                        <span className="flex-shrink-0 text-xs text-gray-400 inline-flex items-center gap-1">
+                        <span className="flex-shrink-0 text-xs text-ink/70 inline-flex items-center gap-1">
                           <Users className="w-3 h-3" /> {f.participantsCount}
                         </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-gray-400">Pas encore assez de données pour ce classement.</p>
+                  <p className="text-xs text-ink/70">Pas encore assez de données pour ce classement.</p>
                 )}
                 {plusSuiviesTout.length > APERCU_POPULAIRES && (
                   <BoutonVoirPlus
@@ -599,7 +599,7 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+              <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <Heart className="w-4 h-4 text-[#BE123C]" />
                   <h3 className="text-sm font-bold text-[#1B2D5B]">Les plus aimées</h3>
@@ -614,13 +614,13 @@ export default function DashboardPage() {
                         </a>
                         <div className="flex-shrink-0 flex items-center gap-2">
                           <StarsDisplay rating={f.noteMoyenne ?? 0} />
-                          <span className="text-xs font-semibold text-gray-400">{f.noteMoyenne?.toFixed(1)}/5</span>
+                          <span className="text-xs font-semibold text-ink/70">{f.noteMoyenne?.toFixed(1)}/5</span>
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-gray-400">Pas encore assez de données pour ce classement.</p>
+                  <p className="text-xs text-ink/70">Pas encore assez de données pour ce classement.</p>
                 )}
                 {plusAimeesTout.length > APERCU_POPULAIRES && (
                   <BoutonVoirPlus
@@ -633,7 +633,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <a href="/catalogue" className="inline-block mt-3 text-xs text-[#3DBFA0] hover:underline sm:hidden">
+            <a href="/catalogue" className="inline-block mt-3 text-xs text-emerald-ink hover:underline sm:hidden">
               Voir tout le catalogue →
             </a>
           </section>

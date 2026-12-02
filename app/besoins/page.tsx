@@ -115,7 +115,7 @@ export default function BesoinsPage() {
   const filtreActif = !!(filtreStatut || filtreDomaine || recherche.trim())
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="besoins" institution={institution} />
 
       <main className="flex-1 min-w-0 pb-20 md:pb-0">
@@ -126,7 +126,7 @@ export default function BesoinsPage() {
           right={
             <button
               onClick={() => setModalOuverte(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-95 active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-sm font-bold text-white transition-all hover:brightness-95 active:scale-95"
               style={{ backgroundColor: "#3DBFA0" }}
             >
               <Plus className="w-4 h-4" />
@@ -141,10 +141,10 @@ export default function BesoinsPage() {
           <section>
             <button
               onClick={() => setModalOuverte(true)}
-              className="w-full group text-left bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 flex items-center gap-4 transition-all hover:shadow-md hover:border-[#3DBFA0]/40"
+              className="w-full group text-left bg-white rounded-sm border border-navy/10 shadow-sm p-4 sm:p-5 flex items-center gap-4 transition-all hover:shadow-md hover:border-[#3DBFA0]/40"
             >
               <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                className="w-11 h-11 rounded-sm flex items-center justify-center flex-shrink-0"
                 style={{ backgroundColor: "rgba(61,191,160,0.12)", color: "#3DBFA0" }}
               >
                 <Lightbulb className="w-5 h-5" />
@@ -153,12 +153,12 @@ export default function BesoinsPage() {
                 <p className="text-sm font-bold text-[#1B2D5B]">
                   Une formation vous manque ? Dites-le en une phrase.
                 </p>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-ink/70 mt-0.5">
                   Moins d'une minute, sans votre nom sur le mur.
                 </p>
               </div>
               <span
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white flex-shrink-0 transition-transform group-hover:scale-105"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-xs font-bold text-white flex-shrink-0 transition-transform group-hover:scale-105"
                 style={{ backgroundColor: "#1B2D5B" }}
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -169,17 +169,17 @@ export default function BesoinsPage() {
             {/* Preuve sociale : ce qui donne envie d'ajouter sa voix. */}
             {besoins.length > 0 && (
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-3 px-1">
-                <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
-                  <Sparkles className="w-3.5 h-3.5 text-[#3DBFA0]" />
+                <span className="inline-flex items-center gap-1.5 text-xs text-ink/70">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-ink" />
                   <strong className="text-[#1B2D5B] font-bold">{besoins.length}</strong> besoins exprimés
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
-                  <Users className="w-3.5 h-3.5 text-[#3DBFA0]" />
+                <span className="inline-flex items-center gap-1.5 text-xs text-ink/70">
+                  <Users className="w-3.5 h-3.5 text-emerald-ink" />
                   <strong className="text-[#1B2D5B] font-bold">{totalVoix}</strong> voix au total
                 </span>
                 {nbPubliees > 0 && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#3DBFA0]" />
+                  <span className="inline-flex items-center gap-1.5 text-xs text-ink/70">
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-ink" />
                     <strong className="text-[#1B2D5B] font-bold">{nbPubliees}</strong>{" "}
                     {nbPubliees > 1 ? "formations nées" : "formation née"} d'un besoin du terrain
                   </span>
@@ -190,7 +190,7 @@ export default function BesoinsPage() {
 
           {/* ── Comment un besoin devient une formation ────────────────────── */}
           <section
-            className="rounded-2xl p-5"
+            className="rounded-sm p-5"
             style={{ background: "linear-gradient(135deg, #1B2D5B 0%, #243d7a 100%)" }}
           >
             <h2 className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "#3DBFA0" }}>
@@ -227,16 +227,16 @@ export default function BesoinsPage() {
                     value={recherche}
                     onChange={(e) => setRecherche(e.target.value)}
                     placeholder="Rechercher un besoin"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm text-[#1B2D5B] placeholder:text-gray-400 focus:outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 transition-all"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-sm border border-navy/10 bg-white text-sm text-[#1B2D5B] placeholder:text-ink/70 focus:outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 transition-all"
                   />
                 </div>
-                <div className="flex rounded-xl border border-gray-200 bg-white p-0.5 flex-shrink-0">
+                <div className="flex rounded-sm border border-navy/10 bg-white p-0.5 flex-shrink-0">
                   {([["demandes", "Les plus demandés"], ["recents", "Les plus récents"]] as const).map(
                     ([valeur, label]) => (
                       <button
                         key={valeur}
                         onClick={() => setTri(valeur)}
-                        className="px-3 py-2 rounded-lg text-xs font-semibold transition-colors"
+                        className="px-3 py-2 rounded-sm text-xs font-semibold transition-colors"
                         style={
                           tri === valeur
                             ? { backgroundColor: "#1B2D5B", color: "#ffffff" }
@@ -290,13 +290,13 @@ export default function BesoinsPage() {
           <section className="space-y-3 pb-6">
             {loading ? (
               [0, 1, 2].map((i) => (
-                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-5 animate-pulse">
+                <div key={i} className="bg-white rounded-sm border border-navy/10 p-5 animate-pulse">
                   <div className="flex gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-gray-100 flex-shrink-0" />
+                    <div className="w-14 h-14 rounded-sm bg-sand/70 flex-shrink-0" />
                     <div className="flex-1 space-y-2">
-                      <div className="h-3 w-24 bg-gray-100 rounded" />
-                      <div className="h-4 w-3/4 bg-gray-100 rounded" />
-                      <div className="h-3 w-full bg-gray-50 rounded" />
+                      <div className="h-3 w-24 bg-sand/70 rounded" />
+                      <div className="h-4 w-3/4 bg-sand/70 rounded" />
+                      <div className="h-3 w-full bg-cream rounded" />
                     </div>
                   </div>
                 </div>
@@ -304,14 +304,14 @@ export default function BesoinsPage() {
             ) : affiches.length > 0 ? (
               affiches.map((b) => <BesoinCarte key={b.id} besoin={b} onVote={voter} />)
             ) : filtreActif ? (
-              <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center">
+              <div className="bg-white rounded-sm border border-navy/10 p-10 text-center">
                 <p className="text-sm font-semibold text-[#1B2D5B] mb-1">Aucun besoin ne correspond</p>
-                <p className="text-xs text-gray-400 mb-4">
+                <p className="text-xs text-ink/70 mb-4">
                   Personne ne l'a encore exprimé ? C'est peut-être à vous de le faire.
                 </p>
                 <button
                   onClick={() => setModalOuverte(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-sm font-bold text-white"
                   style={{ backgroundColor: "#3DBFA0" }}
                 >
                   <Plus className="w-4 h-4" />
@@ -320,21 +320,21 @@ export default function BesoinsPage() {
               </div>
             ) : (
               /* Premier visiteur : le mur est vide, l'invitation doit porter seule. */
-              <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center">
+              <div className="bg-white rounded-sm border border-navy/10 p-10 text-center">
                 <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
+                  className="w-14 h-14 rounded-sm flex items-center justify-center mx-auto mb-4"
                   style={{ backgroundColor: "rgba(61,191,160,0.12)", color: "#3DBFA0" }}
                 >
                   <Lightbulb className="w-7 h-7" />
                 </div>
                 <p className="text-base font-bold text-[#1B2D5B] mb-1.5">Le mur n'attend que vous</p>
-                <p className="text-sm text-gray-500 max-w-md mx-auto mb-5 leading-relaxed">
+                <p className="text-sm text-ink/70 max-w-md mx-auto mb-5 leading-relaxed">
                   Le catalogue Learna se construit à partir des situations rencontrées sur le
                   terrain. Soyez la première personne à dire ce qui manque à votre équipe.
                 </p>
                 <button
                   onClick={() => setModalOuverte(true)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-sm text-sm font-bold text-white"
                   style={{ backgroundColor: "#3DBFA0" }}
                 >
                   <Plus className="w-4 h-4" />

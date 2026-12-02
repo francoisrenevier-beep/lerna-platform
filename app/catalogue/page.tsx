@@ -121,14 +121,14 @@ function IllustrationParcours() {
 
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl overflow-hidden shadow-sm bg-white animate-pulse" style={{ height: 388 }}>
-      <div className="bg-gray-100" style={{ height: 184 }} />
+    <div className="rounded-sm overflow-hidden shadow-sm bg-white animate-pulse" style={{ height: 388 }}>
+      <div className="bg-sand/70" style={{ height: 184 }} />
       <div className="p-5 space-y-3">
-        <div className="h-3.5 bg-gray-100 rounded-full w-1/3" />
-        <div className="h-5 bg-gray-100 rounded w-4/5" />
-        <div className="h-4 bg-gray-100 rounded w-full" />
-        <div className="h-4 bg-gray-100 rounded w-3/4" />
-        <div className="mt-8 h-9 bg-gray-100 rounded-lg w-1/3" />
+        <div className="h-3.5 bg-sand/70 rounded-full w-1/3" />
+        <div className="h-5 bg-sand/70 rounded w-4/5" />
+        <div className="h-4 bg-sand/70 rounded w-full" />
+        <div className="h-4 bg-sand/70 rounded w-3/4" />
+        <div className="mt-8 h-9 bg-sand/70 rounded-sm w-1/3" />
       </div>
     </div>
   )
@@ -156,7 +156,7 @@ function FormationCard({
       ? "border border-[#3DBFA0] border-l-4"
       : state === "termine"
       ? "border border-green-200"
-      : "border border-gray-100"
+      : "border border-navy/10"
 
   const niveauMeta = getNiveauMeta(formation.niveau)
   const domaineBadge = firstDomaine ? getDomaineMeta(firstDomaine) : null
@@ -191,7 +191,7 @@ function FormationCard({
             En cours
           </span>
         ) : formation.est_nouveau && !isAVenir ? (
-          <span className="absolute top-3 right-3 text-xs font-bold bg-white text-[#3DBFA0] px-2.5 py-1 rounded-full shadow-sm">
+          <span className="absolute top-3 right-3 text-xs font-bold bg-white text-emerald-ink px-2.5 py-1 rounded-full shadow-sm">
             Nouveau
           </span>
         ) : null}
@@ -223,22 +223,22 @@ function FormationCard({
       {/* Content zone */}
       <div className="flex flex-col p-5" style={{ height: 200 }}>
         <div className="flex-1 min-h-0">
-          <h3 className="text-base font-bold text-[#1B2D5B] leading-snug mb-2 overflow-hidden" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
+          <h3 className="text-base font-serif font-normal text-[#1B2D5B] leading-snug mb-2 overflow-hidden" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
             {formation.titre}
           </h3>
-          <p className="text-sm text-gray-500 overflow-hidden" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
+          <p className="text-sm text-ink/70 overflow-hidden" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
             {formation.description_courte || ""}
           </p>
         </div>
         {state === "en_cours" && nbTotal > 0 && (
           <div className="mt-2 mb-2">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs text-gray-500">{nbTermines}/{nbTotal} modules</span>
-              <span className="text-xs font-medium text-[#3DBFA0]">
+              <span className="text-xs text-ink/70">{nbTermines}/{nbTotal} modules</span>
+              <span className="text-xs font-medium text-emerald-ink">
                 {Math.round((nbTermines / nbTotal) * 100)}%
               </span>
             </div>
-            <div className="w-full bg-gray-100 rounded-full h-1.5">
+            <div className="w-full bg-sand/70 rounded-full h-1.5">
               <div
                 className="bg-green-500 h-1.5 rounded-full transition-all"
                 style={{ width: `${(nbTermines / nbTotal) * 100}%` }}
@@ -247,18 +247,18 @@ function FormationCard({
           </div>
         )}
         <div className="flex items-center justify-between mt-auto pt-2">
-          <div className="flex items-center gap-1.5 text-xs text-gray-400">
+          <div className="flex items-center gap-1.5 text-xs text-ink/70">
             <span>{dureeFormat(formation.duree_estimee_minutes)}</span>
             {formation.niveau && <span>· {NIVEAU_LABELS[formation.niveau] || formation.niveau}</span>}
           </div>
           {!isAVenir && (
             <span
-              className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
+              className={`text-xs font-semibold px-3 py-1.5 rounded-sm transition-colors ${
                 state === "termine"
-                  ? "bg-gray-100 text-gray-500"
+                  ? "bg-sand/70 text-ink/70"
                   : state === "en_cours"
                   ? "bg-[#1B2D5B] text-white"
-                  : "bg-[#3DBFA0] text-white"
+                  : "bg-[#3DBFA0] text-navy"
               }`}
             >
               {state === "termine" ? "Revoir →" : state === "en_cours" ? "Continuer →" : "Commencer →"}
@@ -272,7 +272,7 @@ function FormationCard({
   if (isAVenir) {
     return (
       <div
-        className={`rounded-2xl overflow-hidden shadow-sm flex flex-col ${cardBg} ${cardBorder}`}
+        className={`rounded-sm overflow-hidden shadow-sm flex flex-col ${cardBg} ${cardBorder}`}
         style={{ height: 388 }}
       >
         {inner}
@@ -283,7 +283,7 @@ function FormationCard({
   return (
     <a
       href={`/catalogue/${formation.slug}`}
-      className={`rounded-2xl overflow-hidden shadow-sm flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${cardBg} ${cardBorder}`}
+      className={`rounded-sm overflow-hidden shadow-sm flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${cardBg} ${cardBorder}`}
       style={{ height: 388 }}
     >
       {inner}
@@ -356,19 +356,19 @@ function DomainSection({
       <div className="flex items-end justify-between mb-6">
         <div>
           <div className="flex items-center gap-3 mb-1">
-            <div className="p-2 rounded-xl" style={{ backgroundColor: cfg.badgeBg }}>
+            <div className="p-2 rounded-sm" style={{ backgroundColor: cfg.badgeBg }}>
               <DomainIcon domaine={domaine} color={cfg.iconColor} />
             </div>
-            <h2 className="text-xl font-bold text-[#1B2D5B]">{getDomaineMeta(domaine).label}</h2>
+            <h2 className="text-xl font-serif font-normal text-[#1B2D5B]">{getDomaineMeta(domaine).label}</h2>
           </div>
-          <p className="text-sm text-gray-500 ml-11">
+          <p className="text-sm text-ink/70 ml-11">
             {formations.length} formation{formations.length !== 1 ? "s" : ""}
           </p>
         </div>
         {hasMore && (
           <button
             onClick={handleShowAll}
-            className="text-sm font-semibold text-[#3DBFA0] hover:text-[#2ea88b] transition-colors hidden sm:block"
+            className="text-sm font-semibold text-emerald-ink hover:text-navy transition-colors hidden sm:block"
           >
             Voir toutes →
           </button>
@@ -389,7 +389,7 @@ function DomainSection({
         <div className="mt-6 text-center">
           <button
             onClick={handleShowAll}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B2D5B] hover:text-[#3DBFA0] transition-colors border border-[#1B2D5B]/20 hover:border-[#3DBFA0] px-6 py-2.5 rounded-full"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B2D5B] hover:text-emerald-ink transition-colors border border-[#1B2D5B]/20 hover:border-[#3DBFA0] px-6 py-2.5 rounded-full"
           >
             Voir toutes les formations : {getDomaineMeta(domaine).label} →
           </button>
@@ -418,10 +418,10 @@ function FilterDropdown({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`appearance-none w-full pl-3 pr-7 py-2 text-sm rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] transition-colors ${
+        className={`appearance-none w-full pl-3 pr-7 py-2 text-sm rounded-sm border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] transition-colors ${
           isActive
-            ? "border-[#3DBFA0] bg-[#3DBFA0]/5 text-[#3DBFA0] font-medium"
-            : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
+            ? "border-[#3DBFA0] bg-[#3DBFA0]/5 text-emerald-ink font-medium"
+            : "border-navy/10 bg-white text-ink/80 hover:border-navy/25"
         }`}
       >
         <option value="">{label}</option>
@@ -432,7 +432,7 @@ function FilterDropdown({
         ))}
       </select>
       <svg
-        className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none"
+        className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink/70 pointer-events-none"
         viewBox="0 0 20 20"
         fill="currentColor"
       >
@@ -446,7 +446,7 @@ function FilterDropdown({
 
 function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="inline-flex items-center gap-1 text-xs font-medium bg-[#3DBFA0]/10 text-[#3DBFA0] px-2.5 py-1 rounded-full">
+    <span className="inline-flex items-center gap-1 text-xs font-medium bg-[#3DBFA0]/10 text-emerald-ink px-2.5 py-1 rounded-full">
       {label}
       <button onClick={onRemove} className="hover:text-[#1B2D5B] ml-0.5 leading-none text-base">
         ×
@@ -475,7 +475,7 @@ function ParcoursCatalogueCard({ p }: { p: ParcoursCatalogue }) {
   return (
     <a
       href={`/parcours/${p.slug}`}
-      className="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
+      className="group bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
     >
       <div className="h-44 flex-shrink-0 overflow-hidden relative">
         {p.image_url ? (
@@ -488,13 +488,13 @@ function ParcoursCatalogueCard({ p }: { p: ParcoursCatalogue }) {
         </span>
       </div>
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="text-base font-bold text-[#1B2D5B] leading-snug mb-2 group-hover:text-[#3DBFA0] transition-colors line-clamp-2">
+        <h3 className="text-base font-serif font-normal text-[#1B2D5B] leading-snug mb-2 group-hover:text-emerald-ink transition-colors line-clamp-2">
           {p.titre}
         </h3>
         {p.description_courte && (
-          <p className="text-sm text-gray-500 line-clamp-2 mb-3">{p.description_courte}</p>
+          <p className="text-sm text-ink/70 line-clamp-2 mb-3">{p.description_courte}</p>
         )}
-        <div className="flex items-center gap-3 text-xs text-gray-400 mb-4">
+        <div className="flex items-center gap-3 text-xs text-ink/70 mb-4">
           <span>{p.nb_formations} formation{p.nb_formations !== 1 ? "s" : ""}</span>
           <span>·</span>
           <span>{dureeFormat(p.duree_total)}</span>
@@ -502,21 +502,21 @@ function ParcoursCatalogueCard({ p }: { p: ParcoursCatalogue }) {
         {p.nb_completees > 0 && (
           <div className="mb-3">
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-gray-400">{p.nb_completees}/{p.nb_formations} terminées</span>
-              <span className="text-[#3DBFA0] font-medium">{pct}%</span>
+              <span className="text-ink/70">{p.nb_completees}/{p.nb_formations} terminées</span>
+              <span className="text-emerald-ink font-medium">{pct}%</span>
             </div>
-            <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-sand/70 rounded-full overflow-hidden">
               <div className="h-1.5 bg-[#3DBFA0] rounded-full" style={{ width: `${pct}%` }} />
             </div>
           </div>
         )}
         <div className="mt-auto">
-          <span className={`inline-block text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
+          <span className={`inline-block text-xs font-semibold px-3 py-1.5 rounded-sm transition-colors ${
             p.nb_completees === p.nb_formations && p.nb_formations > 0
-              ? "bg-gray-100 text-gray-500"
+              ? "bg-sand/70 text-ink/70"
               : p.nb_completees > 0
               ? "bg-[#1B2D5B] text-white"
-              : "bg-[#3DBFA0] text-white"
+              : "bg-[#3DBFA0] text-navy"
           }`}>
             {p.nb_completees === p.nb_formations && p.nb_formations > 0
               ? "✓ Terminé"
@@ -711,18 +711,18 @@ export default function CataloguePage() {
   const showParcours = filterType === "" || filterType === "Parcours complet"
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
         {/* ── Header navy ─────────────────────────────────────────────────────── */}
         <div className="bg-[#1B2D5B] px-4 md:px-8 py-6 md:py-10">
-          <h1 className="text-2xl md:text-3xl font-bold text-white mb-1">Catalogue des formations</h1>
+          <h1 className="text-2xl md:text-3xl font-serif font-normal text-white mb-1">Catalogue des formations</h1>
           <p className="text-[#3DBFA0] text-sm md:text-base font-medium mb-4 md:mb-7">
             Des formations ancrées dans la réalité du terrain
           </p>
           <div className="max-w-lg mx-auto relative">
             <svg
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/70 pointer-events-none"
               viewBox="0 0 20 20"
               fill="currentColor"
             >
@@ -733,7 +733,7 @@ export default function CataloguePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Rechercher une formation..."
-              className="w-full pl-10 pr-4 py-3 bg-white rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] shadow-sm"
+              className="w-full pl-10 pr-4 py-3 bg-white rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] shadow-sm"
             />
           </div>
           <p className="text-white/60 text-sm text-center mt-3">
@@ -743,7 +743,7 @@ export default function CataloguePage() {
         </div>
 
         {/* ── Sticky filter bar ────────────────────────────────────────────────── */}
-        <div className="sticky top-0 z-30 bg-white border-b border-gray-100 shadow-sm px-4 md:px-8 py-3">
+        <div className="sticky top-0 z-30 bg-white border-b border-navy/10 shadow-sm px-4 md:px-8 py-3">
           <div className="grid grid-cols-2 gap-2 md:flex md:flex-wrap md:items-center md:gap-3">
             <FilterDropdown
               label="Type"
@@ -755,10 +755,10 @@ export default function CataloguePage() {
               <select
                 value={filterDomaine}
                 onChange={(e) => setFilterDomaine(e.target.value)}
-                className={`appearance-none w-full pl-3 pr-7 py-2 text-sm rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] transition-colors ${
+                className={`appearance-none w-full pl-3 pr-7 py-2 text-sm rounded-sm border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] transition-colors ${
                   filterDomaine
-                    ? "border-[#3DBFA0] bg-[#3DBFA0]/5 text-[#3DBFA0] font-medium"
-                    : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
+                    ? "border-[#3DBFA0] bg-[#3DBFA0]/5 text-emerald-ink font-medium"
+                    : "border-navy/10 bg-white text-ink/80 hover:border-navy/25"
                 }`}
               >
                 <option value="">Domaine</option>
@@ -766,7 +766,7 @@ export default function CataloguePage() {
                   <option key={slug} value={slug}>{getDomaineMeta(slug).label}</option>
                 ))}
               </select>
-              <svg className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+              <svg className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink/70 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
               </svg>
             </div>
@@ -791,7 +791,7 @@ export default function CataloguePage() {
             {hasFilters && (
               <button
                 onClick={clearFilters}
-                className="col-span-2 md:col-auto text-left text-sm text-gray-400 hover:text-gray-700 transition-colors underline underline-offset-2"
+                className="col-span-2 md:col-auto text-left text-sm text-ink/70 hover:text-ink/90 transition-colors underline underline-offset-2"
               >
                 Tout effacer
               </button>
@@ -814,13 +814,13 @@ export default function CataloguePage() {
             loading ? (
               <>
                 <div>
-                  <div className="h-7 bg-gray-100 rounded w-48 mb-6 animate-pulse" />
+                  <div className="h-7 bg-sand/70 rounded w-48 mb-6 animate-pulse" />
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {[1, 2, 3].map((i) => <SkeletonCard key={i} />)}
                   </div>
                 </div>
                 <div>
-                  <div className="h-7 bg-gray-100 rounded w-48 mb-6 animate-pulse" />
+                  <div className="h-7 bg-sand/70 rounded w-48 mb-6 animate-pulse" />
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {[1, 2, 3].map((i) => <SkeletonCard key={i} />)}
                   </div>
@@ -854,11 +854,11 @@ export default function CataloguePage() {
                     <svg className="w-12 h-12 text-gray-200 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                    <p className="text-gray-400 text-lg font-medium">Aucune formation trouvée</p>
+                    <p className="text-ink/70 text-lg font-medium">Aucune formation trouvée</p>
                     <p className="text-gray-300 text-sm mt-1">Essayez d'autres filtres ou termes de recherche</p>
                     <button
                       onClick={clearFilters}
-                      className="mt-4 text-[#3DBFA0] hover:underline text-sm"
+                      className="mt-4 text-emerald-ink hover:underline text-sm"
                     >
                       Effacer tous les filtres
                     </button>
@@ -866,11 +866,11 @@ export default function CataloguePage() {
                     {/* Une recherche sans résultat est le moment le plus utile
                         pour recueillir un besoin : la personne sait exactement
                         ce qu'elle cherchait. */}
-                    <div className="mt-8 pt-8 border-t border-gray-100 w-full max-w-md">
+                    <div className="mt-8 pt-8 border-t border-navy/10 w-full max-w-md">
                       <p className="text-sm font-semibold text-[#1B2D5B]">
                         Cette formation n'existe pas encore ?
                       </p>
-                      <p className="text-xs text-gray-400 mt-1 mb-4 leading-relaxed">
+                      <p className="text-xs text-ink/70 mt-1 mb-4 leading-relaxed">
                         Le catalogue Learna se construit à partir des besoins remontés du
                         terrain. Dites-nous ce qui vous manque, en une phrase.
                       </p>
@@ -924,12 +924,12 @@ export default function CataloguePage() {
                 <div className="flex items-end justify-between mb-6">
                   <div>
                     <div className="flex items-center gap-3 mb-1">
-                      <div className="p-2 rounded-xl bg-[#EEF9F6]">
+                      <div className="p-2 rounded-sm bg-[#EEF9F6]">
                         <ParcoursSectionIcon color="#0f766e" />
                       </div>
-                      <h2 className="text-xl font-bold text-[#1B2D5B]">Parcours complets</h2>
+                      <h2 className="text-xl font-serif font-normal text-[#1B2D5B]">Parcours complets</h2>
                     </div>
-                    <p className="text-sm text-gray-500 ml-11">
+                    <p className="text-sm text-ink/70 ml-11">
                       {parcoursLoading
                         ? "Chargement…"
                         : `${totalParcours} parcours disponible${totalParcours !== 1 ? "s" : ""}`}
@@ -953,7 +953,7 @@ export default function CataloguePage() {
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest bg-[#1B2D5B] text-white px-3 py-1.5 rounded-full">
                             Parcours complet
                           </span>
-                          <h3 className="text-lg font-bold text-[#1B2D5B]">{groupe.nom}</h3>
+                          <h3 className="text-lg font-serif font-normal text-[#1B2D5B]">{groupe.nom}</h3>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                           {groupe.formations.map(cardForFormation)}
@@ -962,11 +962,11 @@ export default function CataloguePage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center py-16 text-center bg-white rounded-2xl border border-gray-100">
+                  <div className="flex flex-col items-center justify-center py-16 text-center bg-white rounded-sm border border-navy/10">
                     <svg className="w-10 h-10 text-gray-200 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
-                    <p className="text-gray-400 font-medium">Aucun parcours disponible</p>
+                    <p className="text-ink/70 font-medium">Aucun parcours disponible</p>
                     <p className="text-gray-300 text-sm mt-1">Les parcours complets seront bientôt disponibles</p>
                   </div>
                 )}

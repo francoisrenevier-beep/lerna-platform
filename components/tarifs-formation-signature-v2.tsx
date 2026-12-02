@@ -17,7 +17,8 @@ import { SIGNATURE_MIN_ETP } from "@/lib/pricing/tarifs"
  * rester visible.
  */
 
-const etapes = [
+// Exportés pour la version éditoriale (components/site/tarifs).
+export const etapes = [
   {
     numero: "1",
     titre: "Choix du module",
@@ -44,7 +45,7 @@ const etapes = [
   },
 ]
 
-const sujets = [
+export const sujets = [
   "Accueil des nouveaux collaborateurs",
   "Projet institutionnel",
   "Une procédure interne",

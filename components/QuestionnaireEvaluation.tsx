@@ -63,7 +63,7 @@ export function QuestionnaireEvaluation({ profilId, formationId, dejaEvalue }: P
 
   if (dejaEvalue) {
     return (
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center">
+      <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 text-center">
         <div className="w-10 h-10 rounded-full bg-[#3DBFA0]/10 flex items-center justify-center mx-auto mb-3">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DBFA0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12"/>
@@ -76,14 +76,14 @@ export function QuestionnaireEvaluation({ profilId, formationId, dejaEvalue }: P
 
   if (envoi === "succes") {
     return (
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 text-center">
+      <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-8 text-center">
         <div className="w-12 h-12 rounded-full bg-[#3DBFA0] flex items-center justify-center mx-auto mb-4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12"/>
           </svg>
         </div>
-        <h3 className="text-[#1B2D5B] font-semibold text-base mb-2">Merci pour votre retour !</h3>
-        <p className="text-gray-500 text-sm">Il nous aide à améliorer nos formations.</p>
+        <h3 className="text-[#1B2D5B] font-serif font-normal text-base mb-2">Merci pour votre retour !</h3>
+        <p className="text-ink/70 text-sm">Il nous aide à améliorer nos formations.</p>
       </div>
     )
   }
@@ -115,10 +115,10 @@ export function QuestionnaireEvaluation({ profilId, formationId, dejaEvalue }: P
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-      <div className="px-6 py-5 border-b border-gray-50">
-        <h2 className="font-semibold text-[#1B2D5B] text-base">Votre avis nous aide à améliorer cette formation</h2>
-        <p className="text-sm text-gray-400 mt-0.5">2 minutes pour partager votre expérience.</p>
+    <div className="bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden">
+      <div className="px-6 py-5 border-b border-navy/10">
+        <h2 className="font-serif font-normal text-[#1B2D5B] text-base">Votre avis nous aide à améliorer cette formation</h2>
+        <p className="text-sm text-ink/70 mt-0.5">2 minutes pour partager votre expérience.</p>
       </div>
 
       <div className="px-6 py-5 space-y-6">
@@ -152,10 +152,10 @@ export function QuestionnaireEvaluation({ profilId, formationId, dejaEvalue }: P
                   type="button"
                   onClick={() => setReponses((r) => ({ ...r, nouveautesApprises: opt.value }))}
                   className={
-                    "px-4 py-2 rounded-lg text-sm font-medium border transition-colors " +
+                    "px-4 py-2 rounded-sm text-sm font-medium border transition-colors " +
                     (selectionne
-                      ? "bg-[#3DBFA0] text-white border-[#3DBFA0]"
-                      : "bg-white text-gray-600 border-gray-200 hover:border-[#3DBFA0] hover:text-[#3DBFA0]")
+                      ? "bg-[#3DBFA0] text-navy border-[#3DBFA0]"
+                      : "bg-white text-ink/80 border-navy/10 hover:border-[#3DBFA0] hover:text-emerald-ink")
                   }
                 >
                   {opt.label}
@@ -176,14 +176,14 @@ export function QuestionnaireEvaluation({ profilId, formationId, dejaEvalue }: P
         {/* Q5 — Commentaire */}
         <div>
           <p className="text-sm font-medium text-[#1B2D5B] mb-2">
-            Un commentaire ou une suggestion ? <span className="font-normal text-gray-400">(optionnel)</span>
+            Un commentaire ou une suggestion ? <span className="font-normal text-ink/70">(optionnel)</span>
           </p>
           <textarea
             value={reponses.commentaire}
             onChange={(e) => setReponses((r) => ({ ...r, commentaire: e.target.value }))}
             placeholder="Partagez votre expérience..."
             rows={3}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-[#1B2D5B] placeholder-gray-400 focus:outline-none focus:border-[#3DBFA0] resize-none"
+            className="w-full border border-navy/10 rounded-sm px-3 py-2.5 text-sm text-[#1B2D5B] placeholder-gray-400 focus:outline-none focus:border-[#3DBFA0] resize-none"
           />
         </div>
 
@@ -195,7 +195,7 @@ export function QuestionnaireEvaluation({ profilId, formationId, dejaEvalue }: P
           type="button"
           onClick={handleSubmit}
           disabled={envoi === "loading"}
-          className="w-full py-3 rounded-lg bg-[#3DBFA0] text-white font-medium text-sm hover:bg-[#35a88e] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-3 rounded-sm bg-[#3DBFA0] text-navy font-semibold text-xs uppercase tracking-[0.12em] hover:bg-emerald/85 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {envoi === "loading" ? "Envoi en cours..." : "Envoyer mon évaluation"}
         </button>

@@ -34,7 +34,8 @@ export const metadataV2: Metadata = {
   description: `Licence annuelle Learna : ${PRIX_MENSUEL} CHF par ETP et par mois, minimum ${formaterMontant(MIN_ANNUAL_PRICE)} CHF par an. Le catalogue pour tous vos collaborateurs et, dès ${SIGNATURE_MIN_ETP} ETP, votre formation signature. Tarif par ETP garanti trois ans.`,
 }
 
-const garanties = [
+// Exporté pour la version éditoriale (components/site/tarifs).
+export const garanties = [
   "Nouvelles formations comprises",
   "Attestations individuelles",
   "Suivi institutionnel pour la direction",

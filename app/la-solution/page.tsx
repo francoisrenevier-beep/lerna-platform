@@ -1,14 +1,26 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { Navigation } from "@/components/navigation"
-import { DefiSection } from "@/components/defi-section"
-import { HowItWorks } from "@/components/how-it-works"
-import { DirectionBloc } from "@/components/direction-bloc"
-import { CommentConcu } from "@/components/comment-concu"
-import { ParcoursPartenariat } from "@/components/parcours-partenariat"
-import { PourquoiLerna } from "@/components/pourquoi-lerna"
-import { Testimonials } from "@/components/testimonials"
-import { Footer } from "@/components/footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { BackToTop } from "@/components/site/back-to-top"
+import { Reveal } from "@/components/site/reveal"
+import {
+  Blob,
+  ButtonLink,
+  Container,
+  Eyebrow,
+  H1,
+  H2,
+  Placeholder,
+  Section,
+  Souligne,
+} from "@/components/site/primitives"
+import { Constat } from "@/components/site/sections/constat"
+import { CommentCaMarche } from "@/components/site/sections/comment-ca-marche"
+import { Direction } from "@/components/site/sections/direction"
+import { Conception } from "@/components/site/sections/conception"
+import { Partenariat } from "@/components/site/sections/partenariat"
+import { Pourquoi } from "@/components/site/sections/pourquoi"
+import { Temoignages } from "@/components/site/sections/temoignages"
 
 export const metadata: Metadata = {
   title: "La solution | LEARNA",
@@ -18,68 +30,70 @@ export const metadata: Metadata = {
 
 export default function LaSolutionPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
 
-      {/* Intro */}
-      <section className="bg-[#1B2D5B] py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#3DBFA0]">
-            LEARNA : Formation continue e-learning
-          </span>
-          <h1 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Former les équipes, élargir les regards
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
-            LEARNA propose aux institutions sociales et médico-sociales une plateforme de formation
-            en ligne pensée pour le terrain : des parcours courts, concrets, accessibles à
-            l&apos;ensemble des collaborateurs, y compris ceux en périphérie des plans de
-            formation habituels.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#3DBFA0] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3DBFA0]/90"
-            >
-              Demander une démonstration →
-            </Link>
-            <Link
-              href="/tarifs"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"
-            >
-              Voir les tarifs
-            </Link>
+      {/* Intro — patron 1 */}
+      <Section fond="cream" className="pb-20 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
+        <Blob className="-right-40 -top-40 h-[34rem] w-[34rem] bg-emerald/25" />
+        <Blob className="-bottom-48 -left-40 h-[28rem] w-[28rem] bg-mist/70" />
+        <Container>
+          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-7">
+              <Eyebrow>LEARNA : Formation continue e-learning</Eyebrow>
+              <H1 className="mt-8 text-balance">
+                <Souligne texte="Former les équipes, élargir les regards" mot="regards" />
+              </H1>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/80">
+                LEARNA propose aux institutions sociales et médico-sociales une plateforme de formation
+                en ligne pensée pour le terrain : des parcours courts, concrets, accessibles à
+                l&apos;ensemble des collaborateurs, y compris ceux en périphérie des plans de
+                formation habituels.
+              </p>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+                <ButtonLink href="/contact" variante="navy">
+                  Demander une démonstration →
+                </ButtonLink>
+                <ButtonLink href="/tarifs" variante="outline">
+                  Voir les tarifs
+                </ButtonLink>
+              </div>
+            </Reveal>
+            <Reveal className="lg:col-span-5" delai={150}>
+              <Placeholder className="mx-auto aspect-[3/4] w-full max-w-md lg:ml-auto lg:mr-0" />
+            </Reveal>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      <DefiSection />
-      <HowItWorks />
-      <DirectionBloc />
-      <CommentConcu />
-      <ParcoursPartenariat />
-      <PourquoiLerna />
-      <Testimonials />
+      <Constat />
+      <CommentCaMarche />
+      <Direction />
+      <Conception />
+      <Partenariat />
+      <Pourquoi />
+      <Temoignages />
 
       {/* CTA final */}
-      <section className="bg-[#F8FAFC] py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-[#1B2D5B] sm:text-3xl">
-            Prêt à découvrir LEARNA&nbsp;?
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Rencontrons-nous 30 minutes pour explorer comment LEARNA s&apos;intègre à votre institution.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#1B2D5B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1B2D5B]/90"
-          >
-            Demander une démonstration →
-          </Link>
-        </div>
-      </section>
+      <Section fond="cream" className="lg:py-28">
+        <Blob className="-right-32 top-0 h-80 w-80 bg-emerald/20" />
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <H2>
+              <Souligne texte={"Prêt à découvrir LEARNA\u00a0?"} mot="découvrir" />
+            </H2>
+            <p className="mt-6 text-lg text-ink/75">
+              Rencontrons-nous 30 minutes pour explorer comment LEARNA s&apos;intègre à votre institution.
+            </p>
+            <ButtonLink href="/contact" variante="navy" className="mt-10">
+              Demander une démonstration →
+            </ButtonLink>
+          </Reveal>
+        </Container>
+      </Section>
 
-      <Footer />
+      <SiteFooter />
+      <BackToTop />
     </main>
   )
 }

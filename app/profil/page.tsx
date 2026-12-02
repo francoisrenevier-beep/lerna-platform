@@ -131,7 +131,7 @@ export default function ProfilPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
@@ -140,7 +140,7 @@ export default function ProfilPage() {
   const initiales = ((prenom?.[0] ?? "") + (nom?.[0] ?? "")).toUpperCase()
 
   return (
-    <div className="min-h-screen flex overflow-x-hidden" style={{ backgroundColor: "var(--learna-bg)" }}>
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="profil" institution={institution} />
 
       <main className="flex-1 flex flex-col pb-20 md:pb-0">
@@ -163,60 +163,60 @@ export default function ProfilPage() {
         <div className="max-w-2xl">
 
           {/* Informations personnelles */}
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 mb-6">
-            <h3 className="text-lg font-semibold text-[#1B2D5B] mb-5">Informations personnelles</h3>
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 mb-6">
+            <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-5">Informations personnelles</h3>
 
             <div className="grid grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                <label className="block text-sm font-medium text-ink/90 mb-1">Prénom</label>
                 <input
                   type="text"
                   value={prenom}
                   onChange={(e) => setPrenom(e.target.value)}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+                  className="w-full border border-navy/10 rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                <label className="block text-sm font-medium text-ink/90 mb-1">Nom</label>
                 <input
                   type="text"
                   value={nom}
                   onChange={(e) => setNom(e.target.value)}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+                  className="w-full border border-navy/10 rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
                 />
               </div>
             </div>
 
             <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <label className="block text-sm font-medium text-ink/90 mb-1">Email</label>
               <input
                 type="email"
                 value={email}
                 readOnly
-                className="w-full border border-gray-100 rounded-lg px-3 py-2 text-sm bg-gray-50 text-gray-400 cursor-not-allowed"
+                className="w-full border border-navy/10 rounded-sm px-3 py-2 text-sm bg-cream text-ink/70 cursor-not-allowed"
               />
             </div>
 
             {institutionProfilId && (
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-1">Secteur / Groupe de vie</label>
+                <label className="block text-sm font-medium text-ink/90 mb-1">Secteur / Groupe de vie</label>
                 <input
                   type="text"
                   value={secteur}
                   onChange={(e) => setSecteur(e.target.value)}
                   placeholder="Ex : Foyer Les Tilleuls, Groupe B..."
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+                  className="w-full border border-navy/10 rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
                 />
-                <p className="text-xs text-gray-400 mt-1">Visible par le responsable de votre institution.</p>
+                <p className="text-xs text-ink/70 mt-1">Visible par le responsable de votre institution.</p>
               </div>
             )}
 
             {messageProfil && (
               <div
                 className={
-                  "mb-4 px-4 py-3 rounded-lg text-sm border " +
+                  "mb-4 px-4 py-3 rounded-sm text-sm border " +
                   (messageProfil.type === "success"
-                    ? "bg-[#3DBFA0]/10 text-[#3DBFA0] border-[#3DBFA0]/20"
+                    ? "bg-[#3DBFA0]/10 text-emerald-ink border-[#3DBFA0]/20"
                     : "bg-red-50 text-red-600 border-red-200")
                 }
               >
@@ -227,35 +227,35 @@ export default function ProfilPage() {
             <button
               onClick={handleSaveProfil}
               disabled={saving}
-              className="bg-[#1B2D5B] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#1B2D5B]/90 transition-colors disabled:opacity-50"
+              className="bg-[#1B2D5B] text-white px-5 py-2 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold hover:bg-navy-deep transition-colors disabled:opacity-50"
             >
               {saving ? "Enregistrement..." : "Enregistrer"}
             </button>
           </div>
 
           {/* Changer le mot de passe */}
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 mb-6">
-            <h3 className="text-lg font-semibold text-[#1B2D5B] mb-5">Changer le mot de passe</h3>
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 mb-6">
+            <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-5">Changer le mot de passe</h3>
 
             <div className="space-y-4 mb-5">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nouveau mot de passe</label>
+                <label className="block text-sm font-medium text-ink/90 mb-1">Nouveau mot de passe</label>
                 <input
                   type="password"
                   value={nouveauMdp}
                   onChange={(e) => setNouveauMdp(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+                  className="w-full border border-navy/10 rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
+                <label className="block text-sm font-medium text-ink/90 mb-1">Confirmer le mot de passe</label>
                 <input
                   type="password"
                   value={confirmMdp}
                   onChange={(e) => setConfirmMdp(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+                  className="w-full border border-navy/10 rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
                 />
               </div>
             </div>
@@ -263,9 +263,9 @@ export default function ProfilPage() {
             {messageMdp && (
               <div
                 className={
-                  "mb-4 px-4 py-3 rounded-lg text-sm border " +
+                  "mb-4 px-4 py-3 rounded-sm text-sm border " +
                   (messageMdp.type === "success"
-                    ? "bg-[#3DBFA0]/10 text-[#3DBFA0] border-[#3DBFA0]/20"
+                    ? "bg-[#3DBFA0]/10 text-emerald-ink border-[#3DBFA0]/20"
                     : "bg-red-50 text-red-600 border-red-200")
                 }
               >
@@ -276,31 +276,31 @@ export default function ProfilPage() {
             <button
               onClick={handleChangeMdp}
               disabled={!nouveauMdp || !confirmMdp}
-              className="bg-[#1B2D5B] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#1B2D5B]/90 transition-colors disabled:opacity-50"
+              className="bg-[#1B2D5B] text-white px-5 py-2 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold hover:bg-navy-deep transition-colors disabled:opacity-50"
             >
               Modifier le mot de passe
             </button>
           </div>
 
           {/* Informations du compte */}
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-[#1B2D5B] mb-5">Informations du compte</h3>
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-6">
+            <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-5">Informations du compte</h3>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-gray-50 rounded-lg p-4">
-                <p className="text-xs text-gray-400 mb-1">Institution</p>
-                <p className="text-sm font-medium text-gray-700">{institution || "—"}</p>
+              <div className="bg-cream rounded-sm p-4">
+                <p className="text-xs text-ink/70 mb-1">Institution</p>
+                <p className="text-sm font-medium text-ink/90">{institution || "—"}</p>
               </div>
-              <div className="bg-gray-50 rounded-lg p-4">
-                <p className="text-xs text-gray-400 mb-1">Membre depuis</p>
-                <p className="text-sm font-medium text-gray-700">{dateInscription}</p>
+              <div className="bg-cream rounded-sm p-4">
+                <p className="text-xs text-ink/70 mb-1">Membre depuis</p>
+                <p className="text-sm font-medium text-ink/90">{dateInscription}</p>
               </div>
-              <div className="bg-gray-50 rounded-lg p-4">
-                <p className="text-xs text-gray-400 mb-1">Formations complétées</p>
-                <p className="text-2xl font-bold text-[#3DBFA0]">{nbFormationsCompletes}</p>
+              <div className="bg-cream rounded-sm p-4">
+                <p className="text-xs text-ink/70 mb-1">Formations complétées</p>
+                <p className="text-2xl font-bold text-emerald-ink">{nbFormationsCompletes}</p>
               </div>
-              <div className="bg-gray-50 rounded-lg p-4">
-                <p className="text-xs text-gray-400 mb-1">Attestations obtenues</p>
+              <div className="bg-cream rounded-sm p-4">
+                <p className="text-xs text-ink/70 mb-1">Attestations obtenues</p>
                 <p className="text-2xl font-bold text-[#1B2D5B]">{nbAttestations}</p>
               </div>
             </div>

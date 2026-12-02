@@ -94,31 +94,31 @@ export default function MesFormationsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="formations" />
       <main className="flex-1 p-8 pb-24 md:pb-8">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-[#1B2D5B]">Mes formations</h2>
-          <p className="text-gray-500 mt-1">Vos formations en cours et commencées.</p>
+          <h2 className="text-2xl font-serif font-normal text-[#1B2D5B]">Mes formations</h2>
+          <p className="text-ink/70 mt-1">Vos formations en cours et commencées.</p>
         </div>
 
         {formations.length === 0 ? (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-12 text-center">
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-12 text-center">
             <p className="text-4xl mb-4">🎯</p>
             <p className="text-[#1B2D5B] font-semibold mb-2">Aucune formation commencée</p>
-            <p className="text-gray-400 text-sm mb-5">
+            <p className="text-ink/70 text-sm mb-5">
               Explorez le catalogue et commencez votre première formation.
             </p>
             <a
               href="/catalogue"
-              className="inline-block text-sm font-medium text-white bg-[#3DBFA0] hover:bg-[#2eaa8d] px-5 py-2.5 rounded-lg transition-colors"
+              className="inline-block text-xs uppercase tracking-[0.12em] font-semibold text-navy bg-[#3DBFA0] hover:bg-emerald/85 px-5 py-2.5 rounded-sm transition-colors"
             >
               Voir le catalogue →
             </a>
@@ -134,7 +134,7 @@ export default function MesFormationsPage() {
                 <a
                   key={formation.id}
                   href={"/formations/" + formation.slug}
-                  className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 hover:shadow-md transition-shadow flex gap-6 items-start block"
+                  className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 hover:shadow-md transition-shadow flex gap-6 items-start block"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
@@ -149,25 +149,25 @@ export default function MesFormationsPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-semibold text-[#1B2D5B] mb-1">{formation.titre}</h3>
-                    <p className="text-sm text-gray-400">{dureeFormat(formation.duree_estimee_minutes)}</p>
+                    <h3 className="text-base font-serif font-normal text-[#1B2D5B] mb-1">{formation.titre}</h3>
+                    <p className="text-sm text-ink/70">{dureeFormat(formation.duree_estimee_minutes)}</p>
                   </div>
 
                   <div className="w-48 flex-shrink-0">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-ink/70">
                         {formation.nbTermines}/{formation.nbModules} modules
                       </span>
                       <span className="text-xs font-semibold text-[#1B2D5B]">{pct}%</span>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-2">
+                    <div className="w-full bg-sand/70 rounded-full h-2">
                       <div
                         className="bg-[#3DBFA0] h-2 rounded-full transition-all"
                         style={{ width: pct + "%" }}
                       />
                     </div>
                     {pct === 100 && (
-                      <p className="text-xs text-[#3DBFA0] font-medium mt-1.5 text-right">Terminée ✓</p>
+                      <p className="text-xs text-emerald-ink font-medium mt-1.5 text-right">Terminée ✓</p>
                     )}
                   </div>
                 </a>

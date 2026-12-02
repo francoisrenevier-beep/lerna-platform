@@ -1,6 +1,7 @@
 import { LayoutDashboard, FileText, Users2, Shield } from "lucide-react"
 
-const benefices = [
+// Exporté pour la version éditoriale (components/site/sections).
+export const benefices = [
   {
     icon: LayoutDashboard,
     titre: "Une vue d'ensemble sur vos équipes",

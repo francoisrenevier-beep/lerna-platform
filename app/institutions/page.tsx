@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { Navigation } from "@/components/navigation"
-import { DefiSection } from "@/components/defi-section"
-import { HowItWorks } from "@/components/how-it-works"
-import { DirectionBloc } from "@/components/direction-bloc"
-import { FaqDirecteurs } from "@/components/faq-directeurs"
-import { Footer } from "@/components/footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { BackToTop } from "@/components/site/back-to-top"
+import { Reveal } from "@/components/site/reveal"
+import { Blob, ButtonLink, Container, H2, Section, Souligne } from "@/components/site/primitives"
+import { Constat } from "@/components/site/sections/constat"
+import { CommentCaMarche } from "@/components/site/sections/comment-ca-marche"
+import { Direction } from "@/components/site/sections/direction"
+import { FaqEditoriale } from "@/components/site/sections/faq"
 
 export const metadata: Metadata = {
   title: "Former toutes vos équipes | LEARNA pour les institutions",
@@ -15,29 +17,28 @@ export const metadata: Metadata = {
 
 export default function InstitutionsPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
-      <DefiSection />
-      <HowItWorks />
-      <DirectionBloc />
-      <FaqDirecteurs limit={4} />
-      <section className="bg-[#1B2D5B] py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Prêt à former toutes vos équipes&nbsp;?
-          </h2>
-          <p className="mt-4 text-lg text-white/70">
-            Discutons de votre situation en 30 minutes.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#3DBFA0] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3DBFA0]/90"
-          >
-            Demander une démonstration →
-          </Link>
-        </div>
-      </section>
-      <Footer />
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
+      <Constat />
+      <CommentCaMarche />
+      <Direction />
+      <FaqEditoriale limit={4} fond="mist" />
+      <Section fond="navy" className="lg:py-28">
+        <Blob className="-left-40 -top-40 h-[28rem] w-[28rem] bg-emerald/15" />
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <H2 className="text-white">
+              <Souligne texte={"Prêt à former toutes vos équipes\u00a0?"} mot="toutes vos équipes" />
+            </H2>
+            <p className="mt-6 text-lg text-white/75">Discutons de votre situation en 30 minutes.</p>
+            <ButtonLink href="/contact" variante="emerald" className="mt-10">
+              Demander une démonstration →
+            </ButtonLink>
+          </Reveal>
+        </Container>
+      </Section>
+      <SiteFooter />
+      <BackToTop />
     </main>
   )
 }

@@ -36,7 +36,7 @@ const NIVEAUX_LABEL: Record<string, { label: string; color: string }> = {
   base: { label: "Base", color: "bg-blue-100 text-blue-700" },
   intermediaire: { label: "Intermédiaire", color: "bg-amber-100 text-amber-700" },
   confirme: { label: "Confirmé", color: "bg-purple-100 text-purple-700" },
-  tous: { label: "Tous niveaux", color: "bg-gray-100 text-gray-500" },
+  tous: { label: "Tous niveaux", color: "bg-sand/70 text-ink/70" },
 }
 
 function formatDuree(minutes: number | null): string {
@@ -152,7 +152,7 @@ export default function ParcoursPage() {
   }, [slug, router])
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
+    <div className="min-h-screen flex items-center justify-center bg-cream">
       <div className="text-[#1B2D5B] text-sm animate-pulse">Chargement...</div>
     </div>
   )
@@ -165,7 +165,7 @@ export default function ParcoursPage() {
   const formationCourante = formations.find(f => f.accessible && !f.completee)
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
 
@@ -188,7 +188,7 @@ export default function ParcoursPage() {
               </span>
               <span className="text-xs text-white/50">{formations.length} formations · {formatDuree(dureeTotal)}</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">{parcours.titre}</h1>
+            <h1 className="text-2xl md:text-3xl font-serif font-normal text-white mb-3 leading-tight">{parcours.titre}</h1>
             {parcours.description_courte && (
               <p className="text-white/70 text-sm md:text-base max-w-2xl mb-5">{parcours.description_courte}</p>
             )}
@@ -216,7 +216,7 @@ export default function ParcoursPage() {
               formationCourante && (
                 <a
                   href={`/formations/${formationCourante.slug}`}
-                  className="inline-flex items-center gap-2 bg-[#3DBFA0] hover:bg-[#2ea88b] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#3DBFA0] hover:bg-emerald/85 text-navy text-xs uppercase tracking-[0.12em] font-semibold px-5 py-2.5 rounded-sm transition-colors"
                 >
                   Commencer le parcours →
                 </a>
@@ -228,12 +228,12 @@ export default function ParcoursPage() {
         {/* ── Contenu ───────────────────────────────────────────────────────── */}
         <main className="flex-1 px-4 md:px-10 py-8 max-w-3xl">
           {parcours.description && (
-            <div className="mb-8 p-5 bg-white rounded-xl border border-gray-100 shadow-sm">
-              <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{parcours.description}</p>
+            <div className="mb-8 p-5 bg-white rounded-sm border border-navy/10 shadow-sm">
+              <p className="text-sm text-ink/80 leading-relaxed whitespace-pre-line">{parcours.description}</p>
             </div>
           )}
 
-          <h2 className="text-lg font-bold text-[#1B2D5B] mb-4">
+          <h2 className="text-lg font-serif font-normal text-[#1B2D5B] mb-4">
             Formations du parcours
           </h2>
 
@@ -245,20 +245,20 @@ export default function ParcoursPage() {
               return (
                 <div
                   key={f.liaison_id}
-                  className={`bg-white rounded-xl border-2 shadow-sm overflow-hidden transition-all ${
+                  className={`bg-white rounded-sm border-2 shadow-sm overflow-hidden transition-all ${
                     f.completee
                       ? "border-green-200"
                       : isCurrent
                       ? "border-[#3DBFA0]"
                       : f.accessible
-                      ? "border-gray-100 hover:border-gray-200"
-                      : "border-gray-100 opacity-60"
+                      ? "border-navy/10 hover:border-navy/10"
+                      : "border-navy/10 opacity-60"
                   }`}
                 >
                   <div className="flex items-stretch">
                     {/* Numéro + indicateur */}
                     <div className={`w-14 flex flex-col items-center justify-center flex-shrink-0 py-4 ${
-                      f.completee ? "bg-green-50" : isCurrent ? "bg-[#3DBFA0]/10" : "bg-gray-50"
+                      f.completee ? "bg-green-50" : isCurrent ? "bg-[#3DBFA0]/10" : "bg-cream"
                     }`}>
                       {f.completee ? (
                         <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
@@ -267,14 +267,14 @@ export default function ParcoursPage() {
                           </svg>
                         </div>
                       ) : !f.accessible ? (
-                        <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                          <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <div className="w-8 h-8 rounded-full bg-sand flex items-center justify-center">
+                          <svg className="w-4 h-4 text-ink/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                           </svg>
                         </div>
                       ) : (
                         <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                          isCurrent ? "bg-[#3DBFA0] text-white" : "bg-[#1B2D5B]/10 text-[#1B2D5B]"
+                          isCurrent ? "bg-[#3DBFA0] text-navy" : "bg-[#1B2D5B]/10 text-[#1B2D5B]"
                         }`}>
                           {i + 1}
                         </span>
@@ -286,7 +286,7 @@ export default function ParcoursPage() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
-                            <h3 className={`font-bold text-sm leading-snug ${f.accessible ? "text-[#1B2D5B]" : "text-gray-400"}`}>
+                            <h3 className={`font-bold text-sm leading-snug ${f.accessible ? "text-[#1B2D5B]" : "text-ink/70"}`}>
                               {f.titre}
                             </h3>
                             {niveauInfo && (
@@ -296,18 +296,18 @@ export default function ParcoursPage() {
                             )}
                           </div>
                           {f.description_courte && (
-                            <p className="text-xs text-gray-500 line-clamp-2 mb-2">{f.description_courte}</p>
+                            <p className="text-xs text-ink/70 line-clamp-2 mb-2">{f.description_courte}</p>
                           )}
-                          <div className="flex items-center gap-3 text-xs text-gray-400">
+                          <div className="flex items-center gap-3 text-xs text-ink/70">
                             <span>{formatDuree(f.duree_estimee_minutes)}</span>
                             {f.accessible && !f.completee && f.nb_modules_total > 0 && f.nb_modules_termines > 0 && (
-                              <span className="text-[#3DBFA0]">{f.nb_modules_termines}/{f.nb_modules_total} modules</span>
+                              <span className="text-emerald-ink">{f.nb_modules_termines}/{f.nb_modules_total} modules</span>
                             )}
                           </div>
                           {/* Barre de progression si en cours */}
                           {f.accessible && !f.completee && f.nb_modules_total > 0 && f.nb_modules_termines > 0 && (
                             <div className="mt-2 flex items-center gap-2">
-                              <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                              <div className="flex-1 h-1.5 bg-sand/70 rounded-full overflow-hidden">
                                 <div
                                   className="h-1.5 bg-[#3DBFA0] rounded-full"
                                   style={{ width: `${(f.nb_modules_termines / f.nb_modules_total) * 100}%` }}
@@ -316,7 +316,7 @@ export default function ParcoursPage() {
                             </div>
                           )}
                           {!f.accessible && (
-                            <p className="text-[10px] text-gray-400 mt-1">
+                            <p className="text-[10px] text-ink/70 mt-1">
                               Terminez la formation précédente pour débloquer
                             </p>
                           )}
@@ -326,11 +326,11 @@ export default function ParcoursPage() {
                         {f.accessible && (
                           <a
                             href={`/formations/${f.slug}`}
-                            className={`flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${
+                            className={`flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-sm transition-colors ${
                               f.completee
-                                ? "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                ? "bg-sand/70 text-ink/70 hover:bg-sand"
                                 : isCurrent
-                                ? "bg-[#3DBFA0] text-white hover:bg-[#2ea88b]"
+                                ? "bg-[#3DBFA0] text-navy hover:bg-emerald/85"
                                 : "bg-[#1B2D5B]/10 text-[#1B2D5B] hover:bg-[#1B2D5B]/20"
                             }`}
                           >

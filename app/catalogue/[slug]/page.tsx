@@ -180,13 +180,13 @@ export default function CatalogueFormationDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <Sidebar pageActive="catalogue" />
         <div className="flex-1 flex items-center justify-center">
           <div className="space-y-4 w-full max-w-4xl px-8">
-            <div className="h-64 bg-gray-100 rounded-2xl animate-pulse" />
-            <div className="h-8 bg-gray-100 rounded w-2/3 animate-pulse" />
-            <div className="h-4 bg-gray-100 rounded w-full animate-pulse" />
+            <div className="h-64 bg-sand/70 rounded-sm animate-pulse" />
+            <div className="h-8 bg-sand/70 rounded w-2/3 animate-pulse" />
+            <div className="h-4 bg-sand/70 rounded w-full animate-pulse" />
           </div>
         </div>
       </div>
@@ -195,11 +195,11 @@ export default function CatalogueFormationDetailPage() {
 
   if (notFound || !formation) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <Sidebar pageActive="catalogue" />
         <main className="flex-1 flex flex-col items-center justify-center">
           <p className="text-[#1B2D5B] text-lg font-bold mb-2">Formation introuvable</p>
-          <a href="/catalogue" className="text-[#3DBFA0] hover:underline text-sm">← Retour au catalogue</a>
+          <a href="/catalogue" className="text-emerald-ink hover:underline text-sm">← Retour au catalogue</a>
         </main>
       </div>
     )
@@ -251,7 +251,7 @@ export default function CatalogueFormationDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0 overflow-auto">
         {/* Hero pleine largeur avec overlay navy */}
@@ -292,7 +292,7 @@ export default function CatalogueFormationDetailPage() {
                 </span>
               )}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white leading-tight max-w-2xl">
+            <h1 className="text-2xl sm:text-3xl font-serif font-normal text-white leading-tight max-w-2xl">
               {formation.titre}
             </h1>
             {formation.description_courte && (
@@ -307,31 +307,31 @@ export default function CatalogueFormationDetailPage() {
           <div className="flex-1 min-w-0 space-y-8">
             {/* Description */}
             {formation.description && (
-              <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                <h2 className="text-lg font-bold text-[#1B2D5B] mb-3">Description</h2>
-                <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">{formation.description}</p>
+              <section className="bg-white rounded-sm shadow-sm border border-navy/10 p-6">
+                <h2 className="text-lg font-serif font-normal text-[#1B2D5B] mb-3">Description</h2>
+                <p className="text-ink/80 text-sm leading-relaxed whitespace-pre-line">{formation.description}</p>
               </section>
             )}
 
             {/* Informations */}
-            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h2 className="text-lg font-bold text-[#1B2D5B] mb-4">Informations</h2>
+            <section className="bg-white rounded-sm shadow-sm border border-navy/10 p-6">
+              <h2 className="text-lg font-serif font-normal text-[#1B2D5B] mb-4">Informations</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Durée</p>
+                  <p className="text-xs text-ink/70 uppercase tracking-wide mb-1">Durée</p>
                   <p className="text-sm font-semibold text-[#1B2D5B]">{dureeFormat(formation.duree_estimee_minutes)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Niveau</p>
+                  <p className="text-xs text-ink/70 uppercase tracking-wide mb-1">Niveau</p>
                   <p className="text-sm font-semibold text-[#1B2D5B]">{formation.niveau || "–"}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Modules</p>
+                  <p className="text-xs text-ink/70 uppercase tracking-wide mb-1">Modules</p>
                   <p className="text-sm font-semibold text-[#1B2D5B]">{nbModules} modules</p>
                 </div>
                 {formation.public_cible && (
                   <div className="col-span-2">
-                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Public cible</p>
+                    <p className="text-xs text-ink/70 uppercase tracking-wide mb-1">Public cible</p>
                     <p className="text-sm font-semibold text-[#1B2D5B]">{formation.public_cible}</p>
                   </div>
                 )}
@@ -340,18 +340,18 @@ export default function CatalogueFormationDetailPage() {
 
             {/* Modules */}
             {modules.length > 0 && (
-              <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <section className="bg-white rounded-sm shadow-sm border border-navy/10 p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-bold text-[#1B2D5B]">Contenu de la formation</h2>
-                  <span className="text-sm text-gray-400">{nbModules} modules</span>
+                  <h2 className="text-lg font-serif font-normal text-[#1B2D5B]">Contenu de la formation</h2>
+                  <span className="text-sm text-ink/70">{nbModules} modules</span>
                 </div>
                 {isEnCours && (
-                  <div className="mb-5 p-3 bg-[#3DBFA0]/5 rounded-xl border border-[#3DBFA0]/20">
+                  <div className="mb-5 p-3 bg-[#3DBFA0]/5 rounded-sm border border-[#3DBFA0]/20">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-gray-600 font-medium">Votre progression</span>
-                      <span className="text-sm font-bold text-[#3DBFA0]">{nbTermines}/{nbModules}</span>
+                      <span className="text-sm text-ink/80 font-medium">Votre progression</span>
+                      <span className="text-sm font-bold text-emerald-ink">{nbTermines}/{nbModules}</span>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-2">
+                    <div className="w-full bg-sand/70 rounded-full h-2">
                       <div
                         className="bg-[#3DBFA0] h-2 rounded-full transition-all"
                         style={{ width: `${(nbTermines / nbModules) * 100}%` }}
@@ -366,12 +366,12 @@ export default function CatalogueFormationDetailPage() {
                     return (
                       <div
                         key={mod.id}
-                        className={`flex items-center gap-4 p-4 rounded-xl border transition-all ${
+                        className={`flex items-center gap-4 p-4 rounded-sm border transition-all ${
                           statut === "termine"
                             ? "bg-green-50/50 border-green-200"
                             : accessible
-                            ? "bg-white border-gray-100 hover:border-[#3DBFA0]/30 hover:bg-[#3DBFA0]/2 cursor-pointer"
-                            : "bg-gray-50/50 border-gray-100 opacity-50 cursor-not-allowed"
+                            ? "bg-white border-navy/10 hover:border-[#3DBFA0]/30 hover:bg-[#3DBFA0]/2 cursor-pointer"
+                            : "bg-cream/50 border-navy/10 opacity-50 cursor-not-allowed"
                         }`}
                         onClick={() => {
                           if (accessible) router.push(`/formations/${formation.slug}/modules/${mod.id}`)
@@ -382,8 +382,8 @@ export default function CatalogueFormationDetailPage() {
                             statut === "termine"
                               ? "bg-green-500 text-white"
                               : statut === "en_cours"
-                              ? "bg-[#3DBFA0] text-white"
-                              : "bg-gray-100 text-gray-500"
+                              ? "bg-[#3DBFA0] text-navy"
+                              : "bg-sand/70 text-ink/70"
                           }`}
                         >
                           {statut === "termine" ? "✓" : mod.ordre}
@@ -391,18 +391,18 @@ export default function CatalogueFormationDetailPage() {
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-[#1B2D5B] truncate">{mod.titre}</p>
                           {mod.description && (
-                            <p className="text-xs text-gray-400 mt-0.5 truncate">{mod.description}</p>
+                            <p className="text-xs text-ink/70 mt-0.5 truncate">{mod.description}</p>
                           )}
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
-                          <span className="text-xs text-gray-400">{mod.duree_minutes} min</span>
+                          <span className="text-xs text-ink/70">{mod.duree_minutes} min</span>
                           {!accessible && (
                             <svg className="w-4 h-4 text-gray-300" viewBox="0 0 20 20" fill="currentColor">
                               <path fillRule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clipRule="evenodd" />
                             </svg>
                           )}
                           {statut === "en_cours" && (
-                            <span className="text-xs font-medium text-[#3DBFA0]">En cours</span>
+                            <span className="text-xs font-medium text-emerald-ink">En cours</span>
                           )}
                         </div>
                       </div>
@@ -416,10 +416,10 @@ export default function CatalogueFormationDetailPage() {
           {/* Right column 30% — sticky card */}
           <div className="hidden lg:block w-80 flex-shrink-0">
             <div className="sticky top-6">
-              <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+              <div className="bg-white rounded-sm shadow-md border border-navy/10 p-6">
                 {/* State indicator */}
                 {isTermine && (
-                  <div className="flex items-center gap-2 mb-4 p-3 bg-green-50 border border-green-200 rounded-xl">
+                  <div className="flex items-center gap-2 mb-4 p-3 bg-green-50 border border-green-200 rounded-sm">
                     <span className="text-green-600 font-bold text-lg">✓</span>
                     <div>
                       <p className="text-sm font-bold text-green-700">Formation terminée</p>
@@ -430,57 +430,57 @@ export default function CatalogueFormationDetailPage() {
                 {isEnCours && (
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">Progression</span>
-                      <span className="text-sm font-bold text-[#3DBFA0]">{Math.round((nbTermines / nbModules) * 100)}%</span>
+                      <span className="text-sm font-medium text-ink/90">Progression</span>
+                      <span className="text-sm font-bold text-emerald-ink">{Math.round((nbTermines / nbModules) * 100)}%</span>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-2.5">
+                    <div className="w-full bg-sand/70 rounded-full h-2.5">
                       <div
                         className="bg-[#3DBFA0] h-2.5 rounded-full transition-all"
                         style={{ width: `${(nbTermines / nbModules) * 100}%` }}
                       />
                     </div>
-                    <p className="text-xs text-gray-500 mt-1">{nbTermines}/{nbModules} modules complétés</p>
+                    <p className="text-xs text-ink/70 mt-1">{nbTermines}/{nbModules} modules complétés</p>
                   </div>
                 )}
 
                 {/* Metadata */}
                 <div className="space-y-3 mb-6">
                   <div className="flex items-center gap-3">
-                    <svg className="w-4 h-4 text-gray-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                    <svg className="w-4 h-4 text-ink/70 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
                     </svg>
                     <div>
-                      <p className="text-xs text-gray-400">Durée estimée</p>
+                      <p className="text-xs text-ink/70">Durée estimée</p>
                       <p className="text-sm font-semibold text-[#1B2D5B]">{dureeFormat(formation.duree_estimee_minutes)}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <svg className="w-4 h-4 text-gray-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                    <svg className="w-4 h-4 text-ink/70 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
                       <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
                     </svg>
                     <div>
-                      <p className="text-xs text-gray-400">Modules</p>
+                      <p className="text-xs text-ink/70">Modules</p>
                       <p className="text-sm font-semibold text-[#1B2D5B]">{nbModules} modules</p>
                     </div>
                   </div>
                   {formation.niveau && (
                     <div className="flex items-center gap-3">
-                      <svg className="w-4 h-4 text-gray-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                      <svg className="w-4 h-4 text-ink/70 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
                       </svg>
                       <div>
-                        <p className="text-xs text-gray-400">Niveau</p>
+                        <p className="text-xs text-ink/70">Niveau</p>
                         <p className="text-sm font-semibold text-[#1B2D5B]">{formation.niveau}</p>
                       </div>
                     </div>
                   )}
                   {formation.public_cible && (
                     <div className="flex items-center gap-3">
-                      <svg className="w-4 h-4 text-gray-400 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                      <svg className="w-4 h-4 text-ink/70 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
                         <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
                       </svg>
                       <div>
-                        <p className="text-xs text-gray-400">Public cible</p>
+                        <p className="text-xs text-ink/70">Public cible</p>
                         <p className="text-sm font-semibold text-[#1B2D5B]">{formation.public_cible}</p>
                       </div>
                     </div>
@@ -493,7 +493,7 @@ export default function CatalogueFormationDetailPage() {
                     <button
                       onClick={handleDownloadAttestation}
                       disabled={downloadingAttestation}
-                      className="w-full py-3 px-4 bg-[#3DBFA0] text-white text-sm font-semibold rounded-xl hover:bg-[#2ea88b] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3 px-4 bg-[#3DBFA0] text-navy text-xs uppercase tracking-[0.12em] font-semibold rounded-sm hover:bg-emerald/85 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                         <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -502,7 +502,7 @@ export default function CatalogueFormationDetailPage() {
                     </button>
                     <a
                       href={`/formations/${formation.slug}`}
-                      className="w-full py-3 px-4 bg-gray-100 text-gray-600 text-sm font-semibold rounded-xl hover:bg-gray-200 transition-colors flex items-center justify-center"
+                      className="w-full py-3 px-4 bg-sand/70 text-ink/80 text-sm font-semibold rounded-sm hover:bg-sand transition-colors flex items-center justify-center"
                     >
                       Revoir la formation
                     </a>
@@ -510,14 +510,14 @@ export default function CatalogueFormationDetailPage() {
                 ) : isEnCours ? (
                   <a
                     href={`/formations/${formation.slug}`}
-                    className="w-full py-3 px-4 bg-[#1B2D5B] text-white text-sm font-semibold rounded-xl hover:bg-[#1B2D5B]/90 transition-colors flex items-center justify-center"
+                    className="w-full py-3 px-4 bg-[#1B2D5B] text-white text-xs uppercase tracking-[0.12em] font-semibold rounded-sm hover:bg-navy-deep transition-colors flex items-center justify-center"
                   >
                     Continuer →
                   </a>
                 ) : (
                   <a
                     href={`/formations/${formation.slug}`}
-                    className="w-full py-3 px-4 bg-[#3DBFA0] text-white text-sm font-semibold rounded-xl hover:bg-[#2ea88b] transition-colors flex items-center justify-center"
+                    className="w-full py-3 px-4 bg-[#3DBFA0] text-navy text-xs uppercase tracking-[0.12em] font-semibold rounded-sm hover:bg-emerald/85 transition-colors flex items-center justify-center"
                   >
                     Commencer la formation →
                   </a>
@@ -528,26 +528,26 @@ export default function CatalogueFormationDetailPage() {
         </div>
 
         {/* Mobile CTA */}
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4 shadow-lg z-20">
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-navy/10 p-4 shadow-lg z-20">
           {isTermine ? (
             <div className="flex gap-3">
               <button
                 onClick={handleDownloadAttestation}
                 disabled={downloadingAttestation}
-                className="flex-1 py-3 bg-[#3DBFA0] text-white text-sm font-semibold rounded-xl hover:bg-[#2ea88b] transition-colors disabled:opacity-50"
+                className="flex-1 py-3 bg-[#3DBFA0] text-navy text-xs uppercase tracking-[0.12em] font-semibold rounded-sm hover:bg-emerald/85 transition-colors disabled:opacity-50"
               >
                 {downloadingAttestation ? "..." : "Télécharger attestation"}
               </button>
-              <a href={`/formations/${formation.slug}`} className="flex-1 py-3 bg-gray-100 text-gray-600 text-sm font-semibold rounded-xl text-center">
+              <a href={`/formations/${formation.slug}`} className="flex-1 py-3 bg-sand/70 text-ink/80 text-sm font-semibold rounded-sm text-center">
                 Revoir
               </a>
             </div>
           ) : isEnCours ? (
-            <a href={`/formations/${formation.slug}`} className="block w-full py-3 bg-[#1B2D5B] text-white text-sm font-semibold rounded-xl text-center">
+            <a href={`/formations/${formation.slug}`} className="block w-full py-3 bg-[#1B2D5B] text-white text-xs uppercase tracking-[0.12em] font-semibold rounded-sm text-center">
               Continuer →
             </a>
           ) : (
-            <a href={`/formations/${formation.slug}`} className="block w-full py-3 bg-[#3DBFA0] text-white text-sm font-semibold rounded-xl text-center">
+            <a href={`/formations/${formation.slug}`} className="block w-full py-3 bg-[#3DBFA0] text-navy text-xs uppercase tracking-[0.12em] font-semibold rounded-sm text-center">
               Commencer →
             </a>
           )}

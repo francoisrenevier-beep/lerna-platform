@@ -1,6 +1,7 @@
 import { Search, Users, Share2 } from "lucide-react"
 
-const etapes = [
+// Exporté pour la version éditoriale (components/site/sections).
+export const etapes = [
   {
     icon: Search,
     number: "1",

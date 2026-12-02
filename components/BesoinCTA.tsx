@@ -38,7 +38,7 @@ export function BesoinCTA({
     <>
       <button
         onClick={ouvrir}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-95 active:scale-95"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold text-navy transition-all hover:brightness-95 active:scale-95"
         style={{ backgroundColor: "#3DBFA0" }}
       >
         <Lightbulb className="w-4 h-4" />

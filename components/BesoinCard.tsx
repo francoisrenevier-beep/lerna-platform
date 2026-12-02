@@ -27,7 +27,7 @@ export function BoutonVote({
       aria-label={aVote ? "Retirer ma voix" : "Ce besoin est aussi le mien"}
       title={aVote ? "Retirer ma voix" : "Ce besoin est aussi le mien"}
       className={
-        "flex flex-col items-center justify-center rounded-xl border transition-all duration-150 active:scale-95 flex-shrink-0 " +
+        "flex flex-col items-center justify-center rounded-sm border transition-all duration-150 active:scale-95 flex-shrink-0 " +
         (compact ? "w-11 py-1.5" : "w-14 py-2")
       }
       style={
@@ -53,7 +53,7 @@ export function BesoinCarte({ besoin, onVote }: { besoin: Besoin; onVote: (id: s
   const descriptionLongue = (besoin.description?.length ?? 0) > 180
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 transition-shadow hover:shadow-md">
+    <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-4 sm:p-5 transition-shadow hover:shadow-md">
       <div className="flex gap-4">
         <BoutonVote votes={besoin.votes_count} aVote={besoin.a_vote} onClick={() => onVote(besoin.id)} />
 
@@ -75,7 +75,7 @@ export function BesoinCarte({ besoin, onVote }: { besoin: Besoin; onVote: (id: s
               </span>
             )}
             {besoin.est_auteur && (
-              <span className="text-[11px] font-semibold text-gray-400">Votre proposition</span>
+              <span className="text-[11px] font-semibold text-ink/70">Votre proposition</span>
             )}
           </div>
 
@@ -85,7 +85,7 @@ export function BesoinCarte({ besoin, onVote }: { besoin: Besoin; onVote: (id: s
             <>
               <p
                 className={
-                  "text-sm text-gray-500 leading-relaxed mt-1.5 " +
+                  "text-sm text-ink/70 leading-relaxed mt-1.5 " +
                   (!deplie && descriptionLongue ? "line-clamp-3" : "")
                 }
                 style={{ whiteSpace: "pre-wrap" }}
@@ -95,7 +95,7 @@ export function BesoinCarte({ besoin, onVote }: { besoin: Besoin; onVote: (id: s
               {descriptionLongue && (
                 <button
                   onClick={() => setDeplie(!deplie)}
-                  className="text-xs font-semibold text-[#3DBFA0] hover:underline mt-1"
+                  className="text-xs font-semibold text-emerald-ink hover:underline mt-1"
                 >
                   {deplie ? "Réduire" : "Lire la suite"}
                 </button>
@@ -107,19 +107,19 @@ export function BesoinCarte({ besoin, onVote }: { besoin: Besoin; onVote: (id: s
               participation. À défaut, on explique au moins ce que veut dire le statut. */}
           {besoin.reponse_admin ? (
             <div
-              className="mt-3 rounded-xl p-3 border-l-2"
+              className="mt-3 rounded-sm p-3 border-l-2"
               style={{ backgroundColor: "#F8FAFC", borderColor: "#3DBFA0" }}
             >
               <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: "#1B8B72" }}>
                 <MessageSquareQuote className="w-3.5 h-3.5" />
                 Réponse de Learna
               </p>
-              <p className="text-sm text-gray-600 leading-relaxed" style={{ whiteSpace: "pre-wrap" }}>
+              <p className="text-sm text-ink/80 leading-relaxed" style={{ whiteSpace: "pre-wrap" }}>
                 {besoin.reponse_admin}
               </p>
             </div>
           ) : (
-            <p className="text-xs text-gray-400 mt-2.5">{statut.aide}</p>
+            <p className="text-xs text-ink/70 mt-2.5">{statut.aide}</p>
           )}
 
           {besoin.statut === "publiee" && besoin.formation_slug && (

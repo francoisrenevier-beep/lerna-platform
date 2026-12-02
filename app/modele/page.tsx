@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { Navigation } from "@/components/navigation"
-import { CommentConcu } from "@/components/comment-concu"
-import { PourquoiLerna } from "@/components/pourquoi-lerna"
-import { Footer } from "@/components/footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { BackToTop } from "@/components/site/back-to-top"
+import { Reveal } from "@/components/site/reveal"
+import { Blob, ButtonLink, Container, H2, Section, Souligne } from "@/components/site/primitives"
+import { Conception } from "@/components/site/sections/conception"
+import { Pourquoi } from "@/components/site/sections/pourquoi"
 
 export const metadata: Metadata = {
   title: "Notre approche : des formations co-construites avec le terrain | LEARNA",
@@ -13,35 +15,33 @@ export const metadata: Metadata = {
 
 export default function ModelePage() {
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
-      <CommentConcu />
-      <PourquoiLerna />
-      <section className="bg-[#F8FAFC] py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-[#1B2D5B] sm:text-3xl">
-            Envie de découvrir nos formations&nbsp;?
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Toutes co-construites avec des professionnel·les du terrain.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link
-              href="/formations"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#1B2D5B] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1B2D5B]/90"
-            >
-              Voir les formations →
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#1B2D5B] px-6 py-3 text-sm font-semibold text-[#1B2D5B] transition-colors hover:bg-[#1B2D5B]/10"
-            >
-              Demander une démonstration
-            </Link>
-          </div>
-        </div>
-      </section>
-      <Footer />
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
+      <Conception />
+      <Pourquoi />
+      <Section fond="cream" className="lg:py-28">
+        <Blob className="-right-32 top-0 h-80 w-80 bg-emerald/20" />
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <H2>
+              <Souligne texte={"Envie de découvrir nos formations\u00a0?"} mot="découvrir" />
+            </H2>
+            <p className="mt-6 text-lg text-ink/75">
+              Toutes co-construites avec des professionnel·les du terrain.
+            </p>
+            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+              <ButtonLink href="/formations" variante="navy">
+                Voir les formations →
+              </ButtonLink>
+              <ButtonLink href="/contact" variante="outline">
+                Demander une démonstration
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
+      <SiteFooter />
+      <BackToTop />
     </main>
   )
 }
