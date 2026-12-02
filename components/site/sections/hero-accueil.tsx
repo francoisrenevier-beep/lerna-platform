@@ -1,6 +1,7 @@
 import { hero } from "@/content/site"
 import { Blob, ButtonLink, Container, H1, Placeholder, Section, Souligne } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
+import { TelephonePlateforme } from "@/components/site/telephone-plateforme"
 
 /** Patron 1 — hero éditorial (fond cream). Contenu : `hero` de content/site.ts. */
 export function HeroAccueil() {
@@ -28,7 +29,10 @@ export function HeroAccueil() {
 
           <Reveal className="lg:col-span-5" delai={150}>
             <div className="relative mx-auto max-w-md lg:ml-auto lg:mr-0">
-              <Placeholder className="aspect-[3/4] w-full" />
+              <div className="relative">
+                <Placeholder className="aspect-[3/4] w-full" />
+                <TelephonePlateforme className="absolute left-1/2 top-[5%] w-[14.5rem] -translate-x-1/2 -rotate-[4deg] sm:w-[16rem]" />
+              </div>
 
               {/* Mentions non périssables — aucune valeur chiffrée liée au catalogue. */}
               <ul className="relative -mt-16 ml-6 mr-6 divide-y divide-navy/10 rounded-md bg-white px-6 py-2 shadow-soft sm:-ml-10 sm:mr-12 lg:-ml-8 lg:mr-8">
