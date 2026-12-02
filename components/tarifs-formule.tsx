@@ -19,6 +19,7 @@ import {
  * jamais visible sans le terme qui le suit, et le libellé « jusqu’à 10 ETP »
  * dit à qui il suffit.
  */
+/** @deprecated Ancien barème. Remplacé par `TarifsPageV2`, qui énonce « 2 CHF par ETP et par mois » depuis `lib/pricing/tarifs`. */
 export function TarifsFormule() {
   return (
     <div className="grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:gap-4">

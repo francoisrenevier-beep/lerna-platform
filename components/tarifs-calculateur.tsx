@@ -43,6 +43,7 @@ const COUVERTURE = [
  * réseau n'est nécessaire pour afficher un prix. Isoler ce composant évite de
  * basculer toute la page en rendu client pour un seul champ de saisie.
  */
+/** @deprecated Ancien barème. Remplacé par `TarifsSimulateurEtp` (`components/tarifs-simulateur-etp`). */
 export function TarifsCalculateur() {
   // La saisie est conservée en texte : borner à chaque frappe empêcherait
   // d'effacer le champ pour retaper un nombre. Le bornage a lieu à la lecture,

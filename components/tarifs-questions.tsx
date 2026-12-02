@@ -75,6 +75,7 @@ const questions = [
   },
 ]
 
+/** @deprecated Ancien barème. Remplacé par `TarifsQuestionsV2` (`components/tarifs-questions-v2`). */
 export function TarifsQuestions() {
   return (
     <section className="bg-[#F8FAFC] py-16 sm:py-24">

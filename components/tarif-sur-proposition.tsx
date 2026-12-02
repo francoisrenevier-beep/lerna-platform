@@ -20,6 +20,7 @@ const contenuProposition = [
   "Le périmètre couvert, secteur par secteur",
 ]
 
+/** @deprecated Ancien barème. Remplacé par `TarifsPageV2`, qui publie la grille 2 CHF par ETP. */
 export function TarifSurProposition() {
   return (
     <div className="mt-10 rounded-2xl border border-[#1B2D5B]/10 bg-white p-7 sm:p-8">
