@@ -6,7 +6,7 @@ const steps = [
     number: "1",
     title: "Votre institution souscrit une licence annuelle",
     description:
-      "Un abonnement simple et tout inclus qui donne accès à l'ensemble des formations pour votre équipe.",
+      "Une licence annuelle simple, résiliable chaque année, qui donne accès à l'ensemble des formations pour votre équipe.",
   },
   {
     icon: UserPlus,
