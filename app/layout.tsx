@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Fraunces, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { PWAInstallPrompt } from '@/components/pwa-install-prompt'
 import { ServiceWorkerRegister } from '@/components/service-worker-register'
@@ -7,6 +7,14 @@ import { ContactModal } from '@/components/contact-modal'
 import './globals.css'
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Serif éditoriale des titres du site vitrine. Police variable : l'axe de
+// taille optique (opsz) n'est disponible que sans liste de graisses.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -70,7 +78,7 @@ export default function RootLayout({
           href="/icons/splash-1125x2436.png"
         />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${fraunces.variable} font-sans antialiased`}>
         {children}
         <ContactModal />
         <PWAInstallPrompt />
