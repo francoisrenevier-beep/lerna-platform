@@ -45,7 +45,7 @@ export function BesoinsTeaser() {
   return (
     <section className="pb-6">
       <div
-        className="relative overflow-hidden rounded-2xl p-5 md:p-6"
+        className="relative overflow-hidden rounded-sm p-5 md:p-6"
         style={{ background: "linear-gradient(135deg, #1B2D5B 0%, #243d7a 100%)" }}
       >
         <div
@@ -61,7 +61,7 @@ export function BesoinsTeaser() {
             <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "#3DBFA0" }}>
               Le catalogue se construit avec vous
             </p>
-            <h2 className="text-xl font-bold text-white leading-tight">
+            <h2 className="text-xl font-serif font-normal text-white leading-tight">
               Une formation vous manque ?
             </h2>
             <p className="text-sm mt-2 leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
@@ -71,7 +71,7 @@ export function BesoinsTeaser() {
             <div className="flex flex-wrap items-center gap-3 mt-4">
               <button
                 onClick={() => setModalOuverte(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-95 active:scale-95"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold text-navy transition-all hover:brightness-95 active:scale-95"
                 style={{ backgroundColor: "#3DBFA0" }}
               >
                 <Plus className="w-4 h-4" />
@@ -90,14 +90,14 @@ export function BesoinsTeaser() {
 
           {enAttente.length > 0 ? (
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest mb-2.5" style={{ color: "rgba(255,255,255,0.4)" }}>
+              <p className="text-[11px] font-semibold uppercase tracking-widest mb-2.5" style={{ color: "rgba(255,255,255,0.65)" }}>
                 Les plus demandés en ce moment
               </p>
               <div className="space-y-2">
                 {enAttente.map((b) => {
                   const statut = getStatutMeta(b.statut)
                   return (
-                    <div key={b.id} className="flex items-center gap-3 bg-white rounded-xl p-2.5">
+                    <div key={b.id} className="flex items-center gap-3 bg-white rounded-sm p-2.5">
                       <BoutonVote votes={b.votes_count} aVote={b.a_vote} onClick={() => voter(b.id)} compact />
                       <div className="flex-1 min-w-0">
                         <a href="/besoins" className="block text-xs font-semibold text-[#1B2D5B] leading-snug line-clamp-2 hover:underline">
@@ -114,17 +114,17 @@ export function BesoinsTeaser() {
                   )
                 })}
               </div>
-              <p className="text-[11px] mt-2.5" style={{ color: "rgba(255,255,255,0.45)" }}>
+              <p className="text-[11px] mt-2.5" style={{ color: "rgba(255,255,255,0.65)" }}>
                 Un clic sur la flèche ajoute votre voix.
               </p>
             </div>
           ) : (
             <div
-              className="rounded-xl p-5 flex items-center gap-4"
+              className="rounded-sm p-5 flex items-center gap-4"
               style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}
             >
               <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                className="w-11 h-11 rounded-sm flex items-center justify-center flex-shrink-0"
                 style={{ backgroundColor: "rgba(61,191,160,0.15)", color: "#3DBFA0" }}
               >
                 <Lightbulb className="w-5 h-5" />

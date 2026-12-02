@@ -117,7 +117,7 @@ export function BesoinModal({
           role="dialog"
           aria-modal="true"
           aria-label="Proposer une formation"
-          className="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden mt-auto sm:my-auto"
+          className="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-sm sm:rounded-sm shadow-2xl overflow-hidden mt-auto sm:my-auto"
         >
           {/* ── En-tête ──────────────────────────────────────────────────── */}
           <div
@@ -140,7 +140,7 @@ export function BesoinModal({
             </button>
             <div className="relative z-10 flex items-start gap-3 pr-8">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0"
                 style={{ backgroundColor: "rgba(61,191,160,0.2)", color: "#3DBFA0" }}
               >
                 <Lightbulb className="w-5 h-5" />
@@ -149,7 +149,7 @@ export function BesoinModal({
                 <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#3DBFA0" }}>
                   Votre terrain, notre catalogue
                 </p>
-                <h2 className="text-lg font-bold text-white leading-tight mt-0.5">
+                <h2 className="text-lg font-serif font-normal text-white leading-tight mt-0.5">
                   {succes ? "C'est envoyé, merci." : "De quelle formation avez-vous besoin ?"}
                 </h2>
               </div>
@@ -168,21 +168,21 @@ export function BesoinModal({
               <p className="text-sm font-bold text-[#1B2D5B] mb-2">
                 Votre besoin est en ligne, avec votre voix déjà comptée.
               </p>
-              <p className="text-sm text-gray-500 leading-relaxed max-w-sm mx-auto">
+              <p className="text-sm text-ink/70 leading-relaxed max-w-sm mx-auto">
                 Faites-le voter autour de vous : plus un besoin réunit de voix, plus il remonte
                 dans les priorités de développement. Vous suivrez son avancement sur le mur.
               </p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center mt-6">
                 <button
                   onClick={reinitialiser}
-                  className="px-4 py-2.5 rounded-xl text-sm font-semibold border border-gray-200 text-[#1B2D5B] hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2.5 rounded-sm text-sm font-semibold border border-navy/10 text-[#1B2D5B] hover:bg-cream transition-colors"
                 >
                   Proposer un autre besoin
                 </button>
                 {surLeMur ? (
                   <button
                     onClick={fermer}
-                    className="px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-colors"
+                    className="px-4 py-2.5 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold text-navy transition-colors"
                     style={{ backgroundColor: "#3DBFA0" }}
                   >
                     Revenir au mur
@@ -190,7 +190,7 @@ export function BesoinModal({
                 ) : (
                   <a
                     href="/besoins"
-                    className="px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-colors text-center"
+                    className="px-4 py-2.5 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold text-navy transition-colors text-center"
                     style={{ backgroundColor: "#3DBFA0" }}
                   >
                     Voir le mur des besoins
@@ -212,33 +212,33 @@ export function BesoinModal({
                   onChange={(e) => setTitre(e.target.value.slice(0, 120))}
                   autoFocus
                   placeholder="Ex. Accompagner un résident qui refuse les soins"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#1B2D5B] placeholder:text-gray-400 focus:outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 transition-all"
+                  className="w-full px-4 py-3 rounded-sm border border-navy/10 text-sm text-[#1B2D5B] placeholder:text-ink/70 focus:outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 transition-all"
                 />
-                <p className="text-xs text-gray-400 mt-1.5">
+                <p className="text-xs text-ink/70 mt-1.5">
                   Une situation concrète parle plus qu'un thème général.
                 </p>
               </div>
 
               {/* Doublons : voter vaut mieux que republier le même besoin. */}
               {doublons.length > 0 && (
-                <div className="rounded-xl p-4" style={{ backgroundColor: "#FFF7ED" }}>
+                <div className="rounded-sm p-4" style={{ backgroundColor: "#FFF7ED" }}>
                   <p className="text-xs font-bold mb-3" style={{ color: "#B45309" }}>
                     Ce besoin est peut-être déjà exprimé. Votez plutôt pour lui : les voix se
                     cumulent au lieu de se disperser.
                   </p>
                   <div className="space-y-2">
                     {doublons.map((b) => (
-                      <div key={b.id} className="flex items-center gap-2.5 bg-white rounded-lg p-2.5">
+                      <div key={b.id} className="flex items-center gap-2.5 bg-white rounded-sm p-2.5">
                         <span className="flex-1 min-w-0 text-xs font-medium text-[#1B2D5B] line-clamp-2">
                           {b.titre}
                         </span>
                         <button
                           type="button"
                           onClick={() => onVote(b.id)}
-                          className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors"
+                          className="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm text-xs font-bold transition-colors"
                           style={
                             b.a_vote
-                              ? { backgroundColor: "#3DBFA0", color: "#ffffff" }
+                              ? { backgroundColor: "#3DBFA0", color: "#1B2D5B" }
                               : { backgroundColor: "#F1F5F9", color: "#1B2D5B" }
                           }
                         >
@@ -253,7 +253,7 @@ export function BesoinModal({
 
               <div>
                 <span className="block text-sm font-semibold text-[#1B2D5B] mb-2">
-                  Domaine concerné <span className="font-normal text-gray-400">(optionnel)</span>
+                  Domaine concerné <span className="font-normal text-ink/70">(optionnel)</span>
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {DOMAINES.map((d) => {
@@ -267,7 +267,7 @@ export function BesoinModal({
                         style={
                           actif
                             ? { backgroundColor: d.badgeBg, color: d.badgeText, borderColor: d.badgeText }
-                            : { backgroundColor: "#ffffff", color: "#64748B", borderColor: "#E2E8F0" }
+                            : { backgroundColor: "#ffffff", color: "#5B6170", borderColor: "#E2E8F0" }
                         }
                       >
                         <d.icon className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export function BesoinModal({
               <div>
                 <label htmlFor="besoin-description" className="block text-sm font-semibold text-[#1B2D5B] mb-1.5">
                   Ce qui pose problème sur le terrain{" "}
-                  <span className="font-normal text-gray-400">(optionnel)</span>
+                  <span className="font-normal text-ink/70">(optionnel)</span>
                 </label>
                 <textarea
                   id="besoin-description"
@@ -289,20 +289,20 @@ export function BesoinModal({
                   onChange={(e) => setDescription(e.target.value.slice(0, 1000))}
                   rows={4}
                   placeholder="La situation que vous rencontrez, ce qui vous manque aujourd'hui pour y répondre. Deux lignes suffisent."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-[#1B2D5B] placeholder:text-gray-400 focus:outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-sm border border-navy/10 text-sm text-[#1B2D5B] placeholder:text-ink/70 focus:outline-none focus:border-[#3DBFA0] focus:ring-2 focus:ring-[#3DBFA0]/20 transition-all resize-none"
                 />
                 {restants < 200 && (
-                  <p className="text-xs text-gray-400 mt-1 text-right">{restants} caractères restants</p>
+                  <p className="text-xs text-ink/70 mt-1 text-right">{restants} caractères restants</p>
                 )}
               </div>
 
               {erreur && (
-                <p className="text-xs font-medium px-3 py-2.5 rounded-lg" style={{ backgroundColor: "#FEF2F2", color: "#BE123C" }}>
+                <p className="text-xs font-medium px-3 py-2.5 rounded-sm" style={{ backgroundColor: "#FEF2F2", color: "#BE123C" }}>
                   {erreur}
                 </p>
               )}
 
-              <div className="flex items-center gap-2 text-xs text-gray-400">
+              <div className="flex items-center gap-2 text-xs text-ink/70">
                 <Lock className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>
                   Votre nom n'apparaît pas sur le mur. Seule l'équipe Learna le voit, pour
@@ -313,7 +313,7 @@ export function BesoinModal({
               <button
                 type="submit"
                 disabled={envoi || titre.trim().length < 5}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-95"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm text-xs uppercase tracking-[0.12em] font-semibold text-navy transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-95"
                 style={{ backgroundColor: "#3DBFA0" }}
               >
                 <Send className="w-4 h-4" />
