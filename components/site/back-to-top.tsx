@@ -24,7 +24,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" })
       }}
       className={cn(
-        "fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-sm bg-navy text-white shadow-soft transition-opacity duration-300",
+        "fixed bottom-24 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-sm bg-navy text-white shadow-soft transition-opacity duration-300",
         "hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald",
         visible ? "opacity-100" : "pointer-events-none opacity-0",
       )}
