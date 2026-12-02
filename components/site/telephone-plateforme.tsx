@@ -42,7 +42,7 @@ export function TelephonePlateforme({ className }: { className?: string }) {
                   Reprendre où vous en étiez
                 </p>
                 <p className="mt-1.5 font-serif text-[15px] leading-snug text-navy">
-                  Comprendre le sommeil
+                  Vieillissement et handicap
                 </p>
                 <div className="mt-3 flex items-center gap-2">
                   <div className="h-1.5 flex-1 rounded-full bg-sand">
@@ -73,7 +73,7 @@ export function TelephonePlateforme({ className }: { className?: string }) {
               </p>
               {[
                 ["Comprendre la violence", "bg-mist"],
-                ["Comprendre le vieillissement", "bg-sand"],
+                ["Comprendre le sommeil", "bg-sand"],
               ].map(([titre, fond]) => (
                 <div
                   key={titre}
