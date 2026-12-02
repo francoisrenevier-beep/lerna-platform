@@ -1,8 +1,19 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { CarteFormationPublique } from "@/components/vitrine/CarteFormationPublique"
+import { SiteHeader } from "@/components/site/site-header"
+import { SiteFooter } from "@/components/site/site-footer"
+import { BackToTop } from "@/components/site/back-to-top"
+import { Reveal } from "@/components/site/reveal"
+import {
+  Blob,
+  ButtonLink,
+  Container,
+  H1,
+  H2,
+  H3,
+  Section,
+  Souligne,
+} from "@/components/site/primitives"
+import { CarteFormation } from "@/components/site/carte-formation"
 import { DOMAINES_VITRINE } from "@/components/vitrine/domaines"
 import { getFormationsPubliees, type FormationPublique } from "@/lib/catalogue-public"
 
@@ -99,152 +110,172 @@ export default async function FormationsRessourcesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
+    <main className="min-h-screen bg-cream">
+      <SiteHeader />
 
       {/* a. Titre et chapô */}
-      <section className="bg-[#1B2D5B] py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Formations &amp; ressources
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70">
-            Le catalogue s&apos;adresse à l&apos;ensemble des personnes qui composent une
-            institution, équipes éducatives, veille de nuit, intendance, administration.
-            L&apos;enjeu n&apos;est pas de former quelques spécialistes, mais d&apos;installer une
-            culture commune : des repères partagés, un même vocabulaire, une lecture des
-            situations qui ne s&apos;arrête pas aux frontières des fonctions.
-          </p>
-        </div>
-      </section>
+      <Section fond="cream" className="pb-20 pt-12 sm:pt-16 lg:pb-24 lg:pt-20">
+        <Blob className="-right-40 -top-40 h-[34rem] w-[34rem] bg-emerald/25" />
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <Reveal className="lg:col-span-6">
+              <H1>
+                <Souligne texte="Formations & ressources" mot="ressources" />
+              </H1>
+            </Reveal>
+            <Reveal className="lg:col-span-6" delai={100}>
+              <p className="text-lg leading-relaxed text-ink/80">
+                Le catalogue s&apos;adresse à l&apos;ensemble des personnes qui composent une
+                institution, équipes éducatives, veille de nuit, intendance, administration.
+                L&apos;enjeu n&apos;est pas de former quelques spécialistes, mais d&apos;installer une
+                culture commune : des repères partagés, un même vocabulaire, une lecture des
+                situations qui ne s&apos;arrête pas aux frontières des fonctions.
+              </p>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
 
       {formations.length === 0 ? (
         /* g. État vide */
-        <section className="bg-[#F8FAFC] py-16 sm:py-24">
-          <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Le catalogue n&apos;est momentanément pas consultable. Nous vous invitons à
-              revenir un peu plus tard, ou à nous écrire si vous souhaitez en connaître le
-              contenu dès maintenant.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-lg border border-[#1B2D5B]/20 px-5 py-2.5 text-sm font-semibold text-[#1B2D5B] transition-colors hover:bg-[#1B2D5B]/5"
-            >
-              Nous contacter
-            </Link>
-          </div>
-        </section>
+        <Section fond="sand" className="lg:py-24">
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="font-serif text-xl italic leading-relaxed text-navy">
+                Le catalogue n&apos;est momentanément pas consultable. Nous vous invitons à
+                revenir un peu plus tard, ou à nous écrire si vous souhaitez en connaître le
+                contenu dès maintenant.
+              </p>
+              <ButtonLink href="/contact" variante="outline" className="mt-10">
+                Nous contacter
+              </ButtonLink>
+            </div>
+          </Container>
+        </Section>
       ) : (
         <>
           {/* b. Bandeau de chiffres */}
-          <section className="border-b border-border bg-card py-10 sm:py-12">
-            <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-              <dl className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3">
+          <section className="bg-cream pb-16 text-ink">
+            <Container>
+              <dl className="grid grid-cols-1 gap-10 border-t border-navy/15 pt-12 sm:grid-cols-3">
                 {chiffres.map((chiffre) => (
                   <div key={chiffre.libelle}>
                     <dt className="sr-only">{chiffre.libelle}</dt>
-                    <dd>
-                      <span className="block text-3xl font-bold text-[#3DBFA0] sm:text-4xl">
+                    <dd className="flex items-baseline gap-4">
+                      <span className="block font-serif text-6xl leading-none text-navy tabular-nums">
                         {chiffre.valeur}
                       </span>
-                      <span className="mt-1 block text-sm text-muted-foreground">
-                        {chiffre.libelle}
-                      </span>
+                      <span className="block text-sm text-ink/75">{chiffre.libelle}</span>
                     </dd>
                   </div>
                 ))}
               </dl>
-            </div>
+            </Container>
           </section>
 
           {/* c. Grille groupée par domaine */}
-          <section className="bg-[#F8FAFC] py-16 sm:py-24">
-            <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
+          <Section fond="cream" className="pt-8 sm:pt-10 lg:pt-12">
+            <Container className="space-y-20">
               {groupes.map(({ domaine, formations: liste }) => (
                 <GroupeDomaine key={domaine.value} titre={domaine.label} formations={liste} />
               ))}
               {horsDomaine.length > 0 && (
                 <GroupeDomaine titre="Autres formations" formations={horsDomaine} />
               )}
-            </div>
-          </section>
+            </Container>
+          </Section>
         </>
       )}
 
       {/* d. Ressources */}
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-tight text-[#1B2D5B] sm:text-3xl">
-            La bibliothèque de ressources
-          </h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            Chaque formation s&apos;accompagne de documents qui restent disponibles une fois le
-            module terminé. Ils prolongent la formation dans la pratique et restent un appui pour
-            les équipes, bien après la session.
-          </p>
+      <Section fond="mist">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <H2>
+                <Souligne texte="La bibliothèque de ressources" mot="ressources" />
+              </H2>
+            </Reveal>
+            <Reveal className="lg:col-span-7" delai={100}>
+              <p className="text-lg leading-relaxed text-ink/80 lg:pt-3">
+                Chaque formation s&apos;accompagne de documents qui restent disponibles une fois le
+                module terminé. Ils prolongent la formation dans la pratique et restent un appui pour
+                les équipes, bien après la session.
+              </p>
+            </Reveal>
+          </div>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-3">
-            {RESSOURCES.map((ressource) => (
-              <div key={ressource.titre} className="rounded-2xl border border-border bg-card p-6">
-                <div className="mb-4 h-1 w-10 rounded-full bg-[#3DBFA0]" />
-                <h3 className="text-base font-semibold text-[#1B2D5B]">{ressource.titre}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {ressource.texte}
-                </p>
-              </div>
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
+            {RESSOURCES.map((ressource, i) => (
+              <Reveal key={ressource.titre} delai={i * 120}>
+                <div className="h-full rounded-md bg-cream p-8 shadow-soft">
+                  <span aria-hidden="true" className="block h-px w-10 bg-emerald" />
+                  <H3 className="mt-6">{ressource.titre}</H3>
+                  <p className="mt-4 text-sm leading-relaxed text-ink/75">{ressource.texte}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
       {/* e. Positionnement */}
-      <section className="bg-[#F8FAFC] py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-tight text-[#1B2D5B] sm:text-3xl">
-            Un complément à la formation présentielle
-          </h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            LEARNA ne remplace pas les journées de formation, la supervision ni l&apos;analyse de
-            pratique. La plateforme prend en charge ce que le présentiel peine à couvrir : donner
-            à toute une équipe, y compris aux fonctions rarement inscrites aux plans de formation,
-            les mêmes repères de départ, pour que le temps passé ensemble serve au travail
-            clinique plutôt qu&apos;à la mise à niveau.
-          </p>
+      <Section fond="navy">
+        <Blob className="-left-40 -top-40 h-[30rem] w-[30rem] bg-emerald/15" />
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <H2 className="text-white">
+              <Souligne texte="Un complément à la formation présentielle" mot="complément" />
+            </H2>
+            <p className="mt-6 text-lg leading-relaxed text-white/75">
+              LEARNA ne remplace pas les journées de formation, la supervision ni l&apos;analyse de
+              pratique. La plateforme prend en charge ce que le présentiel peine à couvrir : donner
+              à toute une équipe, y compris aux fonctions rarement inscrites aux plans de formation,
+              les mêmes repères de départ, pour que le temps passé ensemble serve au travail
+              clinique plutôt qu&apos;à la mise à niveau.
+            </p>
+          </Reveal>
 
-          <ol className="mt-12 grid gap-8 sm:grid-cols-3">
+          <ol className="mt-16 grid gap-6 md:grid-cols-3">
             {SEQUENCE.map((etape, i) => (
-              <li key={etape.etape} className="rounded-2xl border border-border bg-card p-6">
-                <span className="text-xs font-semibold text-[#3DBFA0]">Étape {i + 1}</span>
-                <h3 className="mt-2 text-base font-semibold text-[#1B2D5B]">{etape.etape}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{etape.texte}</p>
+              <li key={etape.etape}>
+                <Reveal delai={i * 120} className="h-full">
+                  <div className="h-full rounded-md bg-cream p-8 text-ink shadow-soft">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-ink">
+                      Étape {i + 1}
+                    </span>
+                    <H3 className="mt-4">{etape.etape}</H3>
+                    <p className="mt-4 text-sm leading-relaxed text-ink/75">{etape.texte}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      {/* f. Demande de démonstration — bloc conservé tel quel */}
-      <section className="bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-[#1B2D5B] p-8 text-center">
-            <p className="text-base font-semibold text-white">
-              Votre institution n&apos;a pas encore de licence&nbsp;?
-            </p>
-            <p className="mt-2 text-sm text-white/70">
-              Demandez une démonstration, nous vous présentons la plateforme en 30 minutes.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#3DBFA0] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3DBFA0]/90"
-            >
-              Demander une démonstration →
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* f. Demande de démonstration */}
+      <Section fond="cream" className="lg:py-28">
+        <Container className="max-w-4xl">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-md bg-navy-deep px-8 py-12 text-center shadow-soft sm:px-12">
+              <Blob className="-right-20 -top-20 h-64 w-64 bg-emerald/20" />
+              <p className="relative font-serif text-2xl text-white sm:text-3xl">
+                Votre institution n&apos;a pas encore de licence&nbsp;?
+              </p>
+              <p className="relative mt-4 text-white/75">
+                Demandez une démonstration, nous vous présentons la plateforme en 30 minutes.
+              </p>
+              <ButtonLink href="/contact" variante="emerald" className="relative mt-8">
+                Demander une démonstration →
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
 
-      <Footer />
+      <SiteFooter />
+      <BackToTop />
     </main>
   )
 }
@@ -260,15 +291,15 @@ function GroupeDomaine({
 }) {
   return (
     <div>
-      <div className="flex items-baseline gap-3">
-        <h2 className="text-xl font-bold text-[#1B2D5B] sm:text-2xl">{titre}</h2>
-        <span className="text-sm text-muted-foreground">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-navy/15 pb-5">
+        <H2 className="text-3xl sm:text-4xl">{titre}</H2>
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-ink">
           {formations.length} formation{formations.length > 1 ? "s" : ""}
         </span>
       </div>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {formations.map((formation) => (
-          <CarteFormationPublique key={formation.slug} formation={formation} />
+          <CarteFormation key={formation.slug} formation={formation} />
         ))}
       </div>
     </div>

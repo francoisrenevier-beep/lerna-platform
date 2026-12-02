@@ -237,11 +237,11 @@ export function CardLink({
   ...props
 }: Omit<ComponentProps<typeof Link>, "children"> & { children: string; clair?: boolean }) {
   const fleche = children.endsWith("→")
-  const libelle = fleche ? children.slice(0, -1) : children
+  const libelle = fleche ? children.slice(0, -1).trimEnd() : children
   return (
     <Link
       className={cn(
-        "group inline-flex items-center text-xs font-semibold uppercase tracking-[0.15em] transition-colors",
+        "group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald",
         clair ? "text-emerald hover:text-white" : "text-emerald-ink hover:text-navy",
         className,

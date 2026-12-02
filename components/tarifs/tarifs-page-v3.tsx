@@ -176,7 +176,7 @@ export function TarifsPageV3() {
             <div className="rounded-md bg-sand p-7">
               <div className="flex items-center gap-3">
                 <ShieldCheck aria-hidden className="h-5 w-5 shrink-0 text-emerald-ink" />
-                <h3 className="font-serif text-xl text-navy">
+                <h3 className="font-serif text-xl font-normal text-navy">
                   Tarif garanti {PRICE_GUARANTEE_YEARS === 3 ? "trois" : PRICE_GUARANTEE_YEARS} ans
                 </h3>
               </div>
@@ -185,7 +185,7 @@ export function TarifsPageV3() {
             <div className="rounded-md bg-sand p-7">
               <div className="flex items-center gap-3">
                 <CalendarCheck aria-hidden className="h-5 w-5 shrink-0 text-emerald-ink" />
-                <h3 className="font-serif text-xl text-navy">Un effectif stable</h3>
+                <h3 className="font-serif text-xl font-normal text-navy">Un effectif stable</h3>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-ink/75">{grilleTarifaire.stabilite}</p>
             </div>
