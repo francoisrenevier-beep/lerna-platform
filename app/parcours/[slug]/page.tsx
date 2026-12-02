@@ -152,7 +152,7 @@ export default function ParcoursPage() {
   }, [slug, router])
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
+    <div className="min-h-screen flex items-center justify-center bg-cream">
       <div className="text-[#1B2D5B] text-sm animate-pulse">Chargement...</div>
     </div>
   )
@@ -165,7 +165,7 @@ export default function ParcoursPage() {
   const formationCourante = formations.find(f => f.accessible && !f.completee)
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
 

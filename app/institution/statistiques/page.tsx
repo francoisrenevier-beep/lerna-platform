@@ -174,7 +174,7 @@ export default function StatistiquesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <div className="hidden md:block w-64 bg-[#1B2D5B] flex-shrink-0" />
         <main className="flex-1">
           <div className="bg-[#1B2D5B] px-4 md:px-8 py-6">
@@ -218,7 +218,7 @@ export default function StatistiquesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <InstitutionSidebar pageActive="statistiques" institution={institutionNom} />
       <main className="flex-1 min-w-0">
         <PageHeader

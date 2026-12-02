@@ -11,55 +11,27 @@ type PageHeaderProps = {
 export function PageHeader({ titre, sousTitre, surtitre, gradient = false, right }: PageHeaderProps) {
   if (gradient) {
     return (
-      <div
-        className="relative overflow-hidden px-4 md:px-8 py-5 md:py-7 flex flex-col md:flex-row md:items-center justify-between gap-3"
-        style={{ background: "linear-gradient(135deg, #1B2D5B 0%, #243d7a 100%)" }}
-      >
-        {/* Cercle décoratif navy plus clair, débordant en haut à droite */}
+      <div className="relative overflow-hidden bg-navy px-4 md:px-8 py-6 md:py-9 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        {/* Formes floues décoratives */}
         <div
-          className="absolute pointer-events-none"
-          style={{
-            top: -70,
-            right: -70,
-            width: 220,
-            height: 220,
-            borderRadius: "50%",
-            background: "rgba(255,255,255,0.06)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-emerald/25 blur-3xl"
         />
         <div
-          className="absolute pointer-events-none"
-          style={{
-            bottom: -30,
-            left: 60,
-            width: 120,
-            height: 120,
-            borderRadius: "50%",
-            background: "rgba(255,255,255,0.04)",
-          }}
-        />
-        <div
-          className="absolute pointer-events-none"
-          style={{
-            top: 10,
-            right: 120,
-            width: 60,
-            height: 60,
-            borderRadius: "50%",
-            background: "rgba(61,191,160,0.05)",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-16 h-48 w-48 rounded-full bg-mist/15 blur-3xl"
         />
 
         {/* Contenu gauche */}
         <div className="relative z-10">
           {surtitre && (
-            <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "#3DBFA0" }}>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald">
               {surtitre}
             </p>
           )}
-          <h1 className="text-2xl font-bold text-white leading-tight">{titre}</h1>
+          <h1 className="font-serif text-3xl md:text-4xl font-normal leading-tight text-white">{titre}</h1>
           {sousTitre && (
-            <p className="text-sm font-medium mt-0.5" style={{ color: "#3DBFA0" }}>
+            <p className="mt-1.5 text-sm font-medium text-emerald">
               {sousTitre}
             </p>
           )}
@@ -72,25 +44,22 @@ export function PageHeader({ titre, sousTitre, surtitre, gradient = false, right
   }
 
   return (
-    <div
-      className="px-4 md:px-8 py-4 md:py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b"
-      style={{
-        backgroundColor: "var(--learna-white)",
-        borderColor: "var(--learna-border)",
-        boxShadow: "var(--learna-shadow-sm)",
-      }}
-    >
-      <div>
-        <h1 className="text-2xl font-bold" style={{ color: "var(--learna-navy)" }}>
+    <div className="relative overflow-hidden border-b border-navy/10 bg-cream px-4 md:px-8 py-5 md:py-8 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-emerald/15 blur-3xl"
+      />
+      <div className="relative">
+        <h1 className="font-serif text-3xl md:text-4xl font-normal leading-tight text-navy">
           {titre}
         </h1>
         {sousTitre && (
-          <p className="text-sm mt-0.5" style={{ color: "var(--learna-text-secondary)" }}>
+          <p className="mt-1.5 text-sm text-ink/70">
             {sousTitre}
           </p>
         )}
       </div>
-      {right && <div className="flex items-center gap-3">{right}</div>}
+      {right && <div className="relative flex items-center gap-3">{right}</div>}
     </div>
   )
 }

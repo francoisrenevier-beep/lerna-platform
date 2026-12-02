@@ -168,7 +168,7 @@ export default function AttestationsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
@@ -182,7 +182,7 @@ export default function AttestationsPage() {
     : `${nb} attestation${nb > 1 ? "s" : ""} obtenue${nb > 1 ? "s" : ""}`
 
   return (
-    <div className="min-h-screen flex overflow-x-hidden" style={{ backgroundColor: "var(--learna-bg)" }}>
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="attestations" institution={institution} />
 
       <main className="flex-1 flex flex-col pb-20 md:pb-0">

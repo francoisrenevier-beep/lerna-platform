@@ -380,7 +380,7 @@ export default function DomainePage() {
 
   if (!domaine) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <Sidebar pageActive="catalogue" />
         <main className="flex-1 flex items-center justify-center">
           <div className="text-center">
@@ -408,7 +408,7 @@ export default function DomainePage() {
   const hasFilters = !!(filterThematique || filterNiveau || filterDuree || search)
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header avec couleur du domaine */}

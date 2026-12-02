@@ -207,7 +207,7 @@ function Pulse({ className }: { className?: string }) {
 
 function DashboardSkeleton() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <div className="hidden md:block w-64 bg-[#1B2D5B] flex-shrink-0" />
       <main className="flex-1 pb-20 md:pb-0">
         <div className="bg-[#1B2D5B] px-4 md:px-8 py-6 flex justify-between items-center">
@@ -427,7 +427,7 @@ export default function DashboardPage() {
   const plusAimees = voirToutAimees ? plusAimeesTout : plusAimeesTout.slice(0, APERCU_POPULAIRES)
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="dashboard" institution={institution?.nom} />
 
       <main className="flex-1 min-w-0 pb-20 md:pb-0">

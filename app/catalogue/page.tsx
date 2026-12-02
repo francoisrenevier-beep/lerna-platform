@@ -711,7 +711,7 @@ export default function CataloguePage() {
   const showParcours = filterType === "" || filterType === "Parcours complet"
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
         {/* ── Header navy ─────────────────────────────────────────────────────── */}

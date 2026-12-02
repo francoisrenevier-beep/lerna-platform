@@ -115,7 +115,7 @@ export default function BesoinsPage() {
   const filtreActif = !!(filtreStatut || filtreDomaine || recherche.trim())
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex overflow-x-hidden">
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       <Sidebar pageActive="besoins" institution={institution} />
 
       <main className="flex-1 min-w-0 pb-20 md:pb-0">

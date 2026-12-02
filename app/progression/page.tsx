@@ -374,7 +374,7 @@ export default function ProgressionPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
@@ -384,7 +384,7 @@ export default function ProgressionPage() {
   const badgesNonObtenus = BADGE_DEFS.filter((b) => !badgesObtenuIds.has(b.id))
 
   return (
-    <div className="min-h-screen flex overflow-x-hidden" style={{ backgroundColor: "var(--learna-bg)" }}>
+    <div className="min-h-screen bg-cream flex overflow-x-hidden">
       {celebrationBadge && (
         <CelebrationBadge badge={celebrationBadge} onDismiss={dismissCelebration} />
       )}

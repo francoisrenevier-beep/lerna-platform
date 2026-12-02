@@ -174,7 +174,7 @@ export default function FormationDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
@@ -182,7 +182,7 @@ export default function FormationDetailPage() {
 
   if (notFound) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-cream flex flex-col items-center justify-center">
         <p className="text-[#1B2D5B] text-lg font-bold mb-2">Formation introuvable</p>
         <a href="/formations" className="text-[#3DBFA0] hover:underline text-sm">Retour aux formations</a>
       </div>
@@ -192,7 +192,7 @@ export default function FormationDetailPage() {
   const formSlug = formation ? formation.slug : ""
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-cream flex">
       <Sidebar pageActive="formations" />
       <main className="flex-1 p-8">
         <a href="/formations" className="text-sm text-[#3DBFA0] hover:underline mb-6 inline-block">

@@ -11,31 +11,23 @@ type MetricCardProps = {
 function CardInner({ valeur, label, icone, couleur }: Omit<MetricCardProps, "href">) {
   return (
     <div
-      className="learna-card flex flex-col gap-2 md:gap-3 p-3 md:p-5 rounded-xl bg-white h-full"
-      style={{
-        border: "0.5px solid var(--learna-border)",
-        boxShadow: "var(--learna-shadow-sm)",
-        borderRadius: "var(--learna-radius-md)",
-      }}
+      className="learna-card flex flex-col gap-2 md:gap-3 p-3 md:p-5 rounded-sm border border-navy/10 bg-white h-full shadow-soft"
     >
       {/* Icône avec fond coloré circulaire */}
       <div
-        className="w-10 h-10 rounded-full flex items-center justify-center text-lg flex-shrink-0"
+        className="w-10 h-10 rounded-sm flex items-center justify-center text-lg flex-shrink-0"
         style={{ backgroundColor: couleur + "26" }}
       >
         {icone}
       </div>
 
       {/* Valeur */}
-      <div
-        className="text-2xl md:text-[28px] font-bold leading-none"
-        style={{ color: "var(--learna-navy)" }}
-      >
+      <div className="font-serif text-3xl md:text-[34px] font-normal leading-none text-navy">
         {valeur}
       </div>
 
       {/* Label */}
-      <div className="text-[13px] leading-snug" style={{ color: "var(--learna-text-secondary)" }}>
+      <div className="text-[13px] leading-snug text-ink/70">
         {label}
       </div>
     </div>

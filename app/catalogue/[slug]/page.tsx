@@ -180,7 +180,7 @@ export default function CatalogueFormationDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <Sidebar pageActive="catalogue" />
         <div className="flex-1 flex items-center justify-center">
           <div className="space-y-4 w-full max-w-4xl px-8">
@@ -195,7 +195,7 @@ export default function CatalogueFormationDetailPage() {
 
   if (notFound || !formation) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex">
+      <div className="min-h-screen bg-cream flex">
         <Sidebar pageActive="catalogue" />
         <main className="flex-1 flex flex-col items-center justify-center">
           <p className="text-[#1B2D5B] text-lg font-bold mb-2">Formation introuvable</p>
@@ -251,7 +251,7 @@ export default function CatalogueFormationDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-cream flex">
       <Sidebar pageActive="catalogue" />
       <div className="flex-1 flex flex-col min-w-0 overflow-auto">
         {/* Hero pleine largeur avec overlay navy */}

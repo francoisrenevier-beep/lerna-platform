@@ -237,7 +237,7 @@ export default function BilanPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-cream flex items-center justify-center">
         <p className="text-[#1B2D5B] text-sm">Chargement...</p>
       </div>
     )
@@ -246,7 +246,7 @@ export default function BilanPage() {
   const prenom = profil?.prenom ?? userEmail.split("@")[0] ?? ""
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-cream">
       {/* Header */}
       <div className="bg-[#1B2D5B] text-white">
         <div className="max-w-3xl mx-auto px-6 py-10 text-center">
