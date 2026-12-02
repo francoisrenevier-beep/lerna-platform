@@ -1,5 +1,5 @@
 import { hero } from "@/content/site"
-import { Blob, ButtonLink, Container, H1, Placeholder, Section, Souligne } from "@/components/site/primitives"
+import { Blob, ButtonLink, Container, H1, Section, Souligne } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
 import { TelephonePlateforme } from "@/components/site/telephone-plateforme"
 
@@ -30,7 +30,9 @@ export function HeroAccueil() {
           <Reveal className="lg:col-span-5" delai={150}>
             <div className="relative mx-auto max-w-md lg:ml-auto lg:mr-0">
               <div className="relative">
-                <Placeholder className="aspect-[3/4] w-full" />
+                <div aria-hidden="true" className="aspect-[3/4] w-full">
+                  <div className="absolute left-1/2 top-[38%] h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald/20 blur-3xl" />
+                </div>
                 <TelephonePlateforme className="absolute left-1/2 top-[5%] w-[14.5rem] -translate-x-1/2 -rotate-[4deg] sm:w-[16rem]" />
               </div>
 
