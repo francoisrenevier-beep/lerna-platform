@@ -68,15 +68,18 @@ export function Eyebrow({
   children,
   centre = false,
   clair = false,
+  as: Balise = "p",
   className,
 }: {
   children: ReactNode
   centre?: boolean
   clair?: boolean
+  /** Garde la sémantique d'un intertitre existant (h2, h3) sous l'aspect surtitre. */
+  as?: "p" | "h2" | "h3" | "span"
   className?: string
 }) {
   return (
-    <p
+    <Balise
       className={cn(
         "flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]",
         clair ? "text-emerald" : "text-emerald-ink",
@@ -87,7 +90,7 @@ export function Eyebrow({
       <Trait />
       <span>{children}</span>
       {centre && <Trait />}
-    </p>
+    </Balise>
   )
 }
 
@@ -213,7 +216,7 @@ export function ButtonLink({
   return (
     <Link
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-sm px-7 py-4 text-center text-xs font-semibold uppercase tracking-[0.15em] transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-sm px-6 py-4 text-center sm:whitespace-nowrap text-xs font-semibold uppercase tracking-[0.15em] transition-colors",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald",
         VARIANTES[variante],
         className,

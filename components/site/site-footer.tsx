@@ -23,7 +23,7 @@ export function SiteFooter() {
           {/* Logo + info légale */}
           <div className="md:col-span-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-learna-bleu.png" alt="LEARNA" className="h-20 w-auto" />
+            <img src="/logo-learna-bleu.png" alt="LEARNA" className="h-20 w-auto mix-blend-lighten" />
             <p className="mt-4 text-sm leading-relaxed text-white/70">
               Learna : Suisse romande
               <br />

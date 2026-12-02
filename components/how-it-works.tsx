@@ -1,6 +1,8 @@
 import { Building2, UserPlus, BookOpen } from "lucide-react"
 
-const steps = [
+// Exporté pour la version éditoriale (components/site/sections) : un seul
+// endroit pour ces textes pendant la transition.
+export const steps = [
   {
     icon: Building2,
     number: "1",
