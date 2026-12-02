@@ -15,6 +15,7 @@ import {
  * Le coût par ETP est calculé sur la licence annuelle pleine : c'est la
  * grandeur structurelle du barème.
  */
+/** @deprecated Ancien barème. Remplacé par `TarifsSimulateurEtp` : la grille linéaire se passe de tableau. */
 export function TarifsTableau() {
   const lignes = LIGNES_REFERENCE.map((etp) => {
     const tarif = calculerTarif(etp)

@@ -50,6 +50,7 @@ const sujets = [
   "La population que vous accompagnez",
 ]
 
+/** @deprecated Ancien barème. Remplacé par `TarifsFormationSignatureV2` (`components/tarifs-formation-signature-v2`). */
 export function TarifsFormationSignature() {
   return (
     <section className="relative overflow-hidden bg-[#1B2D5B] py-16 sm:py-24">
