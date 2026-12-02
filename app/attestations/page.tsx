@@ -191,14 +191,14 @@ export default function AttestationsPage() {
         <div className="flex-1 p-8">
 
         {queryError && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 max-w-2xl mb-6">
+          <div className="bg-red-50 border border-red-200 rounded-sm p-4 max-w-2xl mb-6">
             <p className="text-sm font-semibold text-red-700 mb-1">Erreur technique</p>
             <p className="text-xs text-red-600 font-mono">{queryError}</p>
           </div>
         )}
 
         {downloadError && (
-          <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 max-w-2xl mb-6 flex items-start gap-3">
+          <div className="bg-orange-50 border border-orange-200 rounded-sm p-4 max-w-2xl mb-6 flex items-start gap-3">
             <svg className="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
             </svg>
@@ -207,7 +207,7 @@ export default function AttestationsPage() {
         )}
 
         {!queryError && nb === 0 ? (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-16 text-center max-w-lg">
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-16 text-center max-w-lg">
             <div className="w-16 h-16 rounded-full bg-[#3DBFA0]/10 flex items-center justify-center mx-auto mb-4">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3DBFA0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -217,13 +217,13 @@ export default function AttestationsPage() {
                 <polyline points="10 9 9 9 8 9"/>
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-[#1B2D5B] mb-2">Aucune attestation</h3>
-            <p className="text-gray-500 text-sm mb-6">
+            <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-2">Aucune attestation</h3>
+            <p className="text-ink/70 text-sm mb-6">
               Terminez une formation pour obtenir votre première attestation.
             </p>
             <a
               href="/formations"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#3DBFA0] hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-emerald-ink hover:underline"
             >
               Voir les formations →
             </a>
@@ -237,7 +237,7 @@ export default function AttestationsPage() {
               return (
                 <div
                   key={att.id}
-                  className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                  className="bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden"
                 >
                   <div className="h-1 bg-gradient-to-r from-[#1B2D5B] to-[#3DBFA0]" />
                   <div className="p-6 flex items-center justify-between gap-6">
@@ -247,26 +247,26 @@ export default function AttestationsPage() {
                         href={bilanHref}
                         className="flex items-center gap-5 min-w-0 flex-1 group"
                       >
-                        <div className="w-12 h-12 rounded-xl bg-[#3DBFA0]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#3DBFA0]/20 transition-colors">
+                        <div className="w-12 h-12 rounded-sm bg-[#3DBFA0]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#3DBFA0]/20 transition-colors">
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DBFA0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="8" r="6"/>
                             <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
                           </svg>
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-base font-semibold text-[#1B2D5B] truncate group-hover:text-[#3DBFA0] transition-colors">
+                          <h3 className="text-base font-serif font-normal text-[#1B2D5B] truncate group-hover:text-emerald-ink transition-colors">
                             {f ? f.titre : "Formation"}
                           </h3>
                           <div className="flex flex-wrap items-center gap-3 mt-1">
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-ink/70">
                               Obtenu le {formatDate(att.created_at)}
                             </span>
                             <span className="text-gray-200 text-xs">·</span>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-ink/70">
                               {f ? dureeHeuresFromMinutes(f.duree_estimee_minutes) : "—"}
                             </span>
                             <span className="text-gray-200 text-xs">·</span>
-                            <span className="text-xs font-mono text-[#3DBFA0]">
+                            <span className="text-xs font-mono text-emerald-ink">
                               {numeroAttestation(att.id)}
                             </span>
                           </div>
@@ -274,26 +274,26 @@ export default function AttestationsPage() {
                       </a>
                     ) : (
                       <div className="flex items-center gap-5 min-w-0 flex-1">
-                        <div className="w-12 h-12 rounded-xl bg-[#3DBFA0]/10 flex items-center justify-center flex-shrink-0">
+                        <div className="w-12 h-12 rounded-sm bg-[#3DBFA0]/10 flex items-center justify-center flex-shrink-0">
                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3DBFA0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                             <circle cx="12" cy="8" r="6"/>
                             <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
                           </svg>
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-base font-semibold text-[#1B2D5B] truncate">
+                          <h3 className="text-base font-serif font-normal text-[#1B2D5B] truncate">
                             {f ? f.titre : "Formation"}
                           </h3>
                           <div className="flex flex-wrap items-center gap-3 mt-1">
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-ink/70">
                               Obtenu le {formatDate(att.created_at)}
                             </span>
                             <span className="text-gray-200 text-xs">·</span>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-ink/70">
                               {f ? dureeHeuresFromMinutes(f.duree_estimee_minutes) : "—"}
                             </span>
                             <span className="text-gray-200 text-xs">·</span>
-                            <span className="text-xs font-mono text-[#3DBFA0]">
+                            <span className="text-xs font-mono text-emerald-ink">
                               {numeroAttestation(att.id)}
                             </span>
                           </div>
@@ -304,7 +304,7 @@ export default function AttestationsPage() {
                     <button
                       onClick={() => handleDownload(att)}
                       disabled={isDownloading}
-                      className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1B2D5B] text-white text-sm font-medium hover:bg-[#1B2D5B]/90 transition-colors flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-4 py-2 rounded-sm bg-[#1B2D5B] text-white text-xs uppercase tracking-[0.12em] font-semibold hover:bg-navy-deep transition-colors flex-shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isDownloading ? (
                         <>

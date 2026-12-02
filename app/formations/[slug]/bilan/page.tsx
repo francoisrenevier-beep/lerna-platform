@@ -255,7 +255,7 @@ export default function BilanPage() {
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <h1 className="text-3xl font-bold mb-2">
+          <h1 className="text-3xl font-serif font-normal mb-2">
             Félicitations{prenom ? ", " + prenom : ""} !
           </h1>
           <p className="text-white/70 text-base mb-1">
@@ -278,9 +278,9 @@ export default function BilanPage() {
           <button
             onClick={handleDownloadAttestation}
             disabled={downloadingAttestation || !formation}
-            className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-left hover:shadow-md transition-shadow disabled:opacity-50 disabled:cursor-not-allowed group"
+            className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 text-left hover:shadow-md transition-shadow disabled:opacity-50 disabled:cursor-not-allowed group"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#1B2D5B]/10 flex items-center justify-center mb-3 group-hover:bg-[#1B2D5B]/20 transition-colors">
+            <div className="w-10 h-10 rounded-sm bg-[#1B2D5B]/10 flex items-center justify-center mb-3 group-hover:bg-[#1B2D5B]/20 transition-colors">
               {downloadingAttestation ? (
                 <svg className="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2D5B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
@@ -294,15 +294,15 @@ export default function BilanPage() {
             <p className="font-semibold text-[#1B2D5B] text-sm mb-0.5">
               {downloadingAttestation ? "Génération..." : "Télécharger mon attestation"}
             </p>
-            <p className="text-xs text-gray-400">Certificat officiel Learna en PDF</p>
+            <p className="text-xs text-ink/70">Certificat officiel Learna en PDF</p>
           </button>
 
           <button
             onClick={handleDownloadMemo}
             disabled={downloadingMemo}
-            className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-left hover:shadow-md transition-shadow disabled:opacity-50 disabled:cursor-not-allowed group"
+            className="bg-white rounded-sm border border-navy/10 shadow-sm p-6 text-left hover:shadow-md transition-shadow disabled:opacity-50 disabled:cursor-not-allowed group"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#3DBFA0]/10 flex items-center justify-center mb-3 group-hover:bg-[#3DBFA0]/20 transition-colors">
+            <div className="w-10 h-10 rounded-sm bg-[#3DBFA0]/10 flex items-center justify-center mb-3 group-hover:bg-[#3DBFA0]/20 transition-colors">
               {downloadingMemo ? (
                 <svg className="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DBFA0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
@@ -319,20 +319,20 @@ export default function BilanPage() {
             <p className="font-semibold text-[#1B2D5B] text-sm mb-0.5">
               {downloadingMemo ? "Génération..." : "Télécharger la fiche mémo"}
             </p>
-            <p className="text-xs text-gray-400">Points clés et quiz de la formation</p>
+            <p className="text-xs text-ink/70">Points clés et quiz de la formation</p>
           </button>
         </div>
 
         {/* Récapitulatif quiz */}
         {quizRecap.length > 0 && (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-50">
-              <h2 className="font-semibold text-[#1B2D5B]">Récapitulatif des quiz</h2>
-              <p className="text-xs text-gray-400 mt-0.5">
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden">
+            <div className="px-6 py-4 border-b border-navy/10">
+              <h2 className="font-serif font-normal text-[#1B2D5B]">Récapitulatif des quiz</h2>
+              <p className="text-xs text-ink/70 mt-0.5">
                 Score global : {quizRecap.reduce((a, q) => a + q.score, 0)}/{quizRecap.reduce((a, q) => a + q.total, 0)} questions
               </p>
             </div>
-            <div className="divide-y divide-gray-50">
+            <div className="divide-y divide-navy/5">
               {quizRecap.map(function(qm, idx) {
                 const pct = Math.round((qm.score / qm.total) * 100)
                 const isOpen = openQuiz === idx
@@ -340,15 +340,15 @@ export default function BilanPage() {
                   <div key={idx}>
                     <button
                       onClick={() => setOpenQuiz(isOpen ? null : idx)}
-                      className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+                      className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-cream transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 ${pct >= 70 ? "bg-[#3DBFA0]" : "bg-amber-400"}`}>
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-navy flex-shrink-0 ${pct >= 70 ? "bg-[#3DBFA0]" : "bg-amber-400"}`}>
                           {qm.score}/{qm.total}
                         </div>
                         <div>
                           <p className="text-sm font-medium text-[#1B2D5B]">{qm.moduleTitre || "Module " + (idx + 1)}</p>
-                          <p className="text-xs text-gray-400">{pct}% de bonnes réponses</p>
+                          <p className="text-xs text-ink/70">{pct}% de bonnes réponses</p>
                         </div>
                       </div>
                       <svg
@@ -365,7 +365,7 @@ export default function BilanPage() {
                           const choix = qm.reponses[qi]
                           const correct = choix === q.bonneReponse
                           return (
-                            <div key={qi} className={"rounded-lg p-4 " + (correct ? "bg-[#3DBFA0]/8 border border-[#3DBFA0]/20" : "bg-red-50 border border-red-100")}>
+                            <div key={qi} className={"rounded-sm p-4 " + (correct ? "bg-[#3DBFA0]/8 border border-[#3DBFA0]/20" : "bg-red-50 border border-red-100")}>
                               <p className="text-sm font-medium text-[#1B2D5B] mb-2">{q.question}</p>
                               <div className="space-y-1 mb-2">
                                 {q.reponses.map(function(r, ri) {
@@ -374,7 +374,7 @@ export default function BilanPage() {
                                   let cls = "text-xs px-3 py-1.5 rounded-md "
                                   if (isBonne) cls += "bg-[#3DBFA0]/15 text-[#1B2D5B] font-medium"
                                   else if (isChosen && !correct) cls += "bg-red-100 text-red-700 line-through"
-                                  else cls += "text-gray-400"
+                                  else cls += "text-ink/70"
                                   return (
                                     <div key={ri} className={cls}>
                                       {isBonne ? "✓ " : isChosen && !correct ? "✗ " : "  "}{r}
@@ -382,7 +382,7 @@ export default function BilanPage() {
                                   )
                                 })}
                               </div>
-                              <p className="text-xs text-gray-500 italic">{q.explication}</p>
+                              <p className="text-xs text-ink/70 italic">{q.explication}</p>
                             </div>
                           )
                         })}
@@ -405,11 +405,11 @@ export default function BilanPage() {
         )}
 
         {/* Modules complétés */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-50">
-            <h2 className="font-semibold text-[#1B2D5B]">Modules complétés</h2>
+        <div className="bg-white rounded-sm border border-navy/10 shadow-sm overflow-hidden">
+          <div className="px-6 py-4 border-b border-navy/10">
+            <h2 className="font-serif font-normal text-[#1B2D5B]">Modules complétés</h2>
           </div>
-          <div className="divide-y divide-gray-50">
+          <div className="divide-y divide-navy/5">
             {modules.map(function(m) {
               return (
                 <div key={m.id} className="px-6 py-3 flex items-center gap-3">
@@ -429,13 +429,13 @@ export default function BilanPage() {
         <div className="flex gap-3 justify-center pb-4">
           <a
             href="/formations"
-            className="px-5 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-500 hover:border-gray-300 transition-colors"
+            className="px-5 py-2.5 rounded-sm border border-navy/10 text-sm text-ink/70 hover:border-navy/25 transition-colors"
           >
             Mes formations
           </a>
           <a
             href="/attestations"
-            className="px-5 py-2.5 rounded-lg bg-[#1B2D5B] text-white text-sm font-medium hover:bg-[#152347] transition-colors"
+            className="px-5 py-2.5 rounded-sm bg-[#1B2D5B] text-white text-xs uppercase tracking-[0.12em] font-semibold hover:bg-navy-deep transition-colors"
           >
             Voir mes attestations
           </a>

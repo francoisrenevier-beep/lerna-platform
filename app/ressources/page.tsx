@@ -51,7 +51,7 @@ const LEVELS = [
   { value: "tous_niveaux",  label: "Tous niveaux" },
 ]
 
-const selectCls = "border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] text-gray-600"
+const selectCls = "border border-navy/10 rounded-sm px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] text-ink/80"
 
 // ─── Section component ────────────────────────────────────────────────────────
 
@@ -65,10 +65,10 @@ function Section({ title, resources, favoriteIds, onToggleFavorite, id }: {
   if (resources.length === 0) return null
   return (
     <section id={id} className="mb-10 scroll-mt-6">
-      <h3 className="text-base font-bold text-[#1B2D5B] mb-4 flex items-center gap-2">
+      <h3 className="text-base font-serif font-normal text-[#1B2D5B] mb-4 flex items-center gap-2">
         <span className="w-1 h-5 bg-[#3DBFA0] rounded-full inline-block" />
         {title}
-        <span className="text-xs font-normal text-gray-400 ml-1">({resources.length})</span>
+        <span className="text-xs font-normal text-ink/70 ml-1">({resources.length})</span>
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {resources.map(r => (
@@ -210,8 +210,8 @@ export default function RessourcesPage() {
 
         {/* En-tête */}
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-[#1B2D5B]">Ressources</h2>
-          <p className="text-gray-500 mt-1 text-sm max-w-2xl">
+          <h2 className="text-2xl font-serif font-normal text-[#1B2D5B]">Ressources</h2>
+          <p className="text-ink/70 mt-1 text-sm max-w-2xl">
             Retrouvez les outils pratiques, fiches mémo et ressources complémentaires associés à vos formations.
           </p>
         </div>
@@ -219,13 +219,13 @@ export default function RessourcesPage() {
         {/* Recherche + filtres */}
         <div className="flex flex-wrap gap-3 mb-8">
           <div className="relative flex-1 min-w-[240px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/70" />
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Rechercher une ressource…"
-              className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#3DBFA0]"
+              className="w-full border border-navy/10 rounded-sm pl-9 pr-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#3DBFA0]"
             />
           </div>
           <select value={filtreDomain} onChange={e => setFiltreDomain(e.target.value)} className={selectCls}>
@@ -243,16 +243,16 @@ export default function RessourcesPage() {
         </div>
 
         {resources.length === 0 ? (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-16 text-center">
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-16 text-center">
             <p className="text-4xl mb-4">📚</p>
             <p className="text-[#1B2D5B] font-semibold text-base">Aucune ressource disponible</p>
-            <p className="text-gray-400 text-sm mt-1">Des ressources seront ajoutées prochainement par votre administrateur.</p>
+            <p className="text-ink/70 text-sm mt-1">Des ressources seront ajoutées prochainement par votre administrateur.</p>
           </div>
         ) : !hasResults ? (
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-12 text-center">
+          <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-12 text-center">
             <p className="text-3xl mb-3">🔍</p>
             <p className="text-[#1B2D5B] font-semibold">Aucun résultat</p>
-            <p className="text-gray-400 text-sm mt-1">Essayez d'autres termes ou modifiez les filtres.</p>
+            <p className="text-ink/70 text-sm mt-1">Essayez d'autres termes ou modifiez les filtres.</p>
           </div>
         ) : (
           <>

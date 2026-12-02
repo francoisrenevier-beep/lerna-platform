@@ -108,22 +108,22 @@ function Etiquette({ type, valeur }: { type: "domaine" | "thematique"; valeur: s
 
 function StatCard({ icone, valeur, label }: { icone: string; valeur: string; label: string }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+    <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-5">
       <div className="text-2xl mb-2">{icone}</div>
       <div className="text-2xl font-bold text-[#1B2D5B]">{valeur}</div>
-      <div className="text-xs text-gray-400 mt-0.5">{label}</div>
+      <div className="text-xs text-ink/70 mt-0.5">{label}</div>
     </div>
   )
 }
 
 function BadgeCard({ badge, obtenuLe }: { badge: BadgeDef; obtenuLe: string }) {
   return (
-    <div className="bg-white rounded-xl border border-[#3DBFA0]/30 shadow-sm p-4 flex items-start gap-3">
+    <div className="bg-white rounded-sm border border-[#3DBFA0]/30 shadow-sm p-4 flex items-start gap-3">
       <span className="text-3xl flex-shrink-0">{badge.icone}</span>
       <div className="flex-1 min-w-0">
         <div className="font-semibold text-[#1B2D5B] text-sm">{badge.titre}</div>
-        <div className="text-xs text-gray-500 mt-0.5">{badge.description}</div>
-        <div className="text-xs text-[#3DBFA0] font-medium mt-1.5">Obtenu le {formatDate(obtenuLe)}</div>
+        <div className="text-xs text-ink/70 mt-0.5">{badge.description}</div>
+        <div className="text-xs text-emerald-ink font-medium mt-1.5">Obtenu le {formatDate(obtenuLe)}</div>
       </div>
     </div>
   )
@@ -135,18 +135,18 @@ function BadgeLockedCard({ badge, stats }: { badge: BadgeDef; stats: BadgeStats 
   const pct = current !== null && total ? Math.min((current / total) * 100, 100) : null
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex items-start gap-3 opacity-60">
+    <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-4 flex items-start gap-3 opacity-60">
       <span className="text-3xl flex-shrink-0 grayscale">{badge.icone}</span>
       <div className="flex-1 min-w-0">
-        <div className="font-semibold text-gray-500 text-sm">{badge.titre}</div>
-        <div className="text-xs text-gray-400 mt-0.5">{badge.conditionLabel}</div>
+        <div className="font-semibold text-ink/70 text-sm">{badge.titre}</div>
+        <div className="text-xs text-ink/70 mt-0.5">{badge.conditionLabel}</div>
         {pct !== null && total !== null && current !== null && (
           <div className="mt-2">
-            <div className="flex justify-between text-xs text-gray-400 mb-1">
+            <div className="flex justify-between text-xs text-ink/70 mb-1">
               <span>{current} / {total}</span>
               <span>{Math.round(pct)}%</span>
             </div>
-            <div className="w-full bg-gray-100 rounded-full h-1.5">
+            <div className="w-full bg-sand/70 rounded-full h-1.5">
               <div className="bg-[#3DBFA0]/50 h-1.5 rounded-full transition-all" style={{ width: pct + "%" }} />
             </div>
           </div>
@@ -176,18 +176,18 @@ function CelebrationBadge({ badge, onDismiss }: { badge: BadgeDef; onDismiss: ()
         .badge-pop { animation: badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
       `}</style>
       <div
-        className="badge-pop bg-white rounded-2xl p-8 text-center shadow-2xl max-w-xs mx-4"
+        className="badge-pop bg-white rounded-sm p-8 text-center shadow-2xl max-w-xs mx-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-6xl mb-4">{badge.icone}</div>
-        <div className="text-xs font-bold text-[#3DBFA0] uppercase tracking-widest mb-2">
+        <div className="text-xs font-bold text-emerald-ink uppercase tracking-widest mb-2">
           Nouveau badge obtenu !
         </div>
         <div className="text-xl font-bold text-[#1B2D5B] mb-2">{badge.titre}</div>
-        <div className="text-sm text-gray-500 mb-6">{badge.description}</div>
+        <div className="text-sm text-ink/70 mb-6">{badge.description}</div>
         <button
           onClick={onDismiss}
-          className="text-sm font-medium text-white bg-[#3DBFA0] hover:bg-[#2ea88b] px-6 py-2.5 rounded-lg transition-colors"
+          className="text-xs uppercase tracking-[0.12em] font-semibold text-navy bg-[#3DBFA0] hover:bg-emerald/85 px-6 py-2.5 rounded-sm transition-colors"
         >
           Super !
         </button>
@@ -431,15 +431,15 @@ export default function ProgressionPage() {
 
         {/* ── Formations en cours ── */}
         <section>
-          <h3 className="text-lg font-bold text-[#1B2D5B] mb-4">Mes formations en cours</h3>
+          <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-4">Mes formations en cours</h3>
           {formationsEnCours.length === 0 ? (
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 text-center">
+            <div className="bg-white rounded-sm border border-navy/10 shadow-sm p-8 text-center">
               <p className="text-2xl mb-3">✅</p>
               <p className="text-[#1B2D5B] font-semibold mb-1">Toutes vos formations sont complétées.</p>
-              <p className="text-gray-400 text-sm mb-4">Découvrez le catalogue pour continuer votre développement.</p>
+              <p className="text-ink/70 text-sm mb-4">Découvrez le catalogue pour continuer votre développement.</p>
               <a
                 href="/catalogue"
-                className="inline-block text-sm font-medium text-white bg-[#3DBFA0] hover:bg-[#2ea88b] px-5 py-2.5 rounded-lg transition-colors"
+                className="inline-block text-xs uppercase tracking-[0.12em] font-semibold text-navy bg-[#3DBFA0] hover:bg-emerald/85 px-5 py-2.5 rounded-sm transition-colors"
               >
                 Voir le catalogue →
               </a>
@@ -454,7 +454,7 @@ export default function ProgressionPage() {
                 return (
                   <div
                     key={f.id}
-                    className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 flex items-center gap-5"
+                    className="bg-white rounded-sm border border-navy/10 shadow-sm p-5 flex items-center gap-5"
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap gap-1.5 mb-1.5">
@@ -463,7 +463,7 @@ export default function ProgressionPage() {
                       </div>
                       <p className="text-sm font-semibold text-[#1B2D5B] mb-2">{f.titre}</p>
                       <div className="flex items-center gap-3">
-                        <div className="flex-1 bg-gray-100 rounded-full h-2">
+                        <div className="flex-1 bg-sand/70 rounded-full h-2">
                           <div
                             className="bg-[#3DBFA0] h-2 rounded-full transition-all"
                             style={{ width: pct + "%" }}
@@ -472,14 +472,14 @@ export default function ProgressionPage() {
                         <span className="text-xs font-semibold text-[#1B2D5B] flex-shrink-0">
                           {pct}%
                         </span>
-                        <span className="text-xs text-gray-400 flex-shrink-0">
+                        <span className="text-xs text-ink/70 flex-shrink-0">
                           {f.nbTermines}/{f.nbModules} modules
                         </span>
                       </div>
                     </div>
                     <a
                       href={href}
-                      className="flex-shrink-0 text-sm font-medium text-white bg-[#1B2D5B] hover:bg-[#152347] px-4 py-2 rounded-lg transition-colors"
+                      className="flex-shrink-0 text-xs uppercase tracking-[0.12em] font-semibold text-white bg-[#1B2D5B] hover:bg-navy-deep px-4 py-2 rounded-sm transition-colors"
                     >
                       Continuer →
                     </a>
@@ -492,11 +492,11 @@ export default function ProgressionPage() {
 
         {/* ── Badges ── */}
         <section>
-          <h3 className="text-lg font-bold text-[#1B2D5B] mb-4">Mes badges</h3>
+          <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-4">Mes badges</h3>
 
           {badgesObtenus.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+              <p className="text-xs font-semibold text-ink/70 uppercase tracking-widest mb-3">
                 Badges obtenus ({badgesObtenus.length})
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -511,7 +511,7 @@ export default function ProgressionPage() {
 
           {badgesNonObtenus.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+              <p className="text-xs font-semibold text-ink/70 uppercase tracking-widest mb-3">
                 Badges à débloquer ({badgesNonObtenus.length})
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -525,21 +525,21 @@ export default function ProgressionPage() {
 
         {/* ── Prochaines étapes ── */}
         <section>
-          <h3 className="text-lg font-bold text-[#1B2D5B] mb-4">Prochaines étapes</h3>
+          <h3 className="text-lg font-serif font-normal text-[#1B2D5B] mb-4">Prochaines étapes</h3>
           <div className="space-y-3">
             {recommandations.map((rec, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 flex items-center gap-5"
+                className="bg-white rounded-sm border border-navy/10 shadow-sm p-5 flex items-center gap-5"
               >
                 <span className="text-2xl flex-shrink-0">{rec.icone}</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-[#1B2D5B]">{rec.titre}</p>
-                  <p className="text-xs text-gray-400 mt-0.5">{rec.detail}</p>
+                  <p className="text-xs text-ink/70 mt-0.5">{rec.detail}</p>
                 </div>
                 <a
                   href={rec.href}
-                  className="flex-shrink-0 text-sm font-medium text-[#3DBFA0] hover:text-[#2ea88b] border border-[#3DBFA0] hover:border-[#2ea88b] px-4 py-2 rounded-lg transition-colors"
+                  className="flex-shrink-0 text-sm font-medium text-emerald-ink hover:text-navy border border-[#3DBFA0] hover:border-[#2ea88b] px-4 py-2 rounded-sm transition-colors"
                 >
                   {rec.cta} →
                 </a>
