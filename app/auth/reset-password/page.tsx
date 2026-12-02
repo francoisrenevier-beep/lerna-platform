@@ -19,11 +19,11 @@ function PasswordField({ id, label, value, onChange, autoFocus }: PasswordFieldP
   const [visible, setVisible] = useState(false)
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-[#1B2D5B] mb-1.5">
+      <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
         {label}
       </label>
       <div className="relative">
-        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/50">
           <Lock className="w-4 h-4" />
         </span>
         <input
@@ -34,14 +34,14 @@ function PasswordField({ id, label, value, onChange, autoFocus }: PasswordFieldP
           autoComplete="new-password"
           autoFocus={autoFocus}
           placeholder="••••••••"
-          className="w-full border border-gray-200 rounded-xl pl-10 pr-11 py-2.5 text-sm bg-white transition-shadow focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+          className="w-full rounded-sm border border-navy/25 bg-white py-3 pl-10 pr-11 text-base text-navy transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:outline-none focus:ring-2 focus:ring-emerald/30"
         />
         <button
           type="button"
           tabIndex={-1}
           onClick={() => setVisible(!visible)}
           aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#1B2D5B] transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/50 transition-colors hover:text-navy"
         >
           {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
@@ -118,33 +118,32 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-cream px-4 py-10 text-ink">
       {/* Décor d'arrière-plan */}
       <div
         className="absolute pointer-events-none rounded-full"
-        style={{ top: -140, right: -100, width: 420, height: 420, background: "rgba(61,191,160,0.08)", filter: "blur(10px)" }}
+        style={{ top: -160, right: -120, width: 520, height: 520, background: "rgba(61,191,160,0.22)", filter: "blur(64px)" }}
       />
       <div
         className="absolute pointer-events-none rounded-full"
-        style={{ bottom: -160, left: -120, width: 460, height: 460, background: "rgba(27,45,91,0.06)", filter: "blur(10px)" }}
+        style={{ bottom: -180, left: -140, width: 520, height: 520, background: "rgba(221,227,234,0.9)", filter: "blur(64px)" }}
       />
 
-      <div className="relative z-10 mb-6 text-center">
+      <div className="relative mb-6 text-center">
         <a href="/">
-          <img src="/logo-learna-compact.png" alt="LEARNA" className="h-24 w-auto mx-auto" />
+          <img src="/logo-learna-compact.png" alt="LEARNA" className="mx-auto h-24 w-auto mix-blend-multiply" />
         </a>
       </div>
 
       <div
-        className="relative z-10 w-full max-w-md bg-white border border-gray-100 rounded-2xl p-8"
-        style={{ boxShadow: "0 10px 40px rgba(27,45,91,0.08), 0 2px 8px rgba(27,45,91,0.04)" }}
+        className="relative z-10 w-full max-w-md rounded-md bg-white p-8 shadow-soft sm:p-10"
       >
 
         {/* Loading */}
         {pageState === "loading" && (
           <div className="text-center py-6">
-            <div className="w-8 h-8 border-2 border-[#3DBFA0] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-sm text-gray-500">Vérification du lien en cours…</p>
+            <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-emerald border-t-transparent" />
+            <p className="text-sm text-ink/70">Vérification du lien en cours…</p>
           </div>
         )}
 
@@ -156,13 +155,13 @@ export default function ResetPasswordPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-[#1B2D5B] mb-2">Lien invalide ou expiré</h2>
-            <p className="text-sm text-gray-500 mb-6">
+            <h2 className="mb-3 font-serif text-2xl font-normal text-navy">Lien invalide ou expiré</h2>
+            <p className="mb-6 text-sm leading-relaxed text-ink/75">
               Ce lien de réinitialisation n'est plus valide. Les liens expirent après 24 heures.
             </p>
             <a
               href="/connexion"
-              className="inline-block w-full bg-[#1B2D5B] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#152347] transition-colors text-center"
+              className="inline-block w-full rounded-sm bg-navy py-4 text-center text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald"
             >
               Retour à la connexion
             </a>
@@ -172,18 +171,18 @@ export default function ResetPasswordPage() {
         {/* Formulaire */}
         {pageState === "form" && (
           <div>
-            <h2 className="text-xl font-semibold text-[#1B2D5B] mb-1">Nouveau mot de passe</h2>
-            <p className="text-sm text-gray-500 mb-6">Choisissez un mot de passe sécurisé d'au moins 8 caractères.</p>
+            <h2 className="mb-2 font-serif text-3xl font-normal text-navy">Nouveau mot de passe</h2>
+            <p className="mb-8 text-sm leading-relaxed text-ink/75">Choisissez un mot de passe sécurisé d'au moins 8 caractères.</p>
 
             {error && (
-              <div className="mb-4 p-3 rounded-xl text-sm bg-red-50 border border-red-200 text-red-700 flex items-start gap-2.5" role="alert">
+              <div className="mb-5 flex items-start gap-2.5 rounded-sm border border-red-200 bg-red-50 p-3.5 text-sm text-red-700" role="alert">
                 <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             <form
-              className="space-y-4"
+              className="space-y-5"
               onSubmit={(e) => { e.preventDefault(); handleSubmit() }}
             >
               <PasswordField
@@ -202,7 +201,7 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#3DBFA0] text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-[#2ea88b] transition-all disabled:opacity-60 flex items-center justify-center gap-2 shadow-sm hover:shadow-md"
+                className="flex w-full items-center justify-center gap-2 rounded-sm bg-emerald py-4 text-xs font-semibold uppercase tracking-[0.15em] text-navy transition-all hover:bg-emerald-dark hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:opacity-60"
               >
                 {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 {submitting ? "Enregistrement…" : "Enregistrer le mot de passe"}
@@ -214,13 +213,13 @@ export default function ResetPasswordPage() {
         {/* Succès */}
         {pageState === "success" && (
           <div className="text-center py-4">
-            <div className="w-12 h-12 bg-[#f0faf8] rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-[#3DBFA0]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald/15">
+              <svg className="h-6 w-6 text-emerald-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-[#1B2D5B] mb-2">Mot de passe mis à jour</h2>
-            <p className="text-sm text-gray-500">
+            <h2 className="mb-3 font-serif text-2xl font-normal text-navy">Mot de passe mis à jour</h2>
+            <p className="text-sm leading-relaxed text-ink/75">
               Votre mot de passe a été modifié. Vous allez être redirigé vers votre tableau de bord…
             </p>
           </div>
@@ -228,7 +227,7 @@ export default function ResetPasswordPage() {
       </div>
 
       {pageState !== "success" && (
-        <a href="/connexion" className="relative z-10 mt-6 text-sm text-gray-400 hover:text-[#1B2D5B] transition-colors">
+        <a href="/connexion" className="relative z-10 mt-8 text-sm text-ink/70 transition-colors hover:text-navy">
           ← Retour à la connexion
         </a>
       )}

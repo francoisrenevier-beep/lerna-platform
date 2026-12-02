@@ -20,20 +20,20 @@ type FieldProps = {
 function Field({ id, label, icon, hint, className, ...props }: FieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-[#1B2D5B] mb-1.5">
+      <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
         {label}
       </label>
       <div className="relative">
-        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/50">
           {icon}
         </span>
         <input
           id={id}
-          className={`w-full border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 text-sm bg-white transition-shadow focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent ${className ?? ""}`}
+          className={`w-full rounded-sm border border-navy/25 bg-white py-3 pl-10 pr-4 text-base text-navy transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:outline-none focus:ring-2 focus:ring-emerald/30 ${className ?? ""}`}
           {...props}
         />
       </div>
-      {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs text-ink/70">{hint}</p>}
     </div>
   )
 }
@@ -51,11 +51,11 @@ function PasswordField({ id, label, value, onChange, autoComplete, autoFocus }: 
   const [visible, setVisible] = useState(false)
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-[#1B2D5B] mb-1.5">
+      <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-navy">
         {label}
       </label>
       <div className="relative">
-        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+        <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/50">
           <Lock className="w-4 h-4" />
         </span>
         <input
@@ -66,14 +66,14 @@ function PasswordField({ id, label, value, onChange, autoComplete, autoFocus }: 
           autoComplete={autoComplete}
           autoFocus={autoFocus}
           placeholder="••••••••"
-          className="w-full border border-gray-200 rounded-xl pl-10 pr-11 py-2.5 text-sm bg-white transition-shadow focus:outline-none focus:ring-2 focus:ring-[#3DBFA0] focus:border-transparent"
+          className="w-full rounded-sm border border-navy/25 bg-white py-3 pl-10 pr-11 text-base text-navy transition-colors placeholder:text-ink/45 focus:border-emerald-ink focus:outline-none focus:ring-2 focus:ring-emerald/30"
         />
         <button
           type="button"
           tabIndex={-1}
           onClick={() => setVisible(!visible)}
           aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#1B2D5B] transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/50 transition-colors hover:text-navy"
         >
           {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
@@ -92,13 +92,13 @@ type SubmitButtonProps = {
 function SubmitButton({ loading, labelLoading, children, variant = "navy" }: SubmitButtonProps) {
   const colors =
     variant === "navy"
-      ? "bg-[#1B2D5B] hover:bg-[#152347]"
-      : "bg-[#3DBFA0] hover:bg-[#2ea88b]"
+      ? "bg-navy text-white hover:bg-navy-deep"
+      : "bg-emerald text-navy hover:bg-emerald-dark hover:text-white"
   return (
     <button
       type="submit"
       disabled={loading}
-      className={`group w-full ${colors} text-white py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-sm hover:shadow-md`}
+      className={`group flex w-full items-center justify-center gap-2 rounded-sm py-4 text-xs font-semibold uppercase tracking-[0.15em] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:opacity-60 ${colors}`}
     >
       {loading ? (
         <>
@@ -277,36 +277,35 @@ export default function ConnexionPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-cream px-4 py-10 text-ink">
       {/* Décor d'arrière-plan */}
       <div
         className="absolute pointer-events-none rounded-full"
-        style={{ top: -140, right: -100, width: 420, height: 420, background: "rgba(61,191,160,0.08)", filter: "blur(10px)" }}
+        style={{ top: -160, right: -120, width: 520, height: 520, background: "rgba(61,191,160,0.22)", filter: "blur(64px)" }}
       />
       <div
         className="absolute pointer-events-none rounded-full"
-        style={{ bottom: -160, left: -120, width: 460, height: 460, background: "rgba(27,45,91,0.06)", filter: "blur(10px)" }}
+        style={{ bottom: -180, left: -140, width: 520, height: 520, background: "rgba(221,227,234,0.9)", filter: "blur(64px)" }}
       />
 
-      <div className="relative z-10 mb-6 text-center">
+      <div className="relative mb-6 text-center">
         <a href="/">
-          <img src="/logo-learna-compact.png" alt="LEARNA" className="h-24 w-auto mx-auto" />
+          <img src="/logo-learna-compact.png" alt="LEARNA" className="mx-auto h-24 w-auto mix-blend-multiply" />
         </a>
       </div>
 
       <div
-        className="relative z-10 w-full max-w-md bg-white border border-gray-100 rounded-2xl p-8"
-        style={{ boxShadow: "0 10px 40px rgba(27,45,91,0.08), 0 2px 8px rgba(27,45,91,0.04)" }}
+        className="relative z-10 w-full max-w-md rounded-md bg-white p-8 shadow-soft sm:p-10"
       >
         {/* Onglets segmentés */}
         {tab !== "forgot" ? (
-          <div className="flex bg-gray-100 rounded-xl p-1 mb-6 gap-1" role="tablist">
+          <div className="mb-8 flex gap-1 rounded-sm bg-sand p-1" role="tablist">
             <button
               role="tab"
               aria-selected={tab === "login"}
               onClick={() => changerTab("login")}
-              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
-                tab === "login" ? "bg-white text-[#1B2D5B] shadow-sm" : "text-gray-400 hover:text-gray-600"
+              className={`flex-1 rounded-sm py-2.5 text-sm font-semibold transition-all ${
+                tab === "login" ? "bg-white text-navy shadow-sm" : "text-ink/70 hover:text-navy"
               }`}
             >
               Se connecter
@@ -315,8 +314,8 @@ export default function ConnexionPage() {
               role="tab"
               aria-selected={tab === "register"}
               onClick={() => changerTab("register")}
-              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
-                tab === "register" ? "bg-white text-[#1B2D5B] shadow-sm" : "text-gray-400 hover:text-gray-600"
+              className={`flex-1 rounded-sm py-2.5 text-sm font-semibold transition-all ${
+                tab === "register" ? "bg-white text-navy shadow-sm" : "text-ink/70 hover:text-navy"
               }`}
             >
               Créer un compte
@@ -324,8 +323,8 @@ export default function ConnexionPage() {
           </div>
         ) : (
           <div className="mb-6">
-            <h2 className="text-lg font-bold text-[#1B2D5B]">Mot de passe oublié</h2>
-            <p className="text-sm text-gray-500 mt-1">
+            <h2 className="font-serif text-3xl font-normal text-navy">Mot de passe oublié</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink/75">
               Saisissez votre adresse email et nous vous enverrons un lien pour réinitialiser votre mot de passe.
             </p>
           </div>
@@ -333,17 +332,17 @@ export default function ConnexionPage() {
 
         {message && (
           <div
-            className={`mb-4 p-3 rounded-xl text-sm flex items-start gap-2.5 ${
+            className={`mb-5 flex items-start gap-2.5 rounded-sm p-3.5 text-sm ${
               messageType === "error"
-                ? "bg-red-50 border border-red-200 text-red-700"
-                : "bg-[#f0faf8] border border-[#3DBFA0]/40 text-[#1B2D5B]"
+                ? "border border-red-200 bg-red-50 text-red-700"
+                : "border border-emerald/40 bg-emerald/10 text-navy"
             }`}
             role="alert"
           >
             {messageType === "error" ? (
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#3DBFA0]" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-ink" />
             )}
             <span>{message}</span>
           </div>
@@ -351,7 +350,7 @@ export default function ConnexionPage() {
 
         {tab === "login" && (
           <form
-            className="space-y-4"
+            className="space-y-5"
             onSubmit={(e) => { e.preventDefault(); handleLogin() }}
           >
             <Field
@@ -378,7 +377,7 @@ export default function ConnexionPage() {
             <button
               type="button"
               onClick={() => changerTab("forgot")}
-              className="block w-full text-center text-sm text-[#3DBFA0] hover:underline"
+              className="block w-full text-center text-sm text-emerald-ink underline-offset-4 hover:underline"
             >
               Mot de passe oublié ?
             </button>
@@ -387,7 +386,7 @@ export default function ConnexionPage() {
 
         {tab === "register" && (
           <form
-            className="space-y-4"
+            className="space-y-5"
             onSubmit={(e) => { e.preventDefault(); handleRegister() }}
           >
             <div className="grid grid-cols-2 gap-3">
@@ -457,7 +456,7 @@ export default function ConnexionPage() {
 
         {tab === "forgot" && (
           <form
-            className="space-y-4"
+            className="space-y-5"
             onSubmit={(e) => { e.preventDefault(); handleForgotPassword() }}
           >
             <Field
@@ -477,7 +476,7 @@ export default function ConnexionPage() {
             <button
               type="button"
               onClick={() => changerTab("login")}
-              className="w-full flex items-center justify-center gap-1.5 text-sm text-gray-400 hover:text-[#1B2D5B] transition-colors"
+              className="flex w-full items-center justify-center gap-1.5 text-sm text-ink/70 transition-colors hover:text-navy"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Retour à la connexion
@@ -486,7 +485,7 @@ export default function ConnexionPage() {
         )}
       </div>
 
-      <a href="/" className="relative z-10 mt-6 text-sm text-gray-400 hover:text-[#1B2D5B] transition-colors">
+      <a href="/" className="relative z-10 mt-8 text-sm text-ink/70 transition-colors hover:text-navy">
         ← Retour à l'accueil
       </a>
     </div>
