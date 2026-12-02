@@ -67,7 +67,7 @@ export function TarifsSimulateurEtp() {
           />
           <p id="etp-aide" className="mt-2 text-xs leading-relaxed text-muted-foreground">
             Total des ETP, toutes fonctions confondues, selon votre dernier
-            rapport annuel ou votre budget. Les décimales sont acceptées.
+            rapport annuel ou votre budget.
           </p>
         </div>
 
